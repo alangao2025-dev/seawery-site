@@ -14,7 +14,8 @@ const nav = [
     { label: "FAQ", note: "IP, payments, timelines", href: "/process/#faq" },
   ]},
   { key: "cases", label: "Case Library", href: "/case-studies/" },
-  { key: "about", label: "About", href: "/about/why-seawery/", sub: [
+  { key: "about", label: "About", href: "/about/", sub: [
+    { label: "Who we are", note: "Company, story and team", href: "/about/" },
     { label: "Why SEAWERY", note: "What makes us different", href: "/about/why-seawery/" },
   ]},
   { key: "components", label: "Components", href: "/components/" },
@@ -90,6 +91,7 @@ const year = new Date().getFullYear();
         <div>
           <h4>Company</h4>
           <ul>
+            <li><a href="/about/">Who we are</a></li>
             <li><a href="/about/why-seawery/">Why SEAWERY</a></li>
             <li><a href="/case-studies/">Case Library</a></li>
             <li><a href="/process/#faq">FAQ</a></li>

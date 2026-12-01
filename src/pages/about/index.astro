@@ -1,0 +1,185 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
+import Placeholder from "../../components/Placeholder.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { cases } from "../../data";
+
+// Structure modelled on morphomfg.com/about. Orange TODO tags = facts SEAWERY must supply.
+const T = (s = "TODO") => `<span class="todo">${s}</span>`;
+
+const edges = [
+  { icon: "motor", t: "We make the motor", d: "17 years of motor design and manufacturing. Core power parts are designed and built in-house, tuned to your product." },
+  { icon: "team", t: "One team for the whole machine", d: "Motor, drive, control and mechanics designed by one team. Problems are solved on the drawing, not between suppliers." },
+  { icon: "clock", t: "Prototype in about two months", d: "Prototypes use production processes and materials, then go straight to volume. About two months is typical, not a guarantee." },
+  { icon: "shield", t: "Safe design, consistent quality", d: "NDA first, core work in-house, partner factories see only their part. A written quality standard keeps every batch the same." },
+];
+
+const stats = [
+  { n: "17", u: "yrs", d: "building motors in Shenzhen" },
+  { n: T("XX"), u: "+", d: "clients served" },
+  { n: T("XX"), u: "+", d: "products taken to volume" },
+  { n: T("XX"), u: "+", d: "audited partner factories" },
+];
+
+const history = [
+  { y: T("Year"), t: "Founded in Shenzhen", d: `Started designing and building ${T("motor type")} motors for ${T("industries")} customers.` },
+  { y: T("Year"), t: "Own production base", d: `${T("XX m²")} facility and ${T("lines / equipment")}; in-house motor production of ${T("XX")} units a year.` },
+  { y: T("Year"), t: "Drive & control team", d: "From motor supplier to “motor + drive + control” — developing drive boards and control firmware for clients." },
+  { y: T("Year"), t: "Overseas markets", d: `Products reach ${T("countries / regions")}; first overseas brands and founders served.` },
+  { y: T("Year"), t: "Electromechanical solutions", d: "Motor, drive, control and mechanical design brought together, so one team takes a product from idea and prototype to volume." },
+  { y: "Today", t: "17 years and still turning", d: `${T("XX")}+ clients, ${T("XX")}+ products in volume, shipped to ${T("XX")} countries and regions.` },
+];
+
+const people = [
+  { n: `Dr. Cao ${T("full name")}`, r: `Leads development projects &amp; contracts ${T("title")}`, d: `Signs every development contract and reviews each milestone. ${T("bio")}`, ph: "Portrait, real photo, same series as the workshop shots" },
+  { n: `Chief Engineer ${T("name")}`, r: "Motor, drive &amp; control", d: `Product types developed, years of experience ${T()}`, ph: "Chief engineer at the test bench" },
+  { n: `${T("Name")}`, r: `Supply chain &amp; production ${T("title")}`, d: `Manages partner factories, quality and delivery. ${T("bio")}`, ph: "Production lead on the assembly line" },
+  { n: `${T("Name")}`, r: `Project management / client contact ${T("title")}`, d: `Your day-to-day contact; English communication. ${T("bio")}`, ph: "Project manager on a client video call" },
+];
+
+const creds = [
+  { icon: "shield", t: "ISO 9001", d: `Quality management certificate, sent on request. ${T("validity")}` },
+  { icon: "doc", t: "Patents", d: `${T("XX")} motor and drive patents. ${T("list")}` },
+  { icon: "factory", t: "Company qualifications", d: `e.g. National High-Tech Enterprise. ${T("confirm")}` },
+  { icon: "globe", t: "Trade shows &amp; press", d: `Exhibitions attended, media coverage. ${T("list or remove")}` },
+];
+---
+<Base title="Who we are — SEAWERY" description="SEAWERY is a Shenzhen electromechanical product development and manufacturing company: 17 years of motors, with drive, control and mechanics under one roof." active="about">
+  <PageHero crumb="About / Who we are" eyebrow="Who we are" title="Where good ideas <span class='accent'>start turning.</span>" lead="SEAWERY is an electromechanical product development and manufacturing company headquartered in Shenzhen, China, focused on motors, drive control and complete motorized products.">
+    <p class="lead" style="margin-top:-4px">Founded in <span class="todo">year</span> by <span class="todo">founder</span>, SEAWERY has built motors for 17 years. Working with <span class="todo">XX</span>+ audited partner factories in the Pearl River Delta, we have helped <span class="todo">XX</span>+ clients take <span class="todo">XX</span>+ products from concept to volume production.</p>
+    <div class="btn-row" style="margin-top:32px">
+      <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
+      <a class="btn btn-line on-dark" href="/about/why-seawery/">Why SEAWERY</a>
+    </div>
+  </PageHero>
+
+  <!-- 1. Attitude -->
+  <section class="section">
+    <div class="container">
+      <p class="big-line mb-0">We don’t chase volume, and we don’t win work on the lowest price. <span class="soft">We build products that stand the test of time — precise, reliable, and every unit as good as the first.</span></p>
+    </div>
+  </section>
+
+  <!-- 2. How we work -->
+  <section class="section mist">
+    <div class="container split top">
+      <div class="reveal">
+        <div class="eyebrow">How we work</div>
+        <h2>A product isn’t built by one factory. It’s built by a process.</h2>
+        <p class="lead">We break every product into motor, drive, control and mechanics, give each to the right specialist, and coordinate them in one team. That is how we protect what clients care about most: their IP, their margin and their launch window.</p>
+        <p>Six stages — kick-off, development, tooling, volume production, logistics and long-term partnership. Every project starts with a design-for-manufacturability review, so risks are removed before tooling.</p>
+        <p>Motors are designed and built by SEAWERY; drive and control are developed by our own engineers. Supporting parts go to audited partner factories, each making only its part, and final assembly happens under SEAWERY control — so no outside factory holds the complete design.</p>
+        <p>Quality is governed by a written quality standard, in-process QA audits, final inspection and pre-production sample approval. After production we handle packaging, compliance, freight and warehousing.</p>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn-line" href="/process/">See the six stages <Icon name="arrow" /></a>
+          <a class="btn btn-line" href="/solutions/dfm/">How DFM works</a>
+        </div>
+      </div>
+      <Placeholder class="reveal" style="min-height:520px" label="Team meeting: engineers reviewing a prototype together around a table" />
+    </div>
+  </section>
+
+  <!-- 3. Edge + numbers -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Our edge</div><h2>Four reasons founders choose us.</h2></div>
+      <div class="grid g4">
+        {edges.map((e) => (
+          <div class="card reveal"><span class="icon-box"><Icon name={e.icon} /></span><h3>{e.t}</h3><p>{e.d}</p></div>
+        ))}
+      </div>
+      <div class="stats mt-l">
+        {stats.map((s) => (
+          <div class="stat"><div class="num"><span set:html={s.n} /><small>{s.u}</small></div><p>{s.d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. History -->
+  <section class="section dark">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Our story</div>
+        <h2>From one motor to products the world can buy.</h2>
+        <p class="lead">We have seen too many good ideas stall halfway. So we spent 17 years building the road from idea to product.</p>
+      </div>
+      <div class="timeline">
+        {history.map((h) => (
+          <div class="tl-item reveal">
+            <div class="tl-year" set:html={h.y} />
+            <div><h3>{h.t}</h3><p set:html={h.d} /></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Team -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Our team</div>
+        <h2>Led by engineers, working for founders.</h2>
+        <p class="lead">We know what it is like to face the unknowns of manufacturing. We don’t hand you a quote and wish you luck — we stay with you from the first sketch to the reorder, bringing in the right people at every stage.</p>
+        <p class="muted">SEAWERY is the brand of <span class="todo">legal name — confirm “Shenzhen Haibuli Electric Co., Ltd.”</span>, led by <span class="todo">management names &amp; titles</span>.</p>
+      </div>
+      <div class="grid g4">
+        {people.map((p) => (
+          <div class="person reveal">
+            <Placeholder label={p.ph} title="Portrait to shoot" />
+            <h3 set:html={p.n} />
+            <div class="role" set:html={p.r} />
+            <p set:html={p.d} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Proof -->
+  <section class="section mist">
+    <div class="container">
+      <div class="sec-head split">
+        <div><div class="eyebrow">Proof, not promises</div><h2 class="mb-0">Products we have built.</h2></div>
+        <a class="btn btn-line" href="/case-studies/">View all cases <Icon name="arrow" /></a>
+      </div>
+      <div class="grid g3">
+        {cases.slice(0, 3).map((c) => (
+          <a class="card hover reveal" href="/case-studies/">
+            <span class="badge grey">{c.sector}</span>
+            <h3>{c.title}</h3>
+            <p>{c.solution}</p>
+            <p class="muted" style="font-size:.88rem">Results: <span class="todo">published after client approval</span></p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Credentials (Morpho: press & partners) -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Credentials</div><h2>Certificates, patents and recognition.</h2><p class="lead">Documents we can send you today. <span class="todo">Remove any card SEAWERY cannot support</span></p></div>
+      <div class="grid g4">
+        {creds.map((c) => (
+          <div class="card reveal"><span class="icon-box"><Icon name={c.icon} /></span><h3 set:html={c.t} /><p set:html={c.d} /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="You bring the dream." soft="We make it turn." text="We’ll be your engineering and manufacturing team on the ground in Shenzhen. Tell us what you are building — you can ask for an NDA before you share any details." />
+</Base>
+
+<style>
+  .timeline { display: grid; gap: 0; border-left: 2px solid #3A424B; margin-left: 8px; }
+  .tl-item { position: relative; display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 0 0 36px 32px; }
+  .tl-item::before { content: ""; position: absolute; left: -9px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--red); border: 3px solid var(--dark); }
+  .tl-year { font-size: 1.4rem; font-weight: 800; color: #fff; letter-spacing: -.02em; }
+  .tl-item h3 { margin-bottom: 6px; }
+  .tl-item p { color: var(--steel-light); margin: 0; }
+  @media (max-width: 700px) { .tl-item { grid-template-columns: 1fr; gap: 6px; } }
+</style>
