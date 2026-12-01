@@ -7,8 +7,7 @@ const {
   active = "",
 } = Astro.props;
 const nav = [
-  { key: "solutions", label: "Solutions", href: "/solutions/", sub: [
-    { label: "SEAWERY Product Development", note: "From idea to production", href: "/solutions/" },
+  { key: "solutions", label: "Solutions", href: "/process/", sub: [
     { label: "Design for Manufacturability", note: "Validate before tooling", href: "/solutions/dfm/" },
     { label: "Prototyping & Tooling", note: "Prove it runs, prove it can be built", href: "/solutions/prototyping-tooling/" },
     { label: "Mass Production", note: "Consistent quality, protected IP", href: "/solutions/mass-production/" },
@@ -82,7 +81,6 @@ const year = new Date().getFullYear();
         <div>
           <h4>Solutions</h4>
           <ul>
-            <li><a href="/solutions/">Product Development</a></li>
             <li><a href="/solutions/dfm/">Design for Manufacturability</a></li>
             <li><a href="/solutions/prototyping-tooling/">Prototyping &amp; Tooling</a></li>
             <li><a href="/solutions/mass-production/">Mass Production</a></li>
