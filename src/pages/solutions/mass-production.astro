@@ -1,0 +1,104 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
+import Placeholder from "../../components/Placeholder.astro";
+import CtaBand from "../../components/CtaBand.astro";
+
+const pains = [
+  { n: "01", t: "One defective part cascades into thousands of failed units." },
+  { n: "02", t: "Relying on one outside factory puts your IP and your quality in someone else’s hands." },
+  { n: "03", t: "Bought-in motors vary from batch to batch — and the whole machine’s performance varies with them." },
+];
+
+const safeguards = [
+  { icon: "motor", t: "The motor never leaves our hands", d: "Motors are designed and built in SEAWERY’s own factory and tested before they leave the motor line. The core of your product never passes through an outside workshop." },
+  { icon: "cube", t: "Split bill of materials", d: "Supporting parts go to audited partner factories, and each one makes only its own part. No outside supplier sees the complete design." },
+  { icon: "chip", t: "Critical parts bought direct", d: "Batteries, sensors, PCBs and chips are purchased directly from trusted suppliers — never through unknown channels." },
+  { icon: "shield", t: "Part-level QA and QC", d: "Every critical part passes incoming inspection before it reaches the line, and batches are traceable from part to finished unit." },
+];
+
+const qc = [
+  { icon: "check", t: "Pre-production sample", d: "The final product is sent to you for approval before volume begins." },
+  { icon: "doc", t: "Quality standard document", d: "Tolerances, inspection methods and defect classes — agreed by SEAWERY, you and our suppliers." },
+  { icon: "ruler", t: "QA during the build", d: "Audits on the production floor catch problems early, before they spread." },
+  { icon: "flask", t: "QC at output", d: "Finished units are checked against the standard you signed off." },
+  { icon: "factory", t: "Assembly in our own factory", d: "Line setup, operator training and station-level checks keep every build repeatable." },
+  { icon: "wave", t: "Traceability", d: "Batch and serial records link each unit to its parts and test results, so any issue can be traced and contained fast." },
+];
+---
+<Base title="Mass Production — SEAWERY" description="Volume production with consistent quality and protected IP: motors built in-house, final assembly in SEAWERY's own factory, part-level QC and full traceability." active="solutions">
+  <PageHero crumb="Solutions / Mass Production" eyebrow="Mass Production" title="Volume production. <span class='accent'>Consistent quality. A design that stays yours.</span>" lead="Core-component control keeps your design protected and your product consistent at scale — with motors built in-house and final assembly in SEAWERY’s own factory.">
+    <div class="btn-row" style="margin-top:32px">
+      <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
+      <a class="btn btn-line on-dark" href="/process/">See the six stages</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">The risk</div><h2>Most production failures happen at scale.</h2><p class="lead">Without structured control, IP theft, inconsistent quality and eroded margins all become real risks.</p></div>
+      <div class="grid g3">
+        {pains.map((p) => (
+          <div class="card reveal"><div class="big-n">{p.n}</div><p style="margin-top:18px;color:var(--ink);font-size:1.02rem">{p.t}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Core-component control</div>
+        <h2>Our structural safeguard for founders.</h2>
+        <p class="lead">Protection that doesn’t depend on watching a factory — it is built into how the product is made.</p>
+      </div>
+      <div class="grid g4">
+        {safeguards.map((x) => (
+          <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Quality system</div><h2>How every unit stays like the first.</h2></div>
+      <div class="grid g3">
+        {qc.map((x) => (
+          <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
+        ))}
+      </div>
+      <div class="split mt-l">
+        <div class="reveal">
+          <h3 style="font-size:1.4rem">What you receive</h3>
+          <ul class="ticks">
+            <li>Approved pre-production sample</li>
+            <li>Signed quality standard document</li>
+            <li>QA / QC reports and motor test records</li>
+            <li>Batch and serial traceability records</li>
+            <li>A full production run built to spec, under your brand</li>
+          </ul>
+        </div>
+        <Placeholder class="reveal" style="min-height:360px" label="SEAWERY assembly line: operators at stations, QC check point with test readout" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Long-term production</div><h2>A partner for every production run.</h2></div>
+      <div class="grid g3">
+        <div class="card reveal"><span class="icon-box"><Icon name="factory" /></span><h3>Scaling</h3><p>From pilot runs to volume, the same team, factory and quality standard grow with your demand.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="clock" /></span><h3>Reorders</h3><p>Flexible split batches, and early reminders before holidays and Chinese New Year so stock is planned in time.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="shield" /></span><h3>Consistency</h3><p>Quality, IP protection and margins held steady from one production cycle to the next.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Scale safely. Protect your product." soft="The first unit and the ten-thousandth, built the same way." text="Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details." />
+</Base>
+
+<style>
+  .big-n { font-size: 2.2rem; font-weight: 800; letter-spacing: -.04em; color: var(--red); line-height: 1; }
+</style>
