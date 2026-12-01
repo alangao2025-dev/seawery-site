@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+// Brand book A1.10 / 营销组合 2.2: 15–20 models max, no prices, no cart. Model list pending (TODO from Dr. Cao).
+const cats = [
+  { id: "bldc", icon: "motor", t: "BLDC motors", n: "4–5 models", d: "Inner and outer rotor, common 57 / 60 / 86 mm frame sizes.", spec: [["Frame", "57 · 60 · 86 mm"], ["Interface", "Matched drive board"], ["Related project", "Launcher, cleaner"]] },
+  { id: "pm", icon: "gear", t: "PM & axial-flux motors", n: "2–3 models", d: "Permanent-magnet motors, listed only with prototypes and test data.", spec: [["Type", "PM · axial flux"], ["Data", "Test report on request"], ["Typical use", "Outdoor & cleaning machines"]] },
+  { id: "drives", icon: "chip", t: "Drives & control boards", n: "3–4 models", d: "Matched to our motors, with open interface documentation.", spec: [["Interface", "CAN · RS485"], ["Pairing", "BLDC / PM range"], ["Evaluation kit", "Motor + drive set"]] },
+  { id: "joints", icon: "joint", t: "Robot joint modules", n: "2–3 models", d: "Based on our legged-robot joint: motor, reduction and drive in one module.", spec: [["Rated torque", "xx N·m  (TODO)"], ["Backlash", "TODO"], ["Interface", "CAN / EtherCAT (confirm)"]] },
+  { id: "control", icon: "wave", t: "Motion controllers", n: "1–2 models", d: "Control solutions proven in whole-machine projects.", spec: [["Used in", "Sliding door, keypad projects"], ["Firmware", "Customizable"], ["Support", "Engineer-to-engineer"]] },
+  { id: "stepper", icon: "cube", t: "Stepper motors", n: "On request", d: "86 mm frame, 1–2 models. Also available: stepper motors on request.", spec: [["Frame", "86 mm"], ["Range", "Not a full series"], ["Ordering", "On request"]] },
+];
+---
+<Base title="Components — SEAWERY Components" active="components">
+  <PageHero crumb="Components" eyebrow="SEAWERY Components" title="Motors, drives, controllers, <span class='accent'>joint modules.</span>" lead="Single units and batches. Prices on request — tell us what the part goes into, and we’ll quote the right motor and drive together.">
+    <div class="btn-row" style="margin-top:32px"><a class="btn btn-red" href="/contact/">Ask for a quote <Icon name="arrow" /></a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="note-box reveal mb-l"><b>Why we ask what it’s for:</b> load and duty cycle decide which drive fits. Tell us the use and we’ll quote a set that works — not just the cheapest motor. Export units use full-copper windings. <span class="todo">final 15–20 model list TODO</span></div>
+      <div class="grid g3">
+        {cats.map((c) => (
+          <div class="card comp-card hover reveal anchor" id={c.id}>
+            <span class="icon-box"><Icon name={c.icon} /></span>
+            <h3>{c.t}</h3>
+            <div class="meta"><span class="badge grey">{c.n}</span><span class="badge red">Price on request</span></div>
+            <p>{c.d}</p>
+            <ul class="spec">{c.spec.map(([k, v]) => <li><span>{k}</span><span>{v}</span></li>)}</ul>
+            <a class="link-arrow" href="/contact/">Tell us what it’s for <Icon name="arrow" /></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Every product page</div><h2>Same structure, so engineers find answers fast.</h2></div>
+      <div class="process reveal">
+        <div class="step"><div class="n"><span>1</span></div><h3>Use</h3><p>What it’s designed for, and where it’s been used.</p></div>
+        <div class="step"><div class="n"><span>2</span></div><h3>Key specs</h3><p>Rated torque, speed, voltage, size — measured values only.</p></div>
+        <div class="step"><div class="n"><span>3</span></div><h3>Matching drive</h3><p>The drive or controller we pair it with, and the interface.</p></div>
+        <div class="step"><div class="n"><span>4</span></div><h3>Related project</h3><p>A case or application it comes from.</p></div>
+        <div class="step"><div class="n"><span>5</span></div><h3>Your product</h3><p>A short form: tell us what it goes into.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Started with one motor?" soft="Many of our projects did." text="Buy a single unit to test. If you later need the drive, control or mechanics too, the same team can take it on." />
+</Base>

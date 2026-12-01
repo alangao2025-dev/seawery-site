@@ -1,0 +1,15 @@
+---
+import Rings from "./Rings.astro";
+const { eyebrow, title, lead, crumb } = Astro.props;
+---
+<section class="page-hero">
+  <Rings class="bg-rings" />
+  <div class="container" style="position:relative">
+    <div class="crumbs"><a href="/">Home</a> &nbsp;/&nbsp; {crumb}</div>
+    {eyebrow && <div class="eyebrow">{eyebrow}</div>}
+    <h1 set:html={title} />
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+  <div class="cut"></div>
+</section>

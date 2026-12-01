@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
+---
+<Base title="Tell us what you are building — SEAWERY" active="contact">
+  <PageHero crumb="Contact" eyebrow="Contact" title="Tell us what you are <span class='accent'>building.</span>" lead="We usually reply within one working day. NDA available before you share details." />
+
+  <section class="section">
+    <div class="container split top">
+      <form class="form reveal" id="brief" novalidate>
+        <div class="field">
+          <label for="f1"><span class="q">1</span> What product is it for?</label>
+          <input id="f1" name="product" required placeholder="e.g. a ball launcher for coaching clubs" />
+        </div>
+        <div class="field">
+          <label for="f2"><span class="q">2</span> What should the motion part do?</label>
+          <textarea id="f2" name="problem" required placeholder="Load, duty cycle, size, environment, budget…"></textarea>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="f3"><span class="q">3</span> Stage</label>
+            <select id="f3" name="stage"><option value="">Select…</option><option>Idea</option><option>Prototype</option><option>Ready for production</option><option>Just need components</option></select>
+          </div>
+          <div class="field">
+            <label for="f4"><span class="q">4</span> Quantity / year</label>
+            <select id="f4" name="qty"><option value="">Select…</option><option>1–10 (samples)</option><option>10–500</option><option>500–5,000</option><option>5,000+</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="f5"><span class="q">5</span> Target timeline</label>
+            <select id="f5" name="timeline"><option value="">Select…</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Not decided</option></select>
+          </div>
+          <div class="field">
+            <label for="f6"><span class="q">6</span> Target market</label>
+            <select id="f6" name="market"><option value="">Select…</option><option>North America</option><option>Europe</option><option>Southeast Asia</option><option>Middle East / Türkiye</option><option>Japan</option><option>Korea</option><option>Other</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f7"><span class="q">7</span> Drawings or photos <small>(optional)</small></label>
+          <input id="f7" name="files" type="file" multiple />
+          <div class="hint">Prefer to send files after an NDA? Tick the box below.</div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="n">Name</label><input id="n" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="c">Company</label><input id="c" name="company" autocomplete="organization" /></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="co">Country</label><input id="co" name="country" autocomplete="country-name" /></div>
+        </div>
+        <label class="check"><input type="checkbox" name="nda" /> Send me an NDA first</label>
+        <label class="check"><input type="checkbox" name="gdpr" required /> <span>I agree to the <a class="accent" href="/privacy/">privacy notice</a>.</span></label>
+        <button class="btn btn-red" type="submit" style="margin-top:10px">Send <Icon name="arrow" /></button>
+        <div class="form-note" id="formNote"></div>
+      </form>
+
+      <div class="reveal">
+        <h2 style="font-size:1.8rem">What happens next</h2>
+        <div class="commit"><span class="icon-box"><Icon name="clock" /></span><div><h3>1 · Reply in about one working day</h3><p>An engineer reads your brief and asks what we need to know.</p></div></div>
+        <div class="commit"><span class="icon-box"><Icon name="chat" /></span><div><h3>2 · Video call</h3><p>30–45 minutes on the product, the motion part and your timeline.</p></div></div>
+        <div class="commit"><span class="icon-box"><Icon name="ruler" /></span><div><h3>3 · Feasibility review in ~1 week</h3><p>Concept, selection, timeline and a cost range — free for qualified projects.</p></div></div>
+        <div class="commit" style="border-bottom:1px solid var(--line)"><span class="icon-box"><Icon name="motor" /></span><div><h3>Only need a part?</h3><p>Yes, we sell single units. Tell us what it goes into and we’ll quote the right motor and drive.</p></div></div>
+        <div class="contact-lines">
+          <div><Icon name="mail" /> Email <span class="todo">TODO</span></div>
+          <div><Icon name="chat" /> WhatsApp <span class="todo">TODO</span></div>
+          <div><Icon name="pin" /> Shenzhen, China <span class="todo">address TODO</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.getElementById("brief").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = e.target, n = document.getElementById("formNote");
+      if (!f.checkValidity()) { n.textContent = "Please fill in questions 1–2, your name, a valid email, and agree to the privacy notice."; n.classList.add("show"); f.reportValidity(); return; }
+      n.innerHTML = "<b>Preview:</b> the form is not connected yet. In the live site this brief goes to the CRM and an engineer replies within about one working day.";
+      n.classList.add("show");
+    });
+  </script>
+</Base>

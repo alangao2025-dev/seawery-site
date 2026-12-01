@@ -1,0 +1,79 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
+import Placeholder from "../components/Placeholder.astro";
+import CtaBand from "../components/CtaBand.astro";
+---
+<Base title="Team — SEAWERY" active="team">
+  <PageHero crumb="Team" eyebrow="Who we are" title="Engineers who have built motors <span class='accent'>for 17 years.</span>" lead="You should know who is building your product. Here are the people, the workshop and the documents behind SEAWERY." />
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <div class="eyebrow">Our story</div>
+        <h2>Why one team is faster.</h2>
+        <p class="lead">Many founders and small brands have a good product idea, a market and the money to build it — but no motor, electronics and tooling supply chain nearby. Finding ten suppliers and making them work together can take years.</p>
+        <p>SEAWERY has built electric motors in Shenzhen for 17 years. Today our engineers put motors, drives, control and mechanics under one roof, inside the Pearl River Delta supply chain, and typically turn an idea into a working prototype in about two months — then build it in volume.</p>
+        <p style="font-weight:700;color:var(--dark)">From idea to working product.</p>
+      </div>
+      <Placeholder class="reveal" style="min-height:460px" label="Shenzhen workshop: winding and assembly stations, full-copper windings visible" />
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">People</div><h2>Talk to the engineers, not a sales script.</h2></div>
+      <div class="grid g3">
+        <div class="person reveal">
+          <Placeholder label="Portrait, real photo, same series as the workshop shots" title="Portrait to shoot" />
+          <h3>Dr. Cao <span class="todo">full name TODO</span></h3>
+          <div class="role">Leads development projects &amp; contracts <span class="todo">title TODO</span></div>
+          <p>Signs every development contract and reviews each milestone. <span class="todo">bio TODO</span></p>
+        </div>
+        <div class="person reveal">
+          <Placeholder label="Chief engineer at the test bench" title="Portrait to shoot" />
+          <h3>Chief Engineer <span class="todo">name TODO</span></h3>
+          <div class="role">Motor, drive &amp; control</div>
+          <p>Product types developed, years of experience <span class="todo">TODO</span></p>
+        </div>
+        <div class="person reveal">
+          <Placeholder label="Electronic & mechanical engineers, group photo" title="Team photo to shoot" />
+          <h3>Engineering team</h3>
+          <div class="role">Electronics · Mechanics · Software</div>
+          <p>Electronic and mechanical engineers in one team. Headcount and product types <span class="todo">TODO</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Proof, not adjectives</div><h2>What we can send you today.</h2></div>
+      <div class="grid g4">
+        <div class="card reveal"><span class="icon-box"><Icon name="shield" /></span><h3>ISO 9001</h3><p>Quality management certificate, sent on request. <span class="todo">validity TODO</span></p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="doc" /></span><h3>NDA &amp; contract</h3><p>NDA and development contract templates — IP stays with you. <span class="todo">legal review</span></p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="youtube" /></span><h3>Factory &amp; test video</h3><p>Winding, assembly and test benches, filmed on site. <span class="todo">to film</span></p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="wave" /></span><h3>Test data</h3><p>Torque, temperature-rise and life test records for components.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container split">
+      <div class="reveal">
+        <div class="eyebrow">Where we are</div>
+        <h2>Engineered &amp; built in Shenzhen, China.</h2>
+        <p class="lead">We are open about where your product is made. Visit the workshop, or ask for a live video walk-through.</p>
+        <ul class="ticks">
+          <li>Inside the Pearl River Delta electronics and tooling supply chain</li>
+          <li>Engineering and production in one place</li>
+          <li>English communication; video calls in your working hours <span class="todo">confirm</span></li>
+        </ul>
+      </div>
+      <Placeholder dark class="reveal" style="min-height:380px" label="Building exterior or test lab overview" />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

@@ -1,0 +1,26 @@
+---
+// Brand book B4.1 graphic elements: concentric thin rings (stator cross-section) + one copper arc
+const { class: cls = "", slots = true, light = false } = Astro.props;
+const stroke = light ? "#D6DBE1" : "#4A535D";
+const n = 24;
+const slotPaths = Array.from({ length: n }, (_, i) => {
+  const a = (i / n) * Math.PI * 2;
+  const r1 = 168, r2 = 214, w = 0.055;
+  const p = (r: number, aa: number) => `${(300 + r * Math.cos(aa)).toFixed(1)},${(300 + r * Math.sin(aa)).toFixed(1)}`;
+  return `M${p(r1, a - w)} L${p(r2, a - w * 0.8)} L${p(r2, a + w * 0.8)} L${p(r1, a + w)}`;
+}).join(" ");
+---
+<svg class={cls} viewBox="0 0 600 600" fill="none" aria-hidden="true">
+  <g stroke={stroke} stroke-width="1.2">
+    <circle cx="300" cy="300" r="290" opacity=".55"/>
+    <circle cx="300" cy="300" r="250"/>
+    <circle cx="300" cy="300" r="214" opacity=".8"/>
+    {slots && <g class="spin"><path d={slotPaths} opacity=".85"/></g>}
+    <circle cx="300" cy="300" r="160"/>
+    <circle cx="300" cy="300" r="112" opacity=".7"/>
+    <circle cx="300" cy="300" r="46"/>
+    <circle cx="300" cy="300" r="18" opacity=".7"/>
+  </g>
+  <path d="M300 50 A250 250 0 0 1 516.5 175" stroke="#B8733D" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="516.5" cy="175" r="6" fill="#B8733D"/>
+</svg>

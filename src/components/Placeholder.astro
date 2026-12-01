@@ -1,0 +1,8 @@
+---
+import Icon from "./Icon.astro";
+const { label, title = "Photo to shoot", dark = false, class: cls = "", style = "" } = Astro.props;
+---
+<div class={`ph ${dark ? "dark-ph" : ""} ${cls}`} style={style}>
+  <Icon name="camera" class="ph-icon" />
+  <div class="ph-label"><b><Icon name="camera" />{title}</b>{label}</div>
+</div>

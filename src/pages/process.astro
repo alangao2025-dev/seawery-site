@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { steps } from "../data";
+const detail = [
+  { icon: "chat", you: "Share the brief: product, what the moving part must do, stage, quantity, timeline, target market.", we: "Reply within about one working day and ask what the product is for. Send an NDA if you want one first." },
+  { icon: "ruler", you: "Join a video call with our engineers.", we: "Deliver a feasibility review in about one week: concept, selection, timeline, cost range." },
+  { icon: "doc", you: "Sign the NDA and development contract; pay the first milestone.", we: "Set milestones, deliverables and IP terms in writing — the design is yours." },
+  { icon: "flask", you: "Review progress every two weeks; test the prototype.", we: "Design structure, motor, drive, control and software; build and test in Shenzhen." },
+  { icon: "factory", you: "Approve the pre-production sample and place the volume order.", we: "Build in volume with first-article and outgoing inspection; ship with itemized freight and duties." },
+];
+const faq = [
+  { q: "Will you copy my design?", a: "We sign an NDA before you share details. The development contract states that the IP belongs to you, and spells out who owns drawings and tooling. Products we develop for you carry your brand, not ours." },
+  { q: "How much does development cost?", a: "It depends on the product, so we don’t publish prices. After the 1-week feasibility review you get a cost range; the contract lists the development fee by milestone (typically 30 / 40 / 30), separate from unit price, freight and duties." },
+  { q: "How long does it take?", a: "A working prototype typically takes about two months from an agreed brief. That is a typical figure, not a guarantee — the timeline we agree with you goes into the contract." },
+  { q: "I only need a motor. Can I buy just one?", a: "Yes. We sell single units and small batches. We’ll ask what product it goes into — load and duty cycle change which drive fits — and quote the right set." },
+  { q: "Where are products made?", a: "Engineered and built in Shenzhen, China. Products are marked Made in China. We don’t hide where things are made; you are welcome to see the team and the workshop." },
+  { q: "Are there projects you don’t take?", a: "Yes. We check the end use before accepting a project. We don’t take projects for sanctioned destinations or for military or dual-use applications, and we don’t compete on lowest-price standard parts." },
+];
+---
+<Base title="How we work — SEAWERY" active="solutions">
+  <PageHero crumb="How we work" eyebrow="The whole process" title="Five steps from brief to volume. <span class='accent'>Every step in writing.</span>" lead="What you do, what we do, and what you get at each stage — so there are no surprises about time, money or ownership." />
+
+  <section class="section">
+    <div class="container">
+      <div class="process reveal">
+        {steps.map((s, i) => (
+          <div class="step"><div class="n"><span>{i + 1}</span></div><span class="time">{s.time}</span><h3>{s.t}</h3><p>{s.d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Step by step</div><h2>Who does what.</h2></div>
+      <div class="table-wrap reveal">
+        <table class="cmp">
+          <thead><tr><th>Step</th><th>You</th><th class="us">SEAWERY</th></tr></thead>
+          <tbody>
+            {steps.map((s, i) => (
+              <tr><th><span style="display:flex;gap:10px;align-items:center"><span class="icon-box" style="width:40px;height:40px;border-radius:10px"><Icon name={detail[i].icon} /></span>{i + 1}. {s.t}</span></th><td>{detail[i].you}</td><td class="us">{detail[i].we}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Service commitments</div><h2>What we aim for — and what goes in the contract.</h2></div>
+      <div class="grid g3">
+        <div class="card reveal"><span class="icon-box"><Icon name="clock" /></span><h3>First reply</h3><p>Within about one working day.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="ruler" /></span><h3>Feasibility review</h3><p>About one week after the video call.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="flask" /></span><h3>Working prototype</h3><p>Typically about two months.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="team" /></span><h3>Progress</h3><p>Video progress call every two weeks; milestone reviews.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="shield" /></span><h3>After sales</h3><p>Remote diagnosis and spare parts. Warranty terms <span class="todo">TODO confirm</span></p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="doc" /></span><h3>In writing</h3><p>Only what is written in the contract counts. We don’t promise what we haven’t confirmed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist anchor" id="faq">
+    <div class="container split top">
+      <div><div class="eyebrow">FAQ</div><h2>Questions founders ask first.</h2><p class="lead">Still unsure? Ask us directly — an engineer will answer.</p><a class="btn btn-red" href="/contact/">Ask a question <Icon name="arrow" /></a></div>
+      <div class="faq">
+        {faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

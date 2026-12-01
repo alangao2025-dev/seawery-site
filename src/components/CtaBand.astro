@@ -1,0 +1,25 @@
+---
+import Icon from "./Icon.astro";
+import Rings from "./Rings.astro";
+const {
+  title = "Your product doesn’t need ten suppliers.",
+  soft = "It needs one team that makes it work.",
+  text = "Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details.",
+} = Astro.props;
+---
+<section class="section tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <Rings class="bg-rings" slots={false} />
+      <div class="cut"></div>
+      <div style="position:relative">
+        <h2>{title}<br /><span class="soft">{soft}</span></h2>
+        <p>{text}</p>
+        <div class="btn-row">
+          <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
+          <a class="btn btn-line on-dark" href="/process/">See how we work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

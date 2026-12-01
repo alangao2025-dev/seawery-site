@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
+import Placeholder from "../components/Placeholder.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { cases } from "../data";
+---
+<Base title="Case Library — SEAWERY" active="cases">
+  <PageHero crumb="Case Library" eyebrow="Case Library" title="Real projects. <span class='accent'>Published only with permission.</span>" lead="Every project here was developed and built by our team. We publish client names, photos and results only after written approval — until then, ask us for a one-to-one walkthrough." />
+
+  <section class="section">
+    <div class="container">
+      <div class="note-box reveal mb-l">These five projects are completed. Full case studies (problem → solution → result, with photos and test video) go live once each client approves. Until then they are shown in one-to-one calls only.</div>
+      <div class="grid" style="gap:28px">
+        {cases.map((c, i) => (
+          <article class="case reveal" style="flex:none;width:100%" id={c.slug}>
+            <Placeholder title="Case photo · after approval" label={c.photo} />
+            <div class="case-body">
+              <span class="tag">{String(i + 1).padStart(2, "0")} · {c.sector} · {c.region}</span>
+              <h3>{c.title}</h3>
+              <dl>
+                <div><dt>Challenge</dt><dd>{c.challenge}</dd></div>
+                <div><dt>Solution</dt><dd>{c.solution}</dd></div>
+                <div><dt>Outcome</dt><dd>{c.outcome}</dd></div>
+              </dl>
+              <div class="case-foot">
+                <span class="badge">Pending client approval</span>
+                <a class="link-arrow" href="/contact/">Ask for a walkthrough <Icon name="arrow" /></a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Application directions</div><h2>Not built yet — but in our range.</h2><p class="lead">These are fields we can take on. They are labelled as illustrations, not case studies.</p></div>
+      <div class="grid g3">
+        <div class="card reveal"><span class="badge grey">Illustration</span><h3>Lawn mowers</h3><p>Weather-ready BLDC drive and control for outdoor machines.</p></div>
+        <div class="card reveal"><span class="badge grey">Illustration</span><h3>Pool cleaners</h3><p>Sealed motors and drives for wet environments.</p></div>
+        <div class="card reveal"><span class="badge grey">Illustration</span><h3>Solar-panel cleaning robots</h3><p>Drive, control and mechanics for autonomous cleaning.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Have a product like these?" soft="Let’s talk about yours." />
+</Base>

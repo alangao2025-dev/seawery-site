@@ -1,0 +1,199 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Rings from "../components/Rings.astro";
+import Placeholder from "../components/Placeholder.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { cases, steps } from "../data";
+
+const services = [
+  { icon: "cube", t: "Product Development", d: "Structure, motor and transmission, drive and control, software — <b>designed together</b> so the whole machine works, not just the parts.", href: "/solutions/" },
+  { icon: "flask", t: "Prototype & Test", d: "Engineering prototypes built and tested in Shenzhen. A working prototype in <b>about two months</b> is typical.", href: "/solutions/#prototype" },
+  { icon: "factory", t: "Volume Production", d: "After development we build it in volume — machines, modules or parts, <b>under your brand</b>, with inspection records.", href: "/solutions/#volume" },
+  { icon: "motor", t: "Components", d: "BLDC and PM motors, drives, control boards, joint modules. <b>Single units available.</b> Prices on request.", href: "/components/" },
+];
+---
+<Base active="home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div style="position:relative;z-index:2">
+        <div class="eyebrow">Electromechanical product development &amp; manufacturing</div>
+        <h1>From idea to<br /><span class="accent">working product.</span></h1>
+        <p class="lead">SEAWERY builds on 17 years of motor manufacturing in Shenzhen. Our engineers handle motors, drives, control and mechanics under one roof — and typically turn an idea into a working prototype in about two months, then build it in volume.</p>
+        <div class="btn-row">
+          <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
+          <a class="btn btn-line on-dark" href="/process/">See how we work</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-shape">
+          <Rings class="motor-svg" />
+          <div class="ph-label" style="background:rgba(30,35,41,.82);color:#B9C0C8"><b><Icon name="camera" />Hero photo / video to shoot</b>Engineer tuning a joint module on the test bench — real people, real workshop (no stock images)</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-cut"></div>
+    <div class="hero-scroll">Scroll<i></i></div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section">
+    <div class="container">
+      <p class="big-line reveal">Motors, drives, control and mechanics. <span class="soft">One team is responsible for the whole machine — not ten suppliers who each own a part.</span></p>
+      <div class="stats reveal">
+        <div class="stat"><div class="num">17<small>yrs</small></div><p>of motor manufacturing in Shenzhen</p></div>
+        <div class="stat"><div class="num">~2<small>months</small></div><p>typical time from brief to a working prototype</p></div>
+        <div class="stat"><div class="num">1<small>week</small></div><p>feasibility review: concept, selection, timeline, cost range</p></div>
+        <div class="stat"><div class="num">1<small>contract</small></div><p>for motors, drives, control and mechanics</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE WORK WITH (Morpho: "Featured on") -->
+  <section>
+    <div class="container">
+      <div class="strip reveal">
+        <span class="lbl">Built for</span>
+        <span class="item">Hardware founders</span>
+        <span class="item">Small &amp; mid-size brands</span>
+        <span class="item">Robotics teams</span>
+        <span class="item">Equipment &amp; machine builders</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES (Morpho: "Ideas we produced") -->
+  <section class="section">
+    <div class="container cases">
+      <div class="sec-head split">
+        <div>
+          <div class="eyebrow">Case Library</div>
+          <h2 class="mb-0">Products we have built.</h2>
+        </div>
+        <div class="slider-ctrl">
+          <button type="button" data-dir="-1" aria-label="Previous case"><Icon name="left" /></button>
+          <button type="button" data-dir="1" aria-label="Next case"><Icon name="arrow" /></button>
+        </div>
+      </div>
+      <div class="case-track" id="caseTrack">
+        {cases.map((c, i) => (
+          <article class="case">
+            <Placeholder title="Case photo · after approval" label={c.photo} />
+            <div class="case-body">
+              <span class="tag">{String(i + 1).padStart(2, "0")} · {c.sector}</span>
+              <h3>{c.title}</h3>
+              <dl>
+                <div><dt>Challenge</dt><dd>{c.challenge}</dd></div>
+                <div><dt>Solution</dt><dd>{c.solution}</dd></div>
+                <div><dt>Outcome</dt><dd>{c.outcome}</dd></div>
+              </dl>
+              <div class="case-foot">
+                <span class="badge">Pending client approval</span>
+                <a class="link-arrow" href="/case-studies/">All cases <Icon name="arrow" /></a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="section mist">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">What we do</div>
+        <h2>One team, from the first sketch to the shipping carton.</h2>
+        <p class="lead">Most hardware delays happen between suppliers. We keep the motor, the electronics and the mechanics in one engineering team and one factory network in the Pearl River Delta.</p>
+      </div>
+      <div class="grid g4">
+        {services.map((s) => (
+          <a class="card reveal" href={s.href}>
+            <span class="icon-box"><Icon name={s.icon} /></span>
+            <h3>{s.t}</h3>
+            <p set:html={s.d} />
+            <span class="link-arrow">Learn more <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE DO IT -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head split">
+        <div>
+          <div class="eyebrow">How we do it</div>
+          <h2 class="mb-0">Five steps. Every step in writing.</h2>
+        </div>
+        <a class="btn btn-line" href="/process/">Explore the full process <Icon name="arrow" /></a>
+      </div>
+      <div class="process reveal">
+        {steps.map((s, i) => (
+          <div class="step">
+            <div class="n"><span>{i + 1}</span></div>
+            <span class="time">{s.time}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY SEAWERY -->
+  <section class="section dark">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Why SEAWERY</div>
+        <h2>We make the motor. <span style="color:var(--steel-light)">And everything around it.</span></h2>
+        <p class="lead">Two common ways to build electromechanical products — and where we are different.</p>
+      </div>
+      <div class="table-wrap reveal" style="border-color:#333A42">
+        <table class="cmp">
+          <thead><tr><th></th><th>Motor-only suppliers</th><th>Design studios</th><th class="us">SEAWERY</th></tr></thead>
+          <tbody>
+            <tr><th>Scope</th><td>Deliver the motor; making the machine work is your job</td><td>Deliver drawings and a prototype; production needs another factory</td><td class="us">Motor, drive, control and mechanics — responsible for the working machine</td></tr>
+            <tr><th>Speed</th><td>Fast for parts, but you integrate several vendors</td><td>Longer design cycles; prototypes often outsourced</td><td class="us">Typically about two months to a working prototype; testing in Shenzhen</td></tr>
+            <tr><th>Cost clarity</th><td>Low part price; integration cost lands on you</td><td>Design fee, then production cost quoted separately</td><td class="us">One contract; development fee, unit price, freight and duties listed separately</td></tr>
+            <tr><th>Motor know-how</th><td>Strong</td><td>Usually buys motors in</td><td class="us">17 years of motor manufacturing; full-copper windings on export units</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMITMENTS (Morpho: testimonials — replaced until real, approved quotes exist) -->
+  <section class="section">
+    <div class="container split top">
+      <div>
+        <div class="eyebrow">Working with us</div>
+        <h2>What you can hold us to.</h2>
+        <p class="lead">Hardware founders tell us the same worries: delays, surprise costs, and someone copying their design. These are the things we put in writing.</p>
+        <a class="btn btn-red" href="/contact/">Start with a 1-week review <Icon name="arrow" /></a>
+      </div>
+      <div>
+        <div class="commit reveal"><span class="icon-box"><Icon name="shield" /></span><div><h3>NDA first. Your IP stays yours.</h3><p>Sign an NDA before you share details. The development contract states that the design, drawings and tooling ownership belong to you.</p></div></div>
+        <div class="commit reveal"><span class="icon-box"><Icon name="coins" /></span><div><h3>Pay by milestones</h3><p>Development fees are split into milestones — typically 30 / 40 / 30 — so you pay as you see progress.</p></div></div>
+        <div class="commit reveal"><span class="icon-box"><Icon name="doc" /></span><div><h3>Itemized quotes</h3><p>Development fee, unit price, freight and duties are listed line by line. No prices hidden in a bundle.</p></div></div>
+        <div class="commit reveal"><span class="icon-box"><Icon name="chat" /></span><div><h3>Straight answers</h3><p>Progress call every two weeks. If something can’t be done, or a risk appears, we say so early.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <script is:inline>
+    (function () {
+      var t = document.getElementById("caseTrack");
+      document.querySelectorAll(".slider-ctrl button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var c = t.querySelector(".case");
+          t.scrollBy({ left: (c.offsetWidth + 24) * Number(b.dataset.dir), behavior: "smooth" });
+        });
+      });
+    })();
+  </script>
+</Base>
