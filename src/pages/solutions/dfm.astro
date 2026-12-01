@@ -1,0 +1,140 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
+import Placeholder from "../../components/Placeholder.astro";
+import CtaBand from "../../components/CtaBand.astro";
+
+const pains = [
+  { n: "01", t: "Factories quote on looks, not on whether the design can be built in volume." },
+  { n: "02", t: "Motor, drive and structure are designed by different suppliers. At integration you find the torque is short, the motor runs hot, or the noise is too high." },
+  { n: "03", t: "Design flaws surface only after tooling. Every fix means new steel, new samples and months lost." },
+];
+
+const checks = [
+  {
+    icon: "motor",
+    t: "Electromechanical matching",
+    items: [
+      "<b>Motor matching</b> — torque, speed, efficiency and temperature rise calculated against your real load, so power is neither short nor oversized.",
+      "<b>Drive &amp; control</b> — speed-control scheme and over-current / over-temperature protection reviewed by our engineers; EMC risks screened with an accredited test lab.",
+      "<b>System fit</b> — mounting space, heat path and wiring checked between motor, control board and structure.",
+    ],
+  },
+  {
+    icon: "ruler",
+    t: "Structure &amp; process checks",
+    items: [
+      "<b>Tolerance analysis</b> — part fit, assembly clearance and material behaviour.",
+      "<b>Structural validation</b> — strength and durability reviewed in-house; vibration and noise tests run with a qualified partner.",
+      "<b>Mold-flow analysis</b> — run with our tooling partner to catch sink marks, warpage, weld lines and parting-line risks before steel is cut.",
+      "<b>Assembly review</b> — assembly order, fastening and adhesives, so the line can repeat the build every time.",
+    ],
+  },
+  {
+    icon: "team",
+    t: "One team reviews it together",
+    items: [
+      "Motor, electronics and mechanical engineers review with our supply-chain team at the same time. Specialist tests are run by long-term third-party partners — SEAWERY coordinates them and stays responsible for the result.",
+      "Every risk is flagged and solved before steel is cut.",
+      "Review reports and 3D visuals are shared with you; you sign off every key design decision.",
+    ],
+  },
+];
+
+const protos = [
+  { icon: "motor", t: "Motor sample", d: "A motor built to your torque, speed and mounting size, tested for efficiency, temperature rise, noise and performance curves." },
+  { icon: "chip", t: "Drive & control board", d: "PCB prototyped and assembled, firmware flashed, and speed control, positioning and protection functions tuned." },
+  { icon: "cube", t: "Working whole-machine prototype", d: "Structural parts 3D-printed or CNC-machined, motor and board installed, then the whole machine tested for running, load and reliability." },
+];
+
+const deliverables = [
+  { icon: "doc", t: "DFM review report", d: "Design change recommendations, mold-flow analysis (issued by our tooling partner) and a risk list." },
+  { icon: "wave", t: "Motor performance report", d: "Torque, speed, efficiency, temperature-rise and noise data." },
+  { icon: "flask", t: "System test report", d: "Running, load and reliability results from whole-machine integration." },
+  { icon: "ruler", t: "Production-ready file pack", d: "Revised CAD, engineering drawings, Gerber files and BOM." },
+  { icon: "truck", t: "Working prototype", d: "Shipped to you for your own hands-on testing." },
+  { icon: "factory", t: "Clean hand-off to tooling", d: "A validated design, ready to go into molds with confidence." },
+];
+---
+<Base title="Design for Manufacturability (DFM) — SEAWERY" description="SEAWERY's DFM process validates motor, drive, control and structure before tooling — catching risks early, protecting your margin and your launch window." active="solutions">
+  <PageHero crumb="Solutions / Design for Manufacturability" eyebrow="Design for Manufacturability" title="A design that looks good must also <span class='accent'>run — and be buildable.</span>" lead="SEAWERY’s DFM process validates your product before tooling — motor, drive, control and structure together. We catch the risks early, protect your margin and keep your launch window.">
+    <div class="btn-row" style="margin-top:32px">
+      <a class="btn btn-red" href="/contact/">Book a project call <Icon name="arrow" /></a>
+      <a class="btn btn-line on-dark" href="/process/">See the whole process</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Sound familiar?</div><h2>Where hardware projects go wrong.</h2></div>
+      <div class="grid g3">
+        {pains.map((p) => (
+          <div class="card reveal"><div class="stat" style="padding:0"><div class="num" style="font-size:2.4rem;color:var(--red)">{p.n}</div></div><p style="margin-top:18px;color:var(--ink);font-size:1.02rem">{p.t}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">What DFM checks</div>
+        <h2>“Looks like it works, can’t be built” is the #1 killer of electromechanical products.</h2>
+        <p class="lead">Many problems don’t show on a drawing: a motor that can’t carry the load, a control board that picks up interference, a structure that won’t assemble. Found in mass production, they are found too late. Our DFM tests your design against real production and real use — before you pay for molds.</p>
+      </div>
+      <div class="grid g3">
+        {checks.map((c) => (
+          <div class="card reveal">
+            <span class="icon-box"><Icon name={c.icon} /></span>
+            <h3 set:html={c.t} />
+            <ul class="ticks" style="margin:6px 0 0;font-size:.95rem">
+              {c.items.map((i) => <li set:html={i} />)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Prototyping as validation</div>
+        <h2>Prototypes that prove it works — not just how it looks.</h2>
+        <p class="lead">Our prototypes test whether the product runs reliably and whether it can be built in volume. They use production processes and production materials, so the performance you measure is the performance you will ship.</p>
+      </div>
+      <div class="grid g3">
+        {protos.map((x) => (
+          <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
+        ))}
+      </div>
+      <Placeholder class="reveal mt-l" style="min-height:360px" label="DFM review on screen next to the prototype on the bench: motor, drive board and housing laid out" />
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Deliverables</div><h2>What you get at the end of DFM.</h2></div>
+      <div class="grid g3">
+        {deliverables.map((x) => (
+          <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
+        ))}
+      </div>
+      <div style="margin-top:40px"><a class="btn btn-line" href="/process/">See the whole process <Icon name="arrow" /></a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Why DFM with SEAWERY</div><h2>Reviewed by people who build motors.</h2></div>
+      <div class="grid g3">
+        <div class="card reveal"><span class="icon-box"><Icon name="motor" /></span><h3>Motor people do the review</h3><p>17 years of motor design and manufacturing. Power-train problems are spotted at a glance.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="team" /></span><h3>One team, no gaps</h3><p>Motor, drive, control and structure are reviewed by one team — no “each part passed, the product didn’t”.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="clock" /></span><h3>Prototype in about two months</h3><p>Core parts are made in-house and supporting parts are sampled in days, so validation and iteration move fast. About two months is typical, not a guarantee.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Don’t find out at tooling that it won’t run." soft="Ten revisions on paper beat one regret in production." text="Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details." />
+</Base>
