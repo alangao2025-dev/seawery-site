@@ -3,46 +3,172 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import PageHero from "../../components/PageHero.astro";
 import CtaBand from "../../components/CtaBand.astro";
-import { steps } from "../../data";
 
+// Source: "About - Why海布里.docx" (client-approved Chinese copy)
 const fails = [
-  { t: "Not designed for production", d: "The prototype runs, but in volume the yield is low and the cost is high — back to the drawing board." },
-  { t: "Endless rework", d: "Motor, electronics and structure are designed apart. Interfaces don’t match, and every change means a new round of samples." },
-  { t: "A scattered supply chain", d: "Several suppliers each own one piece. Communication is slow, and when something fails, everyone points at someone else." },
-  { t: "Cost overruns", d: "Tooling, sampling and revision fees keep adding up, and each layer adds its markup — until the margin is gone." },
-  { t: "IP leaks", d: "Drawings pass through many outside factories. Copies can appear before your product even launches." },
-  { t: "Launch keeps slipping", d: "Delays pile up, cash runs out, and the market window closes." },
+  { t: "Not designed for production", d: "The prototype runs, but in volume the yield is low and the cost is high — so it’s back to the drawing board." },
+  { t: "Endless rework", d: "Motor, electronics and structure are designed separately. The interfaces don’t match, and every change means a new round of samples." },
+  { t: "A scattered supply chain", d: "Several suppliers each own one piece. Communication is costly, and when something goes wrong, everyone blames someone else." },
+  { t: "Cost overruns", d: "Tooling, sampling and revision costs keep rising, and every layer adds its markup until the margin is gone." },
+  { t: "IP leaks", d: "Drawings pass through many outside suppliers. Copies may appear before your product even launches." },
+  { t: "Launch keeps slipping", d: "Delay follows delay, cash runs out, and the market window closes." },
 ];
 
 const edges = [
-  { icon: "motor", t: "We make the motor", d: "17 years of motor design and manufacturing. The core power parts are designed and built in-house, and tuned to your product." },
-  { icon: "team", t: "One team for the whole machine", d: "Motor, drive, control and mechanics are designed by one team. Problems are solved on the drawing, not between suppliers." },
-  { icon: "clock", t: "Prototype in about two months — then straight to volume", d: "Prototypes use production processes and materials, and supporting parts are sampled in days. About two months is typical, not a guarantee." },
-  { icon: "shield", t: "Your design stays safe. Quality stays the same.", d: "NDA first; core work stays in-house; partner factories only see their own part. A written quality standard, in-process audits and pre-production sample approval keep every batch consistent." },
+  { icon: "flask", t: "Prototypes built to production standard", d: "A manufacturability review starts on day one. Prototypes use production processes and materials, so the performance you test is the performance you ship." },
+  { icon: "team", t: "One team, done right the first time", d: "Motor, drive, control and mechanics are designed together by one team, so problems are solved on the drawing." },
+  { icon: "chat", t: "One point of contact, start to finish", d: "Our supplier network, built over 17 years, becomes your supply chain. From prototype to volume, you talk to one team: ours." },
+  { icon: "coins", t: "Fewer links, clear costs", d: "No layers of subcontracting and no endless revisions. The cost structure is clear from the start, so you know your unit price before volume." },
+  { icon: "shield", t: "Core technology stays in-house", d: "Core work is done inside SEAWERY, drawings don’t pass from hand to hand, and we sign an NDA to protect your design." },
+  { icon: "clock", t: "Samples in days", d: "We make the core parts ourselves and supporting parts are sampled in days. Every milestone has a date, and a working prototype typically takes about two months." },
+];
+
+type Group = { h: string; items: string[] };
+const stages: { t: string; d: string; groups: Group[]; note?: string; out: string }[] = [
+  {
+    t: "Project kick-off",
+    d: "Kick-off calls and a feasibility review define your goals, budget and product scope, and end in a clear project proposal.",
+    groups: [
+      { h: "Kick-off calls", items: [
+        "<b>Business call</b> — budget, funding source (investors, crowdfunding or self-funded) and launch goals.",
+        "<b>Product call</b> — we review your brief and files and sort features into must-have, nice-to-have and optional.",
+      ]},
+      { h: "Feasibility review", items: [
+        "Our engineering and supply-chain teams review feasibility together.",
+        "Open questions go back to you right away.",
+      ]},
+      { h: "Proposal", items: [
+        "<b>Complete files</b> — we quote prototype, tooling and volume production directly.",
+        "<b>Files incomplete</b> — we issue a development proposal with milestones and one all-in price, so there are no months of back-and-forth invoices.",
+      ]},
+    ],
+    out: "Feasibility review and project proposal.",
+  },
+  {
+    t: "Product development",
+    d: "Industrial, mechanical and electronic design turn the idea into a manufacturable design, validated with prototypes and DFM files.",
+    groups: [
+      { h: "Engineering design", items: [
+        "<b>Industrial design (ID)</b> — appearance, ergonomics, user experience.",
+        "<b>Mechanical design (MD)</b> — structure, material choice, assembly method.",
+        "<b>Motor &amp; drive control</b> — motor selection or custom design, drive scheme, control algorithms.",
+        "<b>Electronics</b> — schematics, PCB layout, Gerber files, firmware.",
+        "<b>BOM</b> — first bill of materials.",
+      ]},
+      { h: "Prototyping", items: [
+        "<b>3D-printed prototypes</b> — prove the concept, form and fit.",
+        "<b>CNC prototypes</b> — look and feel close to production; right for investor demos and crowdfunding.",
+        "<b>Silicone molds</b> — soft parts that need real flexibility, texture and durability.",
+      ]},
+      { h: "How we work with you", items: [
+        "Milestones and deadlines tracked in a project-management tool.",
+        "You review and approve CAD, drawings and key design decisions step by step.",
+        "Test reports, photos and videos, regular video calls, and prototypes shipped to you for hands-on testing.",
+      ]},
+    ],
+    note: "The design is proven manufacturable — no “beautiful but unbuildable” products.",
+    out: "DFM file pack (CAD, drawings, Gerber, BOM) and a working functional prototype.",
+  },
+  {
+    t: "Tooling",
+    d: "The design becomes precision molds, through DFM analysis, first trial samples and a pilot run — the groundwork for volume production.",
+    groups: [
+      { h: "DFM analysis", items: [
+        "Full manufacturability analysis, including mold-flow analysis.",
+        "Sink marks, warpage, weld lines and air traps identified before steel is cut.",
+      ]},
+      { h: "Mold making", items: [
+        "Precision steel molds made by CNC, EDM and polishing.",
+        "Steel chosen per part, e.g. 718H, S136H, NAK80.",
+        "Cooling channels, cavities, ejection and surface texture designed for stable, repeatable production.",
+      ]},
+      { h: "First trial (T1)", items: [
+        "Surface finish, dimensions and fit checked.",
+        "Flash, short shots and flow marks fixed before approval.",
+      ]},
+      { h: "Pilot run", items: [
+        "Assembly, quality control and product performance validated in a small batch.",
+        "Pilot units can be used for marketing, certification and investor demos.",
+      ]},
+    ],
+    out: "DFM report, T1 samples and a validated pilot run.",
+  },
+  {
+    t: "Volume production",
+    d: "A strict quality system, part-level traceability and a customer-approved pre-production sample keep quality stable at scale.",
+    groups: [
+      { h: "Quality system", items: [
+        "<b>Pre-production sample</b> — the final product is sent to you for approval before volume.",
+        "<b>Quality standard</b> — tolerances, inspection methods and defect classes, agreed by SEAWERY, you and the suppliers.",
+        "<b>QA and QC throughout</b> — audits during production and inspection of finished goods, so a defect never spreads to thousands of units.",
+      ]},
+      { h: "Core-component control", items: [
+        "Motors are made by SEAWERY; key parts such as batteries, sensors, PCBs and chips are bought directly from trusted suppliers.",
+        "Every part passes incoming inspection before assembly.",
+        "This protects your IP and keeps every unit consistent.",
+      ]},
+      { h: "Assembly", items: [
+        "Assembled in our own facility or at an audited partner factory.",
+        "Line setup, operator training and station-level checks keep the build repeatable.",
+      ]},
+    ],
+    out: "Approved pre-production sample, quality standard, QA reports and volume product ready to ship.",
+  },
+  {
+    t: "Logistics &amp; delivery",
+    d: "Packaging, compliance and global shipping handled in one place, including overseas warehousing, customs clearance and shipment tracking.",
+    groups: [
+      { h: "Packaging &amp; compliance", items: [
+        "Retail packaging, carton specs, pallet plans and labels.",
+        "Safety marks, barcodes and certifications.",
+      ]},
+      { h: "Freight &amp; customs", items: [
+        "Courier, air and sea freight coordinated.",
+        "EXW, FOB, DDP and DDU terms; customs clearance and documents.",
+      ]},
+      { h: "Warehousing &amp; delivery", items: [
+        "Third-party warehouses in the US, Europe and Asia: drop-shipping, stock reports and replenishment support.",
+        "Shipment tracking, cargo insurance and last-mile delivery.",
+      ]},
+    ],
+    out: "Packaging and shipping documents, customs clearance, optional overseas-warehouse setup.",
+  },
+  {
+    t: "Long-term partnership",
+    d: "Early scheduling, flexible batches and steady communication build a reliable reorder rhythm.",
+    groups: [
+      { h: "Reorders", items: [
+        "Some clients reorder on a fixed cycle; others come back after one to two years.",
+        "<b>Early reminders</b> before holidays and Chinese New Year, so stock and production are planned in time.",
+        "<b>Flexible batches</b> — for example, 5,000 units split into 2,500 + 2,500.",
+      ]},
+    ],
+    out: "Our goal: to be your long-term manufacturing partner, not a one-off supplier.",
+  },
 ];
 
 const faq = [
-  { q: "Isn’t an NDA enough to protect my IP?", a: "An NDA is the start, not the whole answer. We sign one before you share details, and the contract states the IP is yours. On top of that, protection is built into how we work: core motor and drive work stays in-house, and partner factories only make their own part — no outside factory holds the complete design." },
-  { q: "Are you an outsourcing or sourcing agent?", a: "No. SEAWERY designs and builds its own motors, and our own engineers develop the drive, control and mechanics. Supporting processes such as tooling, PCB assembly and injection molding go to long-term, audited partner factories in the Pearl River Delta — we manage their quality and delivery, and we stay responsible to you from start to finish." },
-  { q: "What’s your minimum order?", a: "For motors and drives, single units and small batches are fine. For whole-machine projects, the minimum depends on the product and process; we confirm it in the feasibility review." },
-  { q: "Can you handle large-scale projects?", a: "Yes. The same team takes a product from concept and prototype through pilot runs to volume production, so nothing is lost in a hand-over to another factory." },
+  { q: "I only have an idea, no drawings. Can we work together?", a: "Yes. Many clients start with just a sketch or a written description. We talk through your needs, assess feasibility, then issue a development proposal with milestones and start from the design." },
+  { q: "How long does a prototype take?", a: "A working prototype typically takes about two months, depending on product complexity, how complete your files are, and how fast feedback comes back. At kick-off we give you a timeline for every milestone." },
+  { q: "What’s your minimum order quantity?", a: "We support everything from small pilot runs to volume production; the exact minimum depends on the product and process. If you want to test the market first, you can start with a small pilot run." },
+  { q: "Do you outsource the work?", a: "No. The core motor, drive, control and structural design is all done by SEAWERY. Supporting processes go to audited, long-term partner factories, and we control their quality and delivery — from start to finish, we are the ones responsible to you." },
 ];
 ---
-<Base title="Why SEAWERY — Electromechanical Product Development" description="Most hardware projects fail on rework, IP leaks or slipping launches. Why founders build their electromechanical products with SEAWERY." active="about">
-  <PageHero crumb="About / Why SEAWERY" eyebrow="Why SEAWERY" title="Rework, IP leaks, lost margin. <span class='accent'>We built our way around all three.</span>" lead="One team covers motor, drive, control and structure, and solves problems at the design stage. Core technology doesn’t pass through many hands, and fewer links keep costs clear. We deliver a product that can lead its market — not another project stuck at the prototype stage.">
+<Base title="Why SEAWERY — Electromechanical Product Development" description="Rework, design leaks and lost margin are the three biggest traps in hardware. Why founders build their electromechanical products with SEAWERY." active="about">
+  <PageHero crumb="About / Why SEAWERY" eyebrow="About SEAWERY" title="Why <span class='accent'>SEAWERY?</span>" lead="Rework, design leaks and lost margin are the three biggest traps in hardware projects. At SEAWERY, one team covers motor, drive, control and structure, and solves problems at the design stage. Core technology doesn’t pass through many hands, so your design is safer; fewer links keep costs clear and under control. We deliver products that lead their market — not another failed prototype.">
     <div class="btn-row" style="margin-top:32px">
-      <a class="btn btn-red" href="/contact/">Book a project call <Icon name="arrow" /></a>
-      <a class="btn btn-line on-dark" href="/process/">See how we work</a>
+      <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
+      <a class="btn btn-line on-dark" href="#process">Our process</a>
     </div>
   </PageHero>
 
   <section class="section">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">The problem</div><h2>Why most hardware projects fail.</h2></div>
+      <div class="sec-head"><div class="eyebrow">The problem</div><h2>Why do most hardware projects fail?</h2></div>
       <div class="grid g3">
         {fails.map((f, i) => (
           <div class="card reveal">
-            <div style="font-size:2.2rem;font-weight:800;letter-spacing:-.04em;color:var(--red);line-height:1">{String(i + 1).padStart(2, "0")}</div>
+            <div class="big-n">{String(i + 1).padStart(2, "0")}</div>
             <h3>{f.t}</h3>
             <p>{f.d}</p>
           </div>
@@ -53,12 +179,8 @@ const faq = [
 
   <section class="section dark">
     <div class="container">
-      <div class="sec-head">
-        <div class="eyebrow">Our edge</div>
-        <h2>What makes SEAWERY different.</h2>
-        <p class="lead">Every advantage has one purpose: to get your product in front of the world sooner.</p>
-      </div>
-      <div class="grid g2">
+      <div class="sec-head"><div class="eyebrow">Our edge</div><h2>What makes SEAWERY different?</h2></div>
+      <div class="grid g3">
         {edges.map((e) => (
           <div class="card reveal"><span class="icon-box"><Icon name={e.icon} /></span><h3>{e.t}</h3><p>{e.d}</p></div>
         ))}
@@ -66,21 +188,34 @@ const faq = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section anchor" id="process">
     <div class="container">
-      <div class="sec-head split">
-        <div>
-          <div class="eyebrow">Our method</div>
-          <h2 class="mb-0">Built into every stage.</h2>
-        </div>
-        <a class="btn btn-line" href="/process/">See the full process <Icon name="arrow" /></a>
+      <div class="sec-head">
+        <div class="eyebrow">Our process</div>
+        <h2>Six stages, from idea to reorder.</h2>
+        <p class="lead">What happens at each stage, and what you hold in your hands at the end of it.</p>
       </div>
-      <div class="process reveal">
-        {steps.map((s, i) => (
-          <div class="step"><div class="n"><span>{i + 1}</span></div><span class="time">{s.time}</span><h3>{s.t}</h3><p>{s.d}</p></div>
+      <div class="stages">
+        {stages.map((s, i) => (
+          <div class="stage reveal">
+            <div class="stage-head">
+              <span class="stage-n">{String(i + 1).padStart(2, "0")}</span>
+              <h3 set:html={s.t} />
+              <p>{s.d}</p>
+              {s.note && <p class="stage-note"><Icon name="check" />{s.note}</p>}
+              <div class="stage-out"><b>{i === stages.length - 1 ? "Goal" : "Deliverables"}</b>{s.out}</div>
+            </div>
+            <div class={`stage-groups ${s.groups.length > 1 ? "multi" : ""}`}>
+              {s.groups.map((g) => (
+                <div class="stage-group">
+                  <h4 set:html={g.h} />
+                  <ul class="ticks">{g.items.map((it) => <li set:html={it} />)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
-      <p class="muted" style="margin-top:32px">Every project starts with a design-for-manufacturability review. <a class="link-arrow" href="/solutions/dfm/">How DFM works <Icon name="arrow" /></a></p>
     </div>
   </section>
 
@@ -88,7 +223,7 @@ const faq = [
     <div class="container split top">
       <div>
         <div class="eyebrow">FAQ</div>
-        <h2>Questions founders ask us.</h2>
+        <h2>Questions clients ask us.</h2>
         <p class="lead">Still unsure? Ask us directly — an engineer will answer.</p>
         <a class="btn btn-line" href="/process/#faq">See all questions <Icon name="arrow" /></a>
       </div>
@@ -98,5 +233,25 @@ const faq = [
     </div>
   </section>
 
-  <CtaBand title="If the lowest quote is all you need, we may not be the right fit." soft="If you need a product that can really be built, let’s talk." text="Your idea is one step away from becoming a product. Tell us what you are building — we usually reply within one working day, and you can ask for an NDA first." />
+  <CtaBand title="Your dream has waited long enough." soft="Now let’s get it turning." text="Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details." />
 </Base>
+
+<style>
+  .big-n { font-size: 2.2rem; font-weight: 800; letter-spacing: -.04em; color: var(--red); line-height: 1; }
+  .stages { display: grid; gap: 28px; }
+  .stage { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 40px; padding: 40px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+  .stage-n { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--dark); color: #fff; font-weight: 800; margin-bottom: 18px; }
+  .stage-head h3 { font-size: 1.5rem; }
+  .stage-head p { color: var(--steel); }
+  .stage-note { display: flex; gap: 8px; align-items: flex-start; color: var(--dark) !important; font-weight: 600; font-size: .95rem; }
+  .stage-note :global(svg) { width: 18px; height: 18px; color: var(--red); flex: none; margin-top: 3px; }
+  .stage-out { margin-top: 8px; padding: 14px 16px; border-left: 4px solid var(--red); background: #FDF4F4; border-radius: 0 10px 10px 0; font-size: .93rem; color: var(--ink); }
+  .stage-out b { display: block; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin-bottom: 2px; }
+  .stage-groups { display: grid; gap: 28px; align-content: start; }
+  .stage-groups.multi { grid-template-columns: 1fr 1fr; }
+  .stage-group h4 { font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); margin-bottom: 14px; }
+  .stage-group .ticks { margin: 0; font-size: .95rem; gap: 10px; }
+  .stage-group :global(.ticks li b) { color: var(--dark); }
+  @media (max-width: 960px) { .stage { grid-template-columns: 1fr; gap: 24px; padding: 28px 24px; } }
+  @media (max-width: 640px) { .stage-groups.multi { grid-template-columns: 1fr; } }
+</style>
