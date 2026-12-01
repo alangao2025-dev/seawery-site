@@ -1,0 +1,102 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { steps } from "../../data";
+
+const fails = [
+  { t: "Not designed for production", d: "The prototype runs, but in volume the yield is low and the cost is high — back to the drawing board." },
+  { t: "Endless rework", d: "Motor, electronics and structure are designed apart. Interfaces don’t match, and every change means a new round of samples." },
+  { t: "A scattered supply chain", d: "Several suppliers each own one piece. Communication is slow, and when something fails, everyone points at someone else." },
+  { t: "Cost overruns", d: "Tooling, sampling and revision fees keep adding up, and each layer adds its markup — until the margin is gone." },
+  { t: "IP leaks", d: "Drawings pass through many outside factories. Copies can appear before your product even launches." },
+  { t: "Launch keeps slipping", d: "Delays pile up, cash runs out, and the market window closes." },
+];
+
+const edges = [
+  { icon: "motor", t: "We make the motor", d: "17 years of motor design and manufacturing. The core power parts are designed and built in-house, and tuned to your product." },
+  { icon: "team", t: "One team for the whole machine", d: "Motor, drive, control and mechanics are designed by one team. Problems are solved on the drawing, not between suppliers." },
+  { icon: "clock", t: "Prototype in about two months — then straight to volume", d: "Prototypes use production processes and materials, and supporting parts are sampled in days. About two months is typical, not a guarantee." },
+  { icon: "shield", t: "Your design stays safe. Quality stays the same.", d: "NDA first; core work stays in-house; partner factories only see their own part. A written quality standard, in-process audits and pre-production sample approval keep every batch consistent." },
+];
+
+const faq = [
+  { q: "Isn’t an NDA enough to protect my IP?", a: "An NDA is the start, not the whole answer. We sign one before you share details, and the contract states the IP is yours. On top of that, protection is built into how we work: core motor and drive work stays in-house, and partner factories only make their own part — no outside factory holds the complete design." },
+  { q: "Are you an outsourcing or sourcing agent?", a: "No. SEAWERY designs and builds its own motors, and our own engineers develop the drive, control and mechanics. Supporting processes such as tooling, PCB assembly and injection molding go to long-term, audited partner factories in the Pearl River Delta — we manage their quality and delivery, and we stay responsible to you from start to finish." },
+  { q: "What’s your minimum order?", a: "For motors and drives, single units and small batches are fine. For whole-machine projects, the minimum depends on the product and process; we confirm it in the feasibility review." },
+  { q: "Can you handle large-scale projects?", a: "Yes. The same team takes a product from concept and prototype through pilot runs to volume production, so nothing is lost in a hand-over to another factory." },
+];
+---
+<Base title="Why SEAWERY — Electromechanical Product Development" description="Most hardware projects fail on rework, IP leaks or slipping launches. Why founders build their electromechanical products with SEAWERY." active="about">
+  <PageHero crumb="About / Why SEAWERY" eyebrow="Why SEAWERY" title="Rework, IP leaks, lost margin. <span class='accent'>We built our way around all three.</span>" lead="One team covers motor, drive, control and structure, and solves problems at the design stage. Core technology doesn’t pass through many hands, and fewer links keep costs clear. We deliver a product that can lead its market — not another project stuck at the prototype stage.">
+    <div class="btn-row" style="margin-top:32px">
+      <a class="btn btn-red" href="/contact/">Book a project call <Icon name="arrow" /></a>
+      <a class="btn btn-line on-dark" href="/process/">See how we work</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">The problem</div><h2>Why most hardware projects fail.</h2></div>
+      <div class="grid g3">
+        {fails.map((f, i) => (
+          <div class="card reveal">
+            <div style="font-size:2.2rem;font-weight:800;letter-spacing:-.04em;color:var(--red);line-height:1">{String(i + 1).padStart(2, "0")}</div>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Our edge</div>
+        <h2>What makes SEAWERY different.</h2>
+        <p class="lead">Every advantage has one purpose: to get your product in front of the world sooner.</p>
+      </div>
+      <div class="grid g2">
+        {edges.map((e) => (
+          <div class="card reveal"><span class="icon-box"><Icon name={e.icon} /></span><h3>{e.t}</h3><p>{e.d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head split">
+        <div>
+          <div class="eyebrow">Our method</div>
+          <h2 class="mb-0">Built into every stage.</h2>
+        </div>
+        <a class="btn btn-line" href="/process/">See the full process <Icon name="arrow" /></a>
+      </div>
+      <div class="process reveal">
+        {steps.map((s, i) => (
+          <div class="step"><div class="n"><span>{i + 1}</span></div><span class="time">{s.time}</span><h3>{s.t}</h3><p>{s.d}</p></div>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:32px">Every project starts with a design-for-manufacturability review. <a class="link-arrow" href="/solutions/dfm/">How DFM works <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="container split top">
+      <div>
+        <div class="eyebrow">FAQ</div>
+        <h2>Questions founders ask us.</h2>
+        <p class="lead">Still unsure? Ask us directly — an engineer will answer.</p>
+        <a class="btn btn-line" href="/process/#faq">See all questions <Icon name="arrow" /></a>
+      </div>
+      <div class="faq">
+        {faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="If the lowest quote is all you need, we may not be the right fit." soft="If you need a product that can really be built, let’s talk." text="Your idea is one step away from becoming a product. Tell us what you are building — we usually reply within one working day, and you can ask for an NDA first." />
+</Base>
