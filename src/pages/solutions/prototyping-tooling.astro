@@ -1,0 +1,98 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
+import Placeholder from "../../components/Placeholder.astro";
+import CtaBand from "../../components/CtaBand.astro";
+
+const pains = [
+  { n: "01", t: "Backers won’t pledge to a render." },
+  { n: "02", t: "Investors want to see, hold and run a working prototype." },
+  { n: "03", t: "Factories won’t quote seriously until the design is proven." },
+  { n: "04", t: "A motor and a control board that were never tested together fail the moment real load is applied." },
+];
+
+const protos = [
+  { icon: "motor", t: "Motor sample", d: "Built to your torque, speed and mounting size; tested for efficiency, temperature rise, noise and performance curves." },
+  { icon: "chip", t: "Drive & control board", d: "PCB fabricated and assembled, firmware flashed, and speed control, positioning and over-current protection tuned." },
+  { icon: "cube", t: "Working whole-machine prototype", d: "Structure 3D-printed for fast iteration or CNC-machined for near-production look and feel; motor and board installed, then tested for running, load and reliability." },
+];
+
+const tooling = [
+  { icon: "doc", t: "DFM report", d: "Manufacturability review plus mold-flow simulation (run with our tooling partner) to catch sink marks, warpage, weld lines and air traps before steel is cut." },
+  { icon: "factory", t: "Mold making", d: "Precision steel molds built by long-term partner mold makers using CNC, EDM and polishing, in steels such as 718H, S136H and NAK80. SEAWERY reviews the design and stays responsible for the result." },
+  { icon: "ruler", t: "First trial samples (T1)", d: "First mold shots checked for surface, dimensions, fit and assembly. Flash, short shots and flow marks are fixed before approval." },
+  { icon: "flask", t: "Pilot run", d: "A small batch to validate assembly, quality control and performance — and to support certification such as CE and FCC before scaling. Pilot units can also serve marketing and investor demos." },
+];
+---
+<Base title="Prototyping & Tooling — SEAWERY" description="SEAWERY builds electromechanical prototypes that prove the product runs, and works with partner mold makers on tooling that proves it can be built — from first prototype to first 10,000 units." active="solutions">
+  <PageHero crumb="Solutions / Prototyping & Tooling" eyebrow="Prototyping & Tooling" title="Prototypes prove it turns. <span class='accent'>Tooling proves it can be built.</span>" lead="SEAWERY builds prototypes that validate function, performance and investor confidence — and, with our partner mold makers, tooling that delivers repeatable quality at scale.">
+    <div class="btn-row" style="margin-top:32px">
+      <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
+      <a class="btn btn-line on-dark" href="/process/">See the six stages</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Why prototypes matter</div><h2>Investors, backers and factories all want proof.</h2><p class="lead">A prototype is the bridge from concept to credibility. It takes the risk out of the design before you pay for expensive tooling.</p></div>
+      <div class="grid g4">
+        {pains.map((p) => (
+          <div class="card reveal"><div class="big-n">{p.n}</div><p style="margin-top:18px;color:var(--ink);font-size:1.02rem">{p.t}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist anchor" id="prototyping">
+    <div class="container">
+      <div class="sec-head"><div class="eyebrow">Our prototyping</div><h2>Prototypes that run — not just models that look right.</h2><p class="lead">Motor, drive and structure are prototyped together and tested as one machine, using production processes and materials.</p></div>
+      <div class="grid g3">
+        {protos.map((x) => (
+          <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
+        ))}
+      </div>
+      <div class="split mt-l">
+        <div class="reveal">
+          <h3 style="font-size:1.4rem">How you stay involved</h3>
+          <ul class="ticks">
+            <li>Test reports, photos and videos at every milestone</li>
+            <li>Regular video calls with the engineers building your product</li>
+            <li>Prototypes shipped to you for hands-on testing and investor demos</li>
+            <li>Each iteration signed off at a milestone before the next begins</li>
+          </ul>
+          <div class="note-box"><b>Deliverable:</b> a working functional prototype, validated for manufacturability — not just for looks. Typically about two months from an agreed brief.</div>
+        </div>
+        <Placeholder class="reveal" style="min-height:380px" label="Motor sample, drive board and whole-machine prototype side by side on the test bench" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark anchor" id="tooling">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Tooling</div>
+        <h2>Molds are where margin is made — or lost.</h2>
+        <p class="lead">Tooling is the step you can’t undo. We make sure the design is right before steel is cut.</p>
+      </div>
+      <div class="grid g3 mb-l">
+        <div class="card reveal"><span class="icon-box"><Icon name="coins" /></span><h3>Steel is expensive</h3><p>A production mold is one of the largest single costs in a hardware project.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="ruler" /></span><h3>Mistakes get locked in</h3><p>Every change means new steel, new samples and months lost — and the defect is in every unit until it’s fixed.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="shield" /></span><h3>Fix it on paper first</h3><p>Every problem solved before tooling protects many times its cost later.</p></div>
+      </div>
+      <div class="sec-head" style="margin-bottom:32px"><h3 style="font-size:1.4rem;color:#fff">What tooling delivers</h3></div>
+      <div class="grid g4">
+        {tooling.map((x) => (
+          <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
+        ))}
+      </div>
+      <p class="note-box mt-l" style="background:#262C33;color:var(--steel-light);border-left-color:var(--red)">Molds are built by our long-term partner mold makers in the Pearl River Delta. SEAWERY runs the DFM review, approves T1 samples with you and stays your single point of responsibility. Mold ownership is written into your contract.</p>
+    </div>
+  </section>
+
+  <CtaBand title="From your first prototype to your first 10,000 units." soft="Done right, every step." text="Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details." />
+</Base>
+
+<style>
+  .big-n { font-size: 2.2rem; font-weight: 800; letter-spacing: -.04em; color: var(--red); line-height: 1; }
+</style>
