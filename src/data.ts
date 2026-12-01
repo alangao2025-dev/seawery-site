@@ -54,9 +54,10 @@ export const cases = [
 ];
 
 export const steps = [
-  { t: "Tell us what it’s for", time: "Reply in ~1 working day", d: "Fill in the brief: what product, what the moving part must do, stage, quantity, timeline. Ask for an NDA first if you like." },
-  { t: "Feasibility review", time: "About 1 week", d: "After a video call, our engineers send a short review: concept sketch, motor and drive selection, timeline and a cost range." },
-  { t: "Development contract", time: "NDA + contract", d: "One contract for the whole machine. Development fee paid by milestones (typically 30 / 40 / 30). Your IP stays yours." },
-  { t: "Prototype & test", time: "Typically ~2 months", d: "Structure, motor and transmission, drive and control, software. Video progress call every two weeks; testing done in Shenzhen." },
-  { t: "Volume production", time: "Priced per unit", d: "Whole machines, modules or parts in volume, with first-article and outgoing inspection. The product carries your brand." },
+  { t: "Project kick-off", time: "Review in ~1 week", d: "Business and product calls, then a feasibility review by our engineering and supply-chain teams. You get a clear proposal: a direct quote, or a milestone plan with one all-in price." },
+  { t: "Product development", time: "Prototype in ~2 months", d: "Industrial, mechanical, motor-and-drive and electronic design. Motor sample, drive board and a working whole-machine prototype, validated with DFM files." },
+  { t: "Tooling", time: "DFM · T1 · pilot run", d: "DFM and mold-flow analysis, precision steel molds, first trial samples (T1) and a pilot run to prove assembly, quality and performance." },
+  { t: "Volume production", time: "Priced per unit", d: "Pre-production sample approval, a written quality standard, QA and QC throughout, and incoming inspection of every key part. The product carries your brand." },
+  { t: "Logistics & delivery", time: "EXW · FOB · DDP · DDU", d: "Packaging and compliance, freight and customs clearance, and optional third-party warehousing in the US, Europe and Asia." },
+  { t: "Long-term partnership", time: "Reorders", d: "Early reminders before holidays and Chinese New Year, and flexible split batches — a partner for the long run, not a one-off supplier." },
 ];

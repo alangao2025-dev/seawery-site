@@ -5,11 +5,12 @@ import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
 import { steps } from "../data";
 const detail = [
-  { icon: "chat", you: "Share the brief: product, what the moving part must do, stage, quantity, timeline, target market.", we: "Reply within about one working day and ask what the product is for. Send an NDA if you want one first." },
-  { icon: "ruler", you: "Join a video call with our engineers.", we: "Deliver a feasibility review in about one week: concept, selection, timeline, cost range." },
-  { icon: "doc", you: "Sign the NDA and development contract; pay the first milestone.", we: "Set milestones, deliverables and IP terms in writing — the design is yours." },
-  { icon: "flask", you: "Review progress every two weeks; test the prototype.", we: "Design structure, motor, drive, control and software; build and test in Shenzhen." },
-  { icon: "factory", you: "Approve the pre-production sample and place the volume order.", we: "Build in volume with first-article and outgoing inspection; ship with itemized freight and duties." },
+  { icon: "chat", you: "Share the brief: product, what the moving part must do, budget, funding, quantity, timeline. Ask for an NDA first if you like.", we: "Reply within about one working day. Run business and product calls, sort features into must-have / nice-to-have / optional, and deliver a feasibility review and project proposal in about one week." },
+  { icon: "flask", you: "Sign the NDA and development contract; review CAD, drawings and key design decisions; test the prototype.", we: "Design structure, motor, drive, control and electronics; build a motor sample, drive board and working prototype; share reports, photos, videos and regular video calls." },
+  { icon: "ruler", you: "Approve the DFM report and the T1 samples.", we: "Run DFM and mold-flow analysis (with our tooling partner), make the molds, fix T1 issues and run a pilot batch." },
+  { icon: "factory", you: "Approve the pre-production sample and the quality standard; place the volume order.", we: "Build in volume with QA audits, QC inspection and incoming inspection of key parts; provide QA reports." },
+  { icon: "truck", you: "Choose the trade terms (EXW, FOB, DDP or DDU) and destination.", we: "Handle packaging, compliance marks, freight, customs documents and, if needed, overseas third-party warehousing." },
+  { icon: "clock", you: "Share your sales forecast and reorder plans.", we: "Remind you early before holidays and Chinese New Year, and split batches when it helps your cash flow." },
 ];
 const faq = [
   { q: "Will you copy my design?", a: "We sign an NDA before you share details. The development contract states that the IP belongs to you, and spells out who owns drawings and tooling. Products we develop for you carry your brand, not ours." },
@@ -21,7 +22,7 @@ const faq = [
 ];
 ---
 <Base title="How we work — SEAWERY" active="solutions">
-  <PageHero crumb="How we work" eyebrow="The whole process" title="Five steps from brief to volume. <span class='accent'>Every step in writing.</span>" lead="What you do, what we do, and what you get at each stage — so there are no surprises about time, money or ownership." />
+  <PageHero crumb="How we work" eyebrow="The whole process" title="Six stages, from idea to reorder. <span class='accent'>Every step in writing.</span>" lead="What you do, what we do, and what you get at each stage — so there are no surprises about time, money or ownership." />
 
   <section class="section">
     <div class="container">

@@ -194,7 +194,7 @@ a.card:hover, .card.hover:hover { border-color: var(--dark); transform: translat
 .dark .card h3 { color: #fff; }
 
 /* Process */
-.process { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; counter-reset: step; position: relative; }
+.process { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; counter-reset: step; position: relative; }
 .step { position: relative; padding: 0 22px 0 0; }
 .step .n { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
 .step .n span { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--dark); color: #fff; font-weight: 800; position: relative; z-index: 1; }
