@@ -7,9 +7,9 @@ import CtaBand from "../components/CtaBand.astro";
 import { cases, steps } from "../data";
 
 const services = [
-  { icon: "cube", t: "Product Development", d: "Structure, motor and transmission, drive and control, software — <b>designed together</b> so the whole machine works, not just the parts.", href: "/process/#development" },
-  { icon: "flask", t: "Prototype & Test", d: "Engineering prototypes built and tested in Shenzhen. A working prototype in <b>about two months</b> is typical.", href: "/solutions/prototyping-tooling/" },
-  { icon: "factory", t: "Volume Production", d: "After development we build it in volume — machines, modules or parts, <b>under your brand</b>, with inspection records.", href: "/solutions/mass-production/" },
+  { icon: "ruler", t: "Design for Manufacturability", d: "Motor, drive, control and structure validated together <b>before tooling</b> — so the design runs, and can be built in volume.", href: "/solutions/dfm/" },
+  { icon: "flask", t: "Prototyping & Tooling", d: "Motor sample, drive board and a working whole-machine prototype in <b>about two months</b>; precision molds with our partner mold makers.", href: "/solutions/prototyping-tooling/" },
+  { icon: "factory", t: "Mass Production", d: "Motors built in-house, final assembly in <b>our own factory</b>, part-level QC and full traceability — under your brand.", href: "/solutions/mass-production/" },
   { icon: "motor", t: "Components", d: "BLDC and PM motors, drives, control boards, joint modules. <b>Single units available.</b> Prices on request.", href: "/components/" },
 ];
 ---
@@ -183,7 +183,7 @@ const services = [
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand title="You bring the dream." soft="We make it turn." text="Your product doesn’t need ten suppliers — it needs one team that makes it work. Tell us what you are building; we usually reply within one working day, and you can ask for an NDA first." />
 
   <script is:inline>
     (function () {
