@@ -7,6 +7,11 @@ const {
   active = "",
 } = Astro.props;
 const nav = [
+  { key: "about", label: "About", href: "/about/", sub: [
+    { label: "Who we are", note: "Company, story and team", href: "/about/" },
+    { label: "Why SEAWERY", note: "What makes us different", href: "/about/why-seawery/" },
+  ]},
+  { key: "components", label: "Components", href: "/components/" },
   { key: "solutions", label: "Solutions", href: "/process/", sub: [
     { label: "Design for Manufacturability", note: "Validate before tooling", href: "/solutions/dfm/" },
     { label: "Prototyping & Tooling", note: "Prove it runs, prove it can be built", href: "/solutions/prototyping-tooling/" },
@@ -14,11 +19,7 @@ const nav = [
     { label: "The Whole Process", note: "Six stages, from idea to reorder", href: "/process/" },
   ]},
   { key: "cases", label: "Case Library", href: "/case-studies/" },
-  { key: "about", label: "About", href: "/about/", sub: [
-    { label: "Who we are", note: "Company, story and team", href: "/about/" },
-    { label: "Why SEAWERY", note: "What makes us different", href: "/about/why-seawery/" },
-  ]},
-  { key: "components", label: "Components", href: "/components/" },
+  { key: "contact", label: "Contact Us", href: "/contact/" },
 ];
 const year = new Date().getFullYear();
 ---

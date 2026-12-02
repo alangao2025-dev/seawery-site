@@ -81,7 +81,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .nav-cta .btn { padding: 12px 20px; font-size: .92rem; }
 .burger { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
 .burger span { display: block; width: 24px; height: 2px; background: var(--dark); margin: 5px 0; transition: .2s; }
-@media (max-width: 1020px) {
+@media (max-width: 1140px) {
   .burger { display: block; }
   .nav-menu { position: fixed; inset: 78px 0 auto 0; background: #fff; flex-direction: column; align-items: stretch; padding: 12px 20px 28px; border-bottom: 1px solid var(--line); box-shadow: 0 20px 30px rgba(0,0,0,.08); display: none; max-height: calc(100vh - 78px); overflow: auto; }
   .nav-open .nav-menu { display: flex; }
@@ -90,7 +90,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .nav-menu .mobile-cta { display: block; margin-top: 12px; }
 }
 .nav-menu .mobile-cta { display: none; }
-@media (max-width: 1020px) { .nav-menu .mobile-cta { display: block; } .nav-menu .mobile-cta .btn { width: 100%; justify-content: center; } }
+@media (max-width: 1140px) { .nav-menu .mobile-cta { display: block; } .nav-menu .mobile-cta .btn { width: 100%; justify-content: center; } }
 
 /* Hero (home) */
 .hero { position: relative; overflow: hidden; background: var(--dark); color: #DDE1E6; }
