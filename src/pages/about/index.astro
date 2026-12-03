@@ -17,19 +17,20 @@ const edges = [
 ];
 
 const stats = [
-  { n: "17", u: "yrs", d: "building motors in Shenzhen" },
-  { n: T("XX"), u: "+", d: "clients served" },
-  { n: T("XX"), u: "+", d: "products taken to volume" },
-  { n: T("XX"), u: "+", d: "audited partner factories" },
+  { n: "17", u: "yrs", d: "building motors, since 2009" },
+  { n: "30", u: "+", d: "countries our products are exported to" },
+  { n: "4,500", u: "m²", d: "servo motor factory in Ningbo" },
+  { n: "7", u: "sizes", d: "servo motor frames, 40 to 180 mm" },
 ];
 
 const history = [
-  { y: T("Year"), t: "Founded in Shenzhen", d: `Started designing and building ${T("motor type")} motors for ${T("industries")} customers.` },
-  { y: T("Year"), t: "Own production base", d: `${T("XX m²")} facility and ${T("lines / equipment")}; in-house motor production of ${T("XX")} units a year.` },
-  { y: T("Year"), t: "Drive & control team", d: "From motor supplier to “motor + drive + control” — developing drive boards and control firmware for clients." },
-  { y: T("Year"), t: "Overseas markets", d: `Products reach ${T("countries / regions")}; first overseas brands and founders served.` },
+  { y: "2009", t: "Founded in Shenzhen", d: "Shenzhen Haibuli Electric Co., Ltd. is founded, starting with hybrid stepper motors and stepper drives." },
+  { y: T("Year"), t: "Brushless DC and low-voltage servo", d: "The range grows to brushless DC motors, low-voltage servo motors and their drives, used in 3D printing, packaging, security, medical, smart-home, textile and communication equipment." },
+  { y: T("Year"), t: "Overseas markets", d: "Products are exported to the United States, Canada, Denmark and more than 30 countries." },
+  { y: T("Year"), t: "Servo factory in Ningbo", d: "A 4,500 m² factory for custom servo motors opens in Ningbo. Servo motors now cover 40–180 mm frames, servo drives 400 W to 10 kW, plus multi-axis drives and real-time motion control." },
+  { y: T("Year"), t: "Robotics core components", d: "TX servo drives, TC / TCA servo motors, integrated mechanisms and heavy-duty joint modules for industrial, collaborative and legged robots and logistics vehicles." },
   { y: T("Year"), t: "Electromechanical solutions", d: "Motor, drive, control and mechanical design brought together, so one team takes a product from idea and prototype to volume." },
-  { y: "Today", t: "17 years and still turning", d: `${T("XX")}+ clients, ${T("XX")}+ products in volume, shipped to ${T("XX")} countries and regions.` },
+  { y: "Today", t: "17 years and still turning", d: `A High-Tech Enterprise with ISO 9001 quality management, CE-certified and RoHS-compliant products, serving ${T("XX")}+ clients in more than 30 countries.` },
 ];
 
 const people = [
@@ -40,15 +41,15 @@ const people = [
 ];
 
 const creds = [
-  { icon: "shield", t: "ISO 9001", d: `Quality management certificate, sent on request. ${T("validity")}` },
+  { icon: "shield", t: "ISO 9001", d: `Quality management system certificate, sent on request. ${T("validity")}` },
+  { icon: "check", t: "CE · RoHS · UL", d: "All products CE certified and compliant with EU RoHS; selected products UL certified." },
+  { icon: "factory", t: "High-Tech Enterprise", d: "Recognized High-Tech Enterprise for R&amp;D and manufacturing of robot servo drives, motors and control products." },
   { icon: "doc", t: "Patents", d: `${T("XX")} motor and drive patents. ${T("list")}` },
-  { icon: "factory", t: "Company qualifications", d: `e.g. National High-Tech Enterprise. ${T("confirm")}` },
-  { icon: "globe", t: "Trade shows &amp; press", d: `Exhibitions attended, media coverage. ${T("list or remove")}` },
 ];
 ---
 <Base title="Who we are — SEAWERY" description="SEAWERY is a Shenzhen electromechanical product development and manufacturing company: 17 years of motors, with drive, control and mechanics under one roof." active="about">
   <PageHero crumb="About / Who we are" eyebrow="Who we are" title="Where good ideas <span class='accent'>start turning.</span>" lead="SEAWERY is an electromechanical product development and manufacturing company headquartered in Shenzhen, China, focused on motors, drive control and complete motorized products.">
-    <p class="lead" style="margin-top:-4px">Founded in <span class="todo">year</span> by <span class="todo">founder</span>, SEAWERY has built motors for 17 years. Working with <span class="todo">XX</span>+ audited partner factories in the Pearl River Delta, we have helped <span class="todo">XX</span>+ clients take <span class="todo">XX</span>+ products from concept to volume production.</p>
+    <p class="lead" style="margin-top:-4px">Founded in Shenzhen in 2009, SEAWERY has built motors for 17 years — stepper, brushless DC and servo motors and their drives — and runs a 4,500 m² servo motor factory in Ningbo. Our products are exported to the United States, Canada, Denmark and more than 30 countries.</p>
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
       <a class="btn btn-line on-dark" href="/about/why-seawery/">Why SEAWERY</a>
@@ -124,7 +125,7 @@ const creds = [
         <div class="eyebrow">Our team</div>
         <h2>Led by engineers, working for founders.</h2>
         <p class="lead">We know what it is like to face the unknowns of manufacturing. We don’t hand you a quote and wish you luck — we stay with you from the first sketch to the reorder, bringing in the right people at every stage.</p>
-        <p class="muted">SEAWERY is the brand of <span class="todo">legal name — confirm “Shenzhen Haibuli Electric Co., Ltd.”</span>, led by <span class="todo">management names &amp; titles</span>.</p>
+        <p class="muted">SEAWERY is the brand of Shenzhen Haibuli Electric Co., Ltd. (深圳市海布里电气有限公司), led by <span class="todo">management names &amp; titles</span>.</p>
       </div>
       <div class="grid g4">
         {people.map((p) => (
@@ -162,7 +163,7 @@ const creds = [
   <!-- 7. Credentials (Morpho: press & partners) -->
   <section class="section">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">Credentials</div><h2>Certificates, patents and recognition.</h2><p class="lead">Documents we can send you today. <span class="todo">Remove any card SEAWERY cannot support</span></p></div>
+      <div class="sec-head"><div class="eyebrow">Credentials</div><h2>Certificates, patents and recognition.</h2><p class="lead">Documents we can send you today.</p></div>
       <div class="grid g4">
         {creds.map((c) => (
           <div class="card reveal"><span class="icon-box"><Icon name={c.icon} /></span><h3 set:html={c.t} /><p set:html={c.d} /></div>
