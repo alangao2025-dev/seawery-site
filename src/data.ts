@@ -3,7 +3,7 @@
 export type Case = {
   slug: string; title: string; sector: string; region: string;
   challenge: string; solution: string; outcome: string; photo: string;
-  approved?: boolean; client?: string; img?: string; video?: string; poster?: string;
+  approved?: boolean; client?: string; img?: string; imgNote?: string; video?: string; poster?: string;
   specs?: [string, string][];
 };
 
@@ -39,6 +39,8 @@ export const cases: Case[] = [
     solution: "Motor, reduction, drive and housing developed as one module by one team, so each revision did not wait on three suppliers.",
     outcome: "Torque, backlash and test data will be published after client approval.",
     photo: "Joint module on the test bench, torque readout visible",
+    img: "/products/joint-module.webp",
+    imgNote: "Illustrative: SEAWERY joint module (render)",
   },
   {
     slug: "pickleball-launcher",
@@ -59,6 +61,8 @@ export const cases: Case[] = [
     solution: "Whole-machine development: motor and drive, structure, electronics and production.",
     outcome: "Development time and production status will be published after client approval.",
     photo: "Cleaner unit with housing opened, motor and board visible",
+    img: "/stock/case-golf.webp",
+    imgNote: "Illustrative stock photo",
   },
   {
     slug: "pickup-tailgate-door",
@@ -69,6 +73,8 @@ export const cases: Case[] = [
     solution: "Weather-ready drive and control for an automatic roll-up cover: three-stage stop, freely adjustable opening, and an electric tailgate lock operated from the car’s original key fob. Waterproofing designed in.",
     outcome: "Waterproof test results will be published after client approval.",
     photo: "Door mechanism mounted on a pickup bed; spray test",
+    img: "/stock/case-pickup.webp",
+    imgNote: "Illustrative stock photo",
   },
   {
     slug: "voting-keypad",

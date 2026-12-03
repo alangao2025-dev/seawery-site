@@ -4,6 +4,7 @@ import Icon from "../../components/Icon.astro";
 import PageHero from "../../components/PageHero.astro";
 import Placeholder from "../../components/Placeholder.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import Photo from "../../components/Photo.astro";
 import { cases } from "../../data";
 
 // Structure modelled on morphomfg.com/about. Orange TODO tags = facts SEAWERY must supply.
@@ -78,7 +79,7 @@ const creds = [
           <a class="btn btn-line" href="/solutions/dfm/">How DFM works</a>
         </div>
       </div>
-      <Placeholder class="reveal" style="min-height:520px" label="Team meeting: engineers reviewing a prototype together around a table" />
+      <Photo class="reveal" style="min-height:520px" src="/stock/team-drawings.webp" alt="Engineers working over mechanical drawings" note="Temporary stock photo" />
     </div>
   </section>
 
@@ -150,7 +151,7 @@ const creds = [
       <div class="grid g3">
         {cases.slice(0, 3).map((c) => (
           <a class="card hover reveal" href={`/case-studies/#${c.slug}`}>
-            {c.img && <img src={c.img} alt={c.title} loading="lazy" style="border-radius:10px;margin:-8px 0 16px;aspect-ratio:16/10;object-fit:cover" />}
+            {c.img && <div style="position:relative;margin:-8px 0 16px"><img src={c.img} alt={c.title} loading="lazy" style="border-radius:10px;aspect-ratio:16/10;object-fit:cover;width:100%" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div>}
             <span class="badge grey">{c.sector}</span>
             <h3>{c.title}</h3>
             <p>{c.challenge}</p>

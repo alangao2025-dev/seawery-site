@@ -1,0 +1,8 @@
+---
+// Real or temporary photo with an optional small corner tag (e.g. "Temporary stock photo").
+const { src, alt = "", note = "", class: cls = "", style = "", dark = false } = Astro.props;
+---
+<figure class={`photo ${cls}`} style={style}>
+  <img src={src} alt={alt} loading="lazy" />
+  {note && <figcaption class="photo-tag">{note}</figcaption>}
+</figure>

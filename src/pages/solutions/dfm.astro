@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import PageHero from "../../components/PageHero.astro";
-import Placeholder from "../../components/Placeholder.astro";
+import Photo from "../../components/Photo.astro";
 import CtaBand from "../../components/CtaBand.astro";
 
 const pains = [
@@ -109,7 +109,7 @@ const deliverables = [
           <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
         ))}
       </div>
-      <Placeholder class="reveal mt-l" style="min-height:360px" label="DFM review on screen next to the prototype on the bench: motor, drive board and housing laid out" />
+      <Photo class="reveal mt-l" style="min-height:420px" src="/stock/dfm-drawing-review.webp" alt="Engineers reviewing a part against its engineering drawing" note="Temporary stock photo" />
     </div>
   </section>
 

@@ -29,7 +29,8 @@ const services = [
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-shape">
           <Rings class="motor-svg" />
-          <div class="ph-label" style="background:rgba(30,35,41,.82);color:#B9C0C8"><b><Icon name="camera" />Hero photo / video to shoot</b>Engineer tuning a joint module on the test bench — real people, real workshop (no stock images)</div>
+          <img class="hero-photo" src="/stock/hero-motor-assembly.webp" alt="Engineer fitting a motor assembly on a test rig" />
+          <span class="img-tag" style="left:30%">Temporary stock photo</span>
         </div>
       </div>
     </div>
@@ -79,7 +80,7 @@ const services = [
       <div class="case-track" id="caseTrack">
         {cases.map((c, i) => (
           <article class="case">
-            {c.img ? <img class="case-img" src={c.img} alt={c.title} loading="lazy" /> : <Placeholder title="Case photo · after approval" label={c.photo} />}
+            {c.img ? <div class="case-imgwrap"><img class="case-img" src={c.img} alt={c.title} loading="lazy" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div> : <Placeholder title="Case photo · after approval" label={c.photo} />}
             <div class="case-body">
               <span class="tag">{String(i + 1).padStart(2, "0")} · {c.sector}</span>
               <h3>{c.title}</h3>

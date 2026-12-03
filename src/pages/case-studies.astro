@@ -18,7 +18,7 @@ import { cases } from "../data";
             {c.video ? (
               <div class="case-media"><video controls preload="none" playsinline poster={c.poster} src={c.video}></video></div>
             ) : c.img ? (
-              <div class="case-media"><img src={c.img} alt={c.title} loading="lazy" /></div>
+              <div class="case-media" style="position:relative"><img src={c.img} alt={c.title} loading="lazy" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div>
             ) : (
               <Placeholder title="Case photo · after approval" label={c.photo} />
             )}
