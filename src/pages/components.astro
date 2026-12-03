@@ -150,14 +150,39 @@ const more = [
     </div>
   </PageHero>
 
-  <nav class="fam-nav" aria-label="Product families">
+  <!-- Product slider (layout modelled on morphomfg.com "Ideas we produced") -->
+  <section class="pslider-wrap">
     <div class="container">
-      {families.map((f) => <a href={`#${f.id}`}>{f.t}</a>)}
-      <a href="#more">More components</a>
+      <div class="pslider" id="pslider" tabindex="0" aria-roledescription="carousel" aria-label="SEAWERY product families">
+        <button class="ps-arrow prev" type="button" aria-label="Previous product family"><Icon name="left" /></button>
+        <div class="ps-track" id="psTrack">
+          {families.map((f, i) => (
+            <article class="ps-slide" aria-roledescription="slide" aria-label={`${i + 1} of ${families.length}: ${f.t}`}>
+              <div class="ps-img"><img src={f.img} alt={f.alt} loading={i === 0 ? "eager" : "lazy"} /></div>
+              <div class="ps-text">
+                <p class="ps-kicker">Components we build.</p>
+                <h2 class="ps-title">{f.t}</h2>
+                <p><b>Use:</b> {f.d}</p>
+                <p><b>Range:</b> {f.range}</p>
+                <p><b>Models:</b> {f.models.map((m, k) => <span>{k > 0 && " · "}{m.name} <span class="ps-tag">({m.tag})</span></span>)}</p>
+                <div class="btn-row" style="margin-top:8px">
+                  <a class="link-arrow" href={`#${f.id}`}>Full specifications <Icon name="arrow" /></a>
+                  <a class="link-arrow" href="/contact/">Ask for a quote <Icon name="arrow" /></a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <button class="ps-arrow next" type="button" aria-label="Next product family"><Icon name="arrow" /></button>
+      </div>
+      <div class="ps-dots" id="psDots" role="tablist" aria-label="Choose product family">
+        {families.map((f, i) => <button type="button" role="tab" aria-label={f.t} aria-selected={i === 0 ? "true" : "false"} class={i === 0 ? "on" : ""}></button>)}
+      </div>
+      <div class="center" style="margin-top:28px"><a class="btn ps-all" href="#specs">View all specifications</a></div>
     </div>
-  </nav>
+  </section>
 
-  <section class="section tight">
+  <section class="section tight anchor" id="specs">
     <div class="container">
       <div class="note-box reveal"><b>Why we ask what it’s for:</b> load and duty cycle decide which motor and drive fit. Tell us the use and we’ll quote a set that works — not just the cheapest motor. Below are selected models; full selection guides are available on request.</div>
     </div>
@@ -204,14 +229,56 @@ const more = [
   </section>
 
   <CtaBand title="Started with one motor?" soft="Many of our projects did." text="Buy a single unit to test. If you later need the drive, control or mechanics too, the same team can take it on." />
+
+  <script is:inline>
+    (function () {
+      var t = document.getElementById("psTrack"), root = document.getElementById("pslider");
+      if (!t) return;
+      var dots = Array.prototype.slice.call(document.querySelectorAll("#psDots button"));
+      var n = dots.length, cur = 0, timer;
+      function go(i) { cur = (i + n) % n; t.scrollTo({ left: cur * t.clientWidth, behavior: "smooth" }); mark(); }
+      function mark() { dots.forEach(function (d, k) { d.classList.toggle("on", k === cur); d.setAttribute("aria-selected", k === cur ? "true" : "false"); }); }
+      root.querySelector(".prev").addEventListener("click", function () { go(cur - 1); stop(); });
+      root.querySelector(".next").addEventListener("click", function () { go(cur + 1); stop(); });
+      dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); stop(); }); });
+      var st; t.addEventListener("scroll", function () { clearTimeout(st); st = setTimeout(function () { cur = Math.round(t.scrollLeft / t.clientWidth); mark(); }, 80); }, { passive: true });
+      function stop() { clearInterval(timer); }
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        timer = setInterval(function () { go(cur + 1); }, 7000);
+        root.addEventListener("mouseenter", stop); root.addEventListener("touchstart", stop, { passive: true });
+      }
+      root.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { go(cur - 1); stop(); } if (e.key === "ArrowRight") { go(cur + 1); stop(); } });
+    })();
+  </script>
 </Base>
 
 <style>
-  .fam-nav { position: sticky; top: 78px; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  .fam-nav .container { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-top: 10px; padding-bottom: 10px; }
-  .fam-nav .container::-webkit-scrollbar { display: none; }
-  .fam-nav a { flex: none; padding: 8px 14px; border-radius: 999px; font-size: .9rem; font-weight: 600; color: var(--dark); white-space: nowrap; }
-  .fam-nav a:hover { background: var(--mist); color: var(--red); }
+  .pslider-wrap { background: linear-gradient(180deg, #2A3038 0%, #3A424B 60%, #2A3038 100%); padding: clamp(48px, 7vw, 88px) 0 clamp(48px, 6vw, 72px); position: relative; }
+  .pslider { position: relative; background: #ECEAE7; border-radius: 22px; overflow: hidden; outline: none; }
+  .ps-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .ps-track::-webkit-scrollbar { display: none; }
+  .ps-slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; min-height: 620px; padding: 56px 88px; }
+  .ps-img { display: grid; place-items: center; height: 100%; }
+  .ps-img img { max-height: 440px; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .ps-kicker { font-size: clamp(1.4rem, 2.4vw, 2.1rem); color: var(--dark); margin: 0 0 6px; letter-spacing: -.02em; }
+  .ps-title { color: var(--red); font-size: clamp(1.9rem, 3.4vw, 2.9rem); margin-bottom: 26px; }
+  .ps-text p { font-size: 1.08rem; color: var(--ink); line-height: 1.55; margin-bottom: 16px; }
+  .ps-text p b { color: var(--red); font-weight: 600; }
+  .ps-tag { color: var(--steel); font-size: .92em; }
+  .ps-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--red); background: rgba(255,255,255,.7); color: var(--red); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s; }
+  .ps-arrow:hover { background: var(--red); color: #fff; }
+  .ps-arrow svg { width: 18px; height: 18px; }
+  .ps-arrow.prev { left: 24px; } .ps-arrow.next { right: 24px; }
+  .ps-dots { display: flex; gap: 10px; margin-top: 22px; }
+  .ps-dots button { width: 16px; height: 6px; border-radius: 3px; border: 0; background: rgba(255,255,255,.55); cursor: pointer; padding: 0; transition: width .3s, background .3s; }
+  .ps-dots button.on { width: 60px; background: #fff; }
+  .ps-all { background: #fff; color: var(--dark); }
+  .ps-all:hover { background: var(--red); color: #fff; }
+  @media (max-width: 900px) {
+    .ps-slide { grid-template-columns: 1fr; padding: 36px 28px 44px; min-height: 0; gap: 12px; }
+    .ps-img img { max-height: 240px; }
+    .ps-arrow { top: 150px; } .ps-arrow.prev { left: 10px; } .ps-arrow.next { right: 10px; }
+  }
   .anchor { scroll-margin-top: 150px; }
   .fam-head { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: center; margin-bottom: 40px; }
   .fam-img { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 24px; display: grid; place-items: center; min-height: 300px; }
