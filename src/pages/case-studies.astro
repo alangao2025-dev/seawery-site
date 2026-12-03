@@ -11,24 +11,38 @@ import { cases } from "../data";
 
   <section class="section">
     <div class="container">
-      <div class="note-box reveal mb-l">These five projects are completed. Full case studies (problem → solution → result, with photos and test video) go live once each client approves. Until then they are shown in one-to-one calls only.</div>
+      <div class="note-box reveal mb-l">Every project below was completed by our team. Client names, photos, video and results are published only with the client’s written approval — the rest are shown in one-to-one calls until approval.</div>
       <div class="grid" style="gap:28px">
         {cases.map((c, i) => (
-          <article class="case reveal" style="flex:none;width:100%" id={c.slug}>
-            <Placeholder title="Case photo · after approval" label={c.photo} />
+          <article class={`case reveal ${c.approved ? "case-full" : ""}`} style="flex:none;width:100%" id={c.slug}>
+            {c.video ? (
+              <div class="case-media"><video controls preload="none" playsinline poster={c.poster} src={c.video}></video></div>
+            ) : c.img ? (
+              <div class="case-media"><img src={c.img} alt={c.title} loading="lazy" /></div>
+            ) : (
+              <Placeholder title="Case photo · after approval" label={c.photo} />
+            )}
             <div class="case-body">
               <span class="tag">{String(i + 1).padStart(2, "0")} · {c.sector} · {c.region}</span>
               <h3>{c.title}</h3>
+              {c.client && <p class="muted" style="margin:-10px 0 18px;font-size:.92rem">Client: {c.client}</p>}
               <dl>
                 <div><dt>Challenge</dt><dd>{c.challenge}</dd></div>
-                <div><dt>Solution</dt><dd>{c.solution}</dd></div>
+                <div><dt>Solution</dt><dd set:html={c.solution} /></div>
                 <div><dt>Outcome</dt><dd>{c.outcome}</dd></div>
               </dl>
               <div class="case-foot">
-                <span class="badge">Pending client approval</span>
+                {c.approved ? <span class="badge red">Published with client approval</span> : <span class="badge">Pending client approval</span>}
                 <a class="link-arrow" href="/contact/">Ask for a walkthrough <Icon name="arrow" /></a>
               </div>
             </div>
+            {c.specs && (
+              <div class="case-specs">
+                <h4>Key specifications</h4>
+                <ul class="spec">{c.specs.map(([k, v]) => <li><span>{k}</span><span>{v}</span></li>)}</ul>
+                {c.img && c.video && <img class="case-still" src={c.img} alt={`${c.title} — field test`} loading="lazy" />}
+              </div>
+            )}
           </article>
         ))}
       </div>
@@ -41,10 +55,21 @@ import { cases } from "../data";
       <div class="grid g3">
         <div class="card reveal"><span class="badge grey">Illustration</span><h3>Lawn mowers</h3><p>Weather-ready BLDC drive and control for outdoor machines.</p></div>
         <div class="card reveal"><span class="badge grey">Illustration</span><h3>Pool cleaners</h3><p>Sealed motors and drives for wet environments.</p></div>
-        <div class="card reveal"><span class="badge grey">Illustration</span><h3>Solar-panel cleaning robots</h3><p>Drive, control and mechanics for autonomous cleaning.</p></div>
+        <div class="card reveal"><span class="badge grey">Illustration</span><h3>Window &amp; facade cleaning robots</h3><p>Compact drives and control for climbing and cleaning machines.</p></div>
       </div>
     </div>
   </section>
 
   <CtaBand title="Have a product like these?" soft="Let’s talk about yours." />
 </Base>
+
+<style>
+  .case-media { background: #111; min-height: 420px; display: grid; place-items: center; }
+  .case-media video, .case-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .case-media video { object-fit: contain; background: #000; }
+  .case-specs { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: 32px 40px 36px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: start; }
+  .case-specs h4 { grid-column: 1 / -1; margin: 0; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+  .case-specs .spec { margin: 0; }
+  .case-still { width: 100%; border-radius: 10px; }
+  @media (max-width: 820px) { .case-media { min-height: 220px; } .case-specs { grid-template-columns: 1fr; padding: 24px; } }
+</style>

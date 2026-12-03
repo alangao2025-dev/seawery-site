@@ -10,7 +10,7 @@ const services = [
   { icon: "ruler", t: "Design for Manufacturability", d: "Motor, drive, control and structure validated together <b>before tooling</b> — so the design runs, and can be built in volume.", href: "/solutions/dfm/" },
   { icon: "flask", t: "Prototyping & Tooling", d: "Motor sample, drive board and a working whole-machine prototype in <b>about two months</b>; precision molds with our partner mold makers.", href: "/solutions/prototyping-tooling/" },
   { icon: "factory", t: "Mass Production", d: "Motors built in-house, final assembly in <b>our own factory</b>, part-level QC and full traceability — under your brand.", href: "/solutions/mass-production/" },
-  { icon: "motor", t: "Components", d: "Robot joint modules, low-voltage and AC servo motors, stepper motors and drives. <b>Single units available.</b> Prices on request.", href: "/components/" },
+  { icon: "motor", t: "Components", d: "Joint modules, servo, disc spindle and stepper motors, drives and gear pumps. <b>Single units available.</b> Prices on request.", href: "/components/" },
 ];
 ---
 <Base active="home">
@@ -79,18 +79,18 @@ const services = [
       <div class="case-track" id="caseTrack">
         {cases.map((c, i) => (
           <article class="case">
-            <Placeholder title="Case photo · after approval" label={c.photo} />
+            {c.img ? <img class="case-img" src={c.img} alt={c.title} loading="lazy" /> : <Placeholder title="Case photo · after approval" label={c.photo} />}
             <div class="case-body">
               <span class="tag">{String(i + 1).padStart(2, "0")} · {c.sector}</span>
               <h3>{c.title}</h3>
               <dl>
                 <div><dt>Challenge</dt><dd>{c.challenge}</dd></div>
-                <div><dt>Solution</dt><dd>{c.solution}</dd></div>
+                <div><dt>Solution</dt><dd set:html={c.solution} /></div>
                 <div><dt>Outcome</dt><dd>{c.outcome}</dd></div>
               </dl>
               <div class="case-foot">
-                <span class="badge">Pending client approval</span>
-                <a class="link-arrow" href="/case-studies/">All cases <Icon name="arrow" /></a>
+                {c.approved ? <span class="badge red">Published with client approval</span> : <span class="badge">Pending client approval</span>}
+                <a class="link-arrow" href={`/case-studies/#${c.slug}`}>{c.approved ? "Full case & video" : "All cases"} <Icon name="arrow" /></a>
               </div>
             </div>
           </article>

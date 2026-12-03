@@ -149,11 +149,12 @@ const creds = [
       </div>
       <div class="grid g3">
         {cases.slice(0, 3).map((c) => (
-          <a class="card hover reveal" href="/case-studies/">
+          <a class="card hover reveal" href={`/case-studies/#${c.slug}`}>
+            {c.img && <img src={c.img} alt={c.title} loading="lazy" style="border-radius:10px;margin:-8px 0 16px;aspect-ratio:16/10;object-fit:cover" />}
             <span class="badge grey">{c.sector}</span>
             <h3>{c.title}</h3>
-            <p>{c.solution}</p>
-            <p class="muted" style="font-size:.88rem">Results: <span class="todo">published after client approval</span></p>
+            <p>{c.challenge}</p>
+            {c.approved ? <p class="muted" style="font-size:.88rem">{c.outcome}</p> : <p class="muted" style="font-size:.88rem">Results: <span class="todo">published after client approval</span></p>}
           </a>
         ))}
       </div>

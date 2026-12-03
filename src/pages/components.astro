@@ -5,7 +5,7 @@ import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
 
 // Selected models — sources: 重载关节模组系列.pptx, TCA低压系列伺服电机选型指南2509.pdf,
-// 伺服电机选型手册.pdf, 海布里2020 product catalogue. No prices (brand book A1.10).
+// 伺服电机选型手册.pdf, 海布里2020 product catalogue, 盘式电机产品目录2026, HG内啮合齿轮泵选型手册. No prices (brand book A1.10).
 type Model = { name: string; tag: string; spec: [string, string][] };
 type Family = { id: string; t: string; img: string; alt: string; d: string; range: string; points: string[]; models: Model[] };
 
@@ -74,6 +74,27 @@ const families: Family[] = [
     ],
   },
   {
+    id: "disc-spindle",
+    t: "CTD disc spindle motors",
+    img: "/products/disc-motor.webp",
+    alt: "SEAWERY CTD disc spindle motor",
+    d: "Flat, rear-mounted permanent-magnet spindle motors for machine tools: a direct drive that fits existing mechanical spindles without changing their dimensions — no bearings, fan or transmission parts to wear out.",
+    range: "CTD4 / CTD5 frames · 4.2–11 kW · 17–52 N·m · 380 VAC (220 VAC custom)",
+    points: ["Water-cooled, S1 duty; IP54 once mounted", "Hollow shaft, KTY84 thermal sensor as standard", "Square-wave, sin/cos or absolute encoder"],
+    models: [
+      { name: "CTD4-M1703080H", tag: "5.5 kW · 17 N·m", spec: [
+        ["Rated power", "5.5 kW"], ["Voltage", "380 VAC"], ["Rated / peak torque", "17 / 38 N·m"],
+        ["Rated / max speed", "3000 / 8000 rpm"], ["Rated / peak current", "16 / 36 A"], ["Torque constant", "1.06 N·m/A"],
+        ["Rotor inertia", "17.6 × 10⁻³ kg·m²"], ["Cooling", "Water"],
+      ]},
+      { name: "CTD5-M3503060H", tag: "11 kW · 35 N·m", spec: [
+        ["Rated power", "11 kW"], ["Voltage", "380 VAC"], ["Rated / peak torque", "35 / 70 N·m"],
+        ["Rated / max speed", "3000 / 6000 rpm"], ["Rated / peak current", "26.8 / 73.1 A"], ["Torque constant", "1.31 N·m/A"],
+        ["Rotor inertia", "25.7 × 10⁻³ kg·m²"], ["Cooling", "Water"],
+      ]},
+    ],
+  },
+  {
     id: "stepper",
     t: "Two-phase hybrid stepper motors",
     img: "/products/stepper-57.webp",
@@ -94,6 +115,25 @@ const families: Family[] = [
       ]},
     ],
   },
+  {
+    id: "gear-pump",
+    t: "HG internal gear pumps",
+    img: "/products/gear-pump.webp",
+    alt: "SEAWERY HG series internal gear pump",
+    d: "Internal gear pumps designed for servo variable-speed hydraulic drives — for injection molding, shoe-making and die-casting machines, forklifts and other energy-saving hydraulic systems.",
+    range: "HG0 / HG1 / HG2 · 8–180 cm³/r · up to 350 bar · 200–3000 rpm",
+    points: ["Axial and radial pressure compensation", "Very low flow and pressure pulsation, low noise", "Tandem pumps available"],
+    models: [
+      { name: "HG0-16", tag: "16 cm³/r · 315 bar", spec: [
+        ["Displacement", "16.0 cm³/r"], ["Rated pressure", "31.5 MPa (315 bar)"], ["Peak pressure (10 s)", "35 MPa (350 bar)"],
+        ["Speed range", "600 – 3000 rpm"], ["Weight", "5.2 kg"], ["HG0 sizes", "8 – 25"],
+      ]},
+      { name: "HG2-100", tag: "100 cm³/r · 315 bar", spec: [
+        ["Displacement", "100.2 cm³/r"], ["Rated pressure", "31.5 MPa (315 bar)"], ["Peak pressure (10 s)", "35 MPa (350 bar)"],
+        ["Speed range", "200 – 3000 rpm"], ["Weight", "45.5 kg"], ["HG2 sizes", "63 – 180"],
+      ]},
+    ],
+  },
 ];
 
 const more = [
@@ -103,7 +143,7 @@ const more = [
   { id: "control", icon: "wave", t: "Motion controllers", d: "Control solutions proven in whole-machine projects; firmware customizable." },
 ];
 ---
-<Base title="Components — SEAWERY" description="SEAWERY components: heavy-duty robot joint modules, TCA low-voltage servo motors, AC servo motors and hybrid stepper motors. Single units and batches, prices on request." active="components">
+<Base title="Components — SEAWERY" description="SEAWERY components: robot joint modules, low-voltage and AC servo motors, disc spindle motors, stepper motors and internal gear pumps. Single units and batches, prices on request." active="components">
   <PageHero crumb="Components" eyebrow="SEAWERY Components" title="Motors, drives, <span class='accent'>joint modules.</span>" lead="Single units and batches. Prices on request — tell us what the part goes into, and we’ll quote the right motor and drive together.">
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-red" href="/contact/">Ask for a quote <Icon name="arrow" /></a>

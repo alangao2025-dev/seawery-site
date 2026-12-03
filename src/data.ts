@@ -1,6 +1,35 @@
 // Content sources: Brand Book v1.0 (SEAWERY), 营销组合方案 2.1–3.1, 会议纪要 2026-11-21.
 // Cases: real completed projects, NOT yet authorized by clients — no client names, no photos, no results until approval.
-export const cases = [
+export type Case = {
+  slug: string; title: string; sector: string; region: string;
+  challenge: string; solution: string; outcome: string; photo: string;
+  approved?: boolean; client?: string; img?: string; video?: string; poster?: string;
+  specs?: [string, string][];
+};
+
+export const cases: Case[] = [
+  {
+    slug: "pv-cleaning-robot",
+    title: "Gantry robot for solar-farm cleaning and O&M",
+    sector: "Solar energy · Robotics",
+    region: "China",
+    approved: true,
+    client: "光卓智能 (Guangzhuo Intelligent)",
+    challenge: "Large utility-scale solar farms in deserts and the Gobi need panels cleaned without water and without crews — by a 2.6-tonne machine that drives itself between panel rows, adapts to every tilt angle and runs a full shift on battery.",
+    solution: "A 6.6 m gantry robot on four independently steered drive wheels, with a 5 m twin roller brush that follows the panel surface. Drive, steering, brush and tilt-adjustment motion are coordinated by one control system, with remote control, 4G/5G connectivity and fleet dispatch. SEAWERY’s scope: <span class=\"todo\">TODO confirm — e.g. drive, steering and brush motors and control</span>",
+    outcome: "Field-tested on a full panel row: water-free cleaning at 0.3 m/s, 5 h on battery and 12 h+ with the range extender, ≥ 15° climbing and 150 mm obstacle clearance.",
+    photo: "Gantry robot cleaning a panel row on the test field",
+    img: "/cases/pv-cleaning-robot.webp",
+    video: "/cases/pv-cleaning-robot.mp4",
+    poster: "/cases/pv-cleaning-robot-poster.webp",
+    specs: [
+      ["Size (customizable)", "6600 × 2600 × 4900 mm"], ["Weight", "2600 kg"],
+      ["Drive", "4 drive motors, 4-wheel independent steering"], ["Steering modes", "Ackermann (2/4-wheel), crab, sideways, turn on the spot"],
+      ["Cleaning speed", "0.3 m/s (travel up to 60 m/min)"], ["Brush", "2 × 5050 mm rollers, 0–200 rpm"],
+      ["Panel-tilt adaptation", "2 adjustment motors, 5°–45°, 0.1–2.1 m low-edge height"], ["Battery", "24 kWh LiFePO₄, 5 h (12 h+ with range extender)"],
+      ["Terrain", "≥ 15° slopes, 150 mm obstacles"], ["Control", "Remote (500 m), 4G/5G, app & web, fleet dispatch"],
+    ],
+  },
   {
     slug: "robot-joint-module",
     title: "Joint module for a legged robot",
@@ -33,11 +62,11 @@ export const cases = [
   },
   {
     slug: "pickup-tailgate-door",
-    title: "Sliding door for pickup truck beds",
+    title: "Electric roll-up cover for pickup truck beds",
     sector: "Vehicle aftermarket · Thailand",
     region: "Southeast Asia",
-    challenge: "An outdoor electric actuator had to survive heat, rain and dust on real vehicles.",
-    solution: "Weather-ready drive and control for a powered sliding mechanism, with waterproofing designed in.",
+    challenge: "A powered roller cover for pickup beds had to open and close at the press of a button — and survive heat, rain and dust on real vehicles.",
+    solution: "Weather-ready drive and control for an automatic roll-up cover: three-stage stop, freely adjustable opening, and an electric tailgate lock operated from the car’s original key fob. Waterproofing designed in.",
     outcome: "Waterproof test results will be published after client approval.",
     photo: "Door mechanism mounted on a pickup bed; spray test",
   },
