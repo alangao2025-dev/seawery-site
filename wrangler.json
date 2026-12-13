@@ -6,7 +6,10 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/api/*",
+      "/internal/*"
+    ]
   },
   "d1_databases": [
     {
@@ -17,7 +20,10 @@
     }
   ],
   "routes": [
-    { "pattern": "seawery-site.accrepo.com", "custom_domain": true }
+    {
+      "pattern": "seawery-site.accrepo.com",
+      "custom_domain": true
+    }
   ],
   "workers_dev": true
 }

@@ -133,6 +133,20 @@ export default {
     }
     if (url.pathname === "/api/briefs" && request.method === "GET") return handleList(request, env);
     if (url.pathname.startsWith("/api/")) return json({ ok: false, error: "Not found" }, 404);
+    if (url.pathname.startsWith("/internal/")) {
+      // Internal material (e.g. competitor reference images): HTTP Basic auth, password = ADMIN_TOKEN.
+      const auth = request.headers.get("authorization") || "";
+      let pass = "";
+      if (auth.startsWith("Basic ")) { try { pass = atob(auth.slice(6)).split(":").slice(1).join(":"); } catch {} }
+      if (!env.ADMIN_TOKEN || pass !== env.ADMIN_TOKEN) {
+        return new Response("Authentication required", { status: 401, headers: { "www-authenticate": 'Basic realm="SEAWERY internal", charset="UTF-8"', "cache-control": "no-store" } });
+      }
+      const res = await env.ASSETS.fetch(request);
+      const r = new Response(res.body, res);
+      r.headers.set("x-robots-tag", "noindex, nofollow");
+      r.headers.set("cache-control", "private, no-store");
+      return r;
+    }
     return env.ASSETS.fetch(request);
   },
 };
