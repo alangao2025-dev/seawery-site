@@ -1,2 +1,9 @@
 import { defineConfig } from "astro/config";
-export default defineConfig({ build: { format: "directory" } });
+import sitemap from "@astrojs/sitemap";
+import { SITE } from "./src/site.ts";
+
+export default defineConfig({
+  site: SITE.url,
+  build: { format: "directory" },
+  integrations: [sitemap({ filter: (page) => !page.includes("/admin/") && !page.includes("/404") })],
+});

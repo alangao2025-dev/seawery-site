@@ -10,7 +10,7 @@
   --mist: #F4F5F7;
   --line: #E1E4E8;
   --white: #fff;
-  --font: "Inter", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", Arial, "Microsoft YaHei", sans-serif;
+  --font: "Inter Variable", "Inter", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", Arial, "Microsoft YaHei", sans-serif;
   --max: 1240px;
   --r: 14px;
   --slant: 12deg;
@@ -325,3 +325,20 @@ table.cmp { width: 100%; border-collapse: collapse; min-width: 760px; font-size:
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: .9; }
 .hero-shape::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(30,35,41,.55) 0%, rgba(30,35,41,0) 45%); pointer-events: none; }
 .case-imgwrap { height: 100%; }
+
+/* Floating contact buttons */
+.float-cta { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+.fc { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px 0 14px; border-radius: 999px; color: #fff; font-weight: 600; font-size: .92rem; box-shadow: 0 10px 28px rgba(0,0,0,.22); transition: transform .2s, box-shadow .2s; }
+.fc:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+.fc svg { width: 24px; height: 24px; }
+.fc-wa { background: #25D366; }
+.fc-brief { background: var(--red); }
+@media (max-width: 640px) { .fc span { display: none; } .fc { width: 52px; padding: 0; justify-content: center; } }
+body.on-contact .fc-brief { display: none; }
+.form .more { border: 1px dashed var(--line); border-radius: 12px; padding: 4px 16px; margin: 4px 0 20px; }
+.form .more summary { cursor: pointer; padding: 12px 0; font-weight: 600; color: var(--dark); }
+.form .more summary small { color: var(--steel); font-weight: 400; }
+.form .more[open] summary { margin-bottom: 8px; }
+.form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-note.ok { background: #EAF7EF; color: #1D5E36; }
+.form-note.err { background: #FCEBEB; color: var(--red-dark); }

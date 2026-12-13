@@ -1,0 +1,71 @@
+---
+// Inquiry inbox (not linked, not indexed). Data comes from /api/briefs with the ADMIN_TOKEN.
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>询盘后台 · SEAWERY</title>
+  <style>
+    body { font-family: system-ui, "Microsoft YaHei", sans-serif; margin: 0; background: #F4F5F7; color: #2B3138; }
+    header { background: #1E2329; color: #fff; padding: 14px 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    header b { font-size: 1.05rem; }
+    input, button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc; }
+    button { background: #D52A2D; color: #fff; border: 0; cursor: pointer; }
+    button.ghost { background: transparent; border: 1px solid #fff; }
+    main { padding: 20px 24px; }
+    .msg { margin: 10px 0; color: #8A4B17; }
+    table { width: 100%; border-collapse: collapse; background: #fff; font-size: .9rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #E1E4E8; vertical-align: top; }
+    th { background: #1E2329; color: #fff; position: sticky; top: 0; }
+    td.p { max-width: 380px; white-space: pre-wrap; }
+    .tag { display: inline-block; font-size: .75rem; background: #FCEBEB; color: #B71F22; padding: 1px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <b>SEAWERY 询盘后台</b>
+    <input id="tok" type="password" placeholder="管理口令 ADMIN_TOKEN" size="34" />
+    <button id="load">查看询盘</button>
+    <button id="csv" class="ghost">导出 CSV</button>
+    <span id="count"></span>
+  </header>
+  <main>
+    <div class="msg" id="msg">输入管理口令后点击“查看询盘”。口令只保存在本浏览器。</div>
+    <table id="tbl" hidden>
+      <thead><tr><th>#</th><th>时间 (UTC)</th><th>联系人</th><th>产品 / 需求</th><th>阶段 · 数量 · 周期 · 市场</th><th>其他</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+  <script is:inline>
+    (function () {
+      var tok = document.getElementById("tok"), msg = document.getElementById("msg"), tbl = document.getElementById("tbl"), tb = tbl.querySelector("tbody");
+      tok.value = localStorage.getItem("sw_admin_token") || "";
+      function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+      function headers() { localStorage.setItem("sw_admin_token", tok.value); return { authorization: "Bearer " + tok.value }; }
+      document.getElementById("load").onclick = function () {
+        msg.textContent = "加载中…";
+        fetch("/api/briefs", { headers: headers() }).then(function (r) { return r.json(); }).then(function (j) {
+          if (!j.ok) { msg.textContent = "口令错误或未配置。"; tbl.hidden = true; return; }
+          msg.textContent = j.results.length ? "" : "还没有询盘。";
+          document.getElementById("count").textContent = "共 " + j.results.length + " 条";
+          tb.innerHTML = j.results.map(function (r) {
+            return "<tr><td>" + r.id + "</td><td>" + esc(r.created_at) + "</td><td><b>" + esc(r.name) + "</b><br>" + esc(r.company) +
+              "<br><a href='mailto:" + esc(r.email) + "'>" + esc(r.email) + "</a><br>" + esc(r.country) + (r.country_cf ? " (IP " + esc(r.country_cf) + ")" : "") +
+              "</td><td class='p'><b>" + esc(r.product) + "</b>\n" + esc(r.problem) + "</td><td>" + [r.stage, r.qty, r.timeline, r.market].map(esc).filter(Boolean).join("<br>") +
+              "</td><td>" + (r.nda ? "<span class='tag'>要求先签 NDA</span><br>" : "") + (r.files_link ? "<a target='_blank' rel='noopener' href='" + esc(r.files_link) + "'>文件链接</a><br>" : "") + "来源页：" + esc(r.source_page || "-") + "</td></tr>";
+          }).join("");
+          tbl.hidden = !j.results.length;
+        }).catch(function () { msg.textContent = "网络错误。"; });
+      };
+      document.getElementById("csv").onclick = function () {
+        fetch("/api/briefs?format=csv", { headers: headers() }).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+          var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "seawery-inquiries.csv"; a.click();
+        }).catch(function () { msg.textContent = "导出失败：口令错误或未配置。"; });
+      };
+    })();
+  </script>
+</body>
+</html>
