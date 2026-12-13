@@ -13,6 +13,18 @@ Processing: lens/tilt correction, white balance (green cast removed), highlight 
 | factory-gate.webp | 工厂大门 | About gallery |
 | product-conveyors.webp | b237e058… (belt conveyors) | About gallery |
 
+## SEAWERY motor / lab photos (public/motor/) — from 图片.zip (provided by SEAWERY as company-owned)
+| File | Source | Processing | Used on |
+|---|---|---|---|
+| motor-test-bench.webp | 电机测试台.jfif | crop wall, colour, sharpen | Home hero; About gallery |
+| motor-dyno.webp | 电机调试.jpg | Chinese labels replaced by English labels | Prototyping & Tooling |
+| stator-winding.webp | 电机绕线图片.png | light denoise/colour | Mass Production; About gallery |
+| joint-exploded.webp | 关节模组.png | Chinese callouts replaced by English | DFM; Components (joint modules) |
+| harmonic-reducer.webp | 关节模组1.png | webp | Components (more components) |
+| bldc-outrunner.webp | 无刷电机图片.jpg | denoise, 1.6x upscale | Components (more components) |
+
+Note: stator-winding and joint-exploded also circulate online with third-party watermarks (CSDN / WeChat “RobotsHub”). SEAWERY confirmed ownership; keep the original source files on record.
+
 ## Temporary stock photos (public/stock/) — Pexels License, replace before launch
 | File | Pexels ID | Used on |
 |---|---|---|

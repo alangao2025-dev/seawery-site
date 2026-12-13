@@ -13,8 +13,8 @@ const families: Family[] = [
   {
     id: "joints",
     t: "Heavy-duty robot joint modules",
-    img: "/products/joint-module.webp",
-    alt: "SEAWERY heavy-duty joint module, CAD render",
+    img: "/motor/joint-exploded.webp",
+    alt: "SEAWERY joint module, exploded view",
     d: "Motor and reducer in one compact module, built from our legged-robot joint work — for robot legs, arms and other high-torque, low-speed joints.",
     range: "40–120 mm stator · 24–72 V · 9–146 N·m output",
     points: ["Integrated motor + reducer", "49:1 or 33:1 reduction", "Light: 350 g to 1.6 kg"],
@@ -136,8 +136,9 @@ const families: Family[] = [
   },
 ];
 
-const more = [
-  { id: "bldc", icon: "motor", t: "BLDC motors", d: "Inner and outer rotor, common 57 / 60 / 86 mm frame sizes, with matched drive boards." },
+const more: { id: string; icon: string; t: string; d: string; img?: string }[] = [
+  { id: "bldc", icon: "motor", t: "BLDC motors", img: "/motor/bldc-outrunner.webp", d: "Inner and outer rotor, common 57 / 60 / 86 mm frame sizes, with matched drive boards." },
+  { id: "harmonic", icon: "joint", t: "Harmonic reducers", img: "/motor/harmonic-reducer.webp", d: "Compact, zero-backlash reducers for joint modules and precision motion — supplied with or without the motor." },
   { id: "pm", icon: "gear", t: "PM & axial-flux motors", d: "Permanent-magnet and axial-flux motors, listed with prototypes and test data." },
   { id: "drives", icon: "chip", t: "Drives & control boards", d: "Servo and stepper drives, and custom boards matched to our motors — CAN / RS485 / EtherCAT." },
   { id: "control", icon: "wave", t: "Motion controllers", d: "Control solutions proven in whole-machine projects; firmware customizable." },
@@ -220,9 +221,9 @@ const more = [
   <section class="section anchor" id="more">
     <div class="container">
       <div class="sec-head"><div class="eyebrow">Also available</div><h2>More components, on request.</h2></div>
-      <div class="grid g4">
+      <div class="grid g3">
         {more.map((c) => (
-          <div class="card reveal anchor" id={c.id}><span class="icon-box"><Icon name={c.icon} /></span><h3>{c.t}</h3><p>{c.d}</p><a class="link-arrow" href="/contact/">Tell us what it’s for <Icon name="arrow" /></a></div>
+          <div class="card reveal anchor" id={c.id}>{c.img ? <img src={c.img} alt={c.t} loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:4px" /> : <span class="icon-box"><Icon name={c.icon} /></span>}<h3>{c.t}</h3><p>{c.d}</p><a class="link-arrow" href="/contact/">Tell us what it’s for <Icon name="arrow" /></a></div>
         ))}
       </div>
     </div>
