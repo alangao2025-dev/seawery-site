@@ -41,6 +41,15 @@ const people = [
   { n: `${T("Name")}`, r: `Project management / client contact ${T("title")}`, d: `Your day-to-day contact; English communication. ${T("bio")}`, ph: "Project manager on a client video call" },
 ];
 
+const gallery = [
+  { src: "/factory/factory-gate.webp", alt: "SEAWERY factory entrance", cap: "Factory entrance" },
+  { src: "/factory/factory-bending.webp", alt: "CNC press-brake bending area", cap: "CNC bending" },
+  { src: "/factory/factory-laser.webp", alt: "Fiber laser cutting area", cap: "Laser cutting" },
+  { src: "/factory/factory-welding.webp", alt: "Welding area", cap: "Welding" },
+  { src: "/factory/factory-grinding.webp", alt: "Grinding and finishing area", cap: "Grinding &amp; finishing" },
+  { src: "/factory/product-conveyors.webp", alt: "Finished belt conveyors ready for delivery", cap: "Finished units, ready to ship" },
+];
+
 const creds = [
   { icon: "shield", t: "ISO 9001", d: `Quality management system certificate, sent on request. ${T("validity")}` },
   { icon: "check", t: "CE · RoHS · UL", d: "All products CE certified and compliant with EU RoHS; selected products UL certified." },
@@ -79,7 +88,22 @@ const creds = [
           <a class="btn btn-line" href="/solutions/dfm/">How DFM works</a>
         </div>
       </div>
-      <Photo class="reveal" style="min-height:520px" src="/stock/team-drawings.webp" alt="Engineers working over mechanical drawings" note="Temporary stock photo" />
+      <Photo class="reveal" style="min-height:520px" src="/factory/factory-welding.webp" alt="Welding area in the SEAWERY factory" note="SEAWERY factory · welding" />
+    </div>
+  </section>
+
+  <!-- Factory gallery -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head split">
+        <div><div class="eyebrow">Inside our factory</div><h2 class="mb-0">Where your product gets built.</h2></div>
+        <p class="lead mb-0" style="max-width:460px">Cutting, bending, welding, machining and assembly in one place — so parts don’t travel between suppliers. Visit us, or ask for a live video walk-through.</p>
+      </div>
+      <div class="gallery">
+        {gallery.map((g, i) => (
+          <figure class={`gal reveal ${i === 0 ? "gal-big" : ""}`}><img src={g.src} alt={g.alt} loading="lazy" /><figcaption set:html={g.cap} /></figure>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -185,4 +209,11 @@ const creds = [
   .tl-item h3 { margin-bottom: 6px; }
   .tl-item p { color: var(--steel-light); margin: 0; }
   @media (max-width: 700px) { .tl-item { grid-template-columns: 1fr; gap: 6px; } }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 240px; gap: 16px; }
+  .gal { position: relative; margin: 0; border-radius: var(--r); overflow: hidden; background: var(--mist); }
+  .gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .gal:hover img { transform: scale(1.04); }
+  .gal figcaption { position: absolute; left: 12px; bottom: 12px; font-size: .78rem; font-weight: 600; color: #fff; background: rgba(30,35,41,.72); padding: 4px 10px; border-radius: 6px; }
+  .gal-big { grid-row: span 2; }
+  @media (max-width: 860px) { .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; } .gal-big { grid-row: span 2; } }
 </style>
