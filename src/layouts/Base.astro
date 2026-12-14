@@ -3,20 +3,29 @@ import "@fontsource-variable/inter";
 import "../styles/global.css";
 import Icon from "../components/Icon.astro";
 import { SITE } from "../site";
+import { i18n, altPaths, langFromPath, type Lang } from "../i18n";
+const props = Astro.props;
+const lang: Lang = props.lang || langFromPath(Astro.url.pathname);
+const { t, L } = i18n(lang);
 const {
-  title = "Trimotics | Mechatronics Product Development & Manufacturing",
-  description = "Trimotics is an electromechanical product development and manufacturing partner in Shenzhen. Motors, drives, control and mechanics under one roof — from idea to working product.",
+  title = t("Trimotics | Mechatronics Product Development & Manufacturing", "鼎承电气 | 机电一体化产品开发与制造"),
+  description = t(
+    "Trimotics is an electromechanical product development and manufacturing partner in Shenzhen. Motors, drives, control and mechanics under one roof — from idea to working product.",
+    "鼎承电气是深圳的机电一体化产品开发与制造伙伴。电机、驱动、控制和机械结构由一支团队完成，从创意到能用的产品。"
+  ),
   active = "",
   image = "/og.jpg",
   type = "website",
-} = Astro.props;
+} = props;
+const alt = altPaths(Astro.url.pathname);
+const brand = t("Trimotics", "鼎承电气");
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
-const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hello Trimotics, I would like to discuss a product.")}` : "";
+const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t("Hello Trimotics, I would like to discuss a product.", "您好，鼎承电气，我想咨询一个产品项目。"))}` : "";
 const orgLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: SITE.name,
+  name: lang === "zh" ? "鼎承电气" : SITE.name,
   ...(SITE.legalName ? { legalName: SITE.legalName } : {}),
   alternateName: ["鼎承电气", SITE.legalNameZh],
   url: SITE.url,
@@ -28,24 +37,24 @@ const orgLd = {
   ...(SITE.whatsapp ? { telephone: "+" + SITE.whatsapp } : {}),
 };
 const nav = [
-  { key: "about", label: "About", href: "/about/", sub: [
-    { label: "Who we are", note: "Company, story and team", href: "/about/" },
-    { label: "Why Trimotics", note: "What makes us different", href: "/about/why-trimotics/" },
+  { key: "about", label: t("About", "关于我们"), href: L("/about/"), sub: [
+    { label: t("Who we are", "公司介绍"), note: t("Company, story and team", "公司、故事与团队"), href: L("/about/") },
+    { label: t("Why Trimotics", "为什么选择鼎承"), note: t("What makes us different", "我们的不同之处"), href: L("/about/why-trimotics/") },
   ]},
-  { key: "components", label: "Components", href: "/components/" },
-  { key: "solutions", label: "Solutions", href: "/process/", sub: [
-    { label: "Design for Manufacturability", note: "Validate before tooling", href: "/solutions/dfm/" },
-    { label: "Prototyping & Tooling", note: "Prove it runs, prove it can be built", href: "/solutions/prototyping-tooling/" },
-    { label: "Mass Production", note: "Consistent quality, protected IP", href: "/solutions/mass-production/" },
-    { label: "The Whole Process", note: "Six stages, from idea to reorder", href: "/process/" },
+  { key: "components", label: t("Components", "产品"), href: L("/components/") },
+  { key: "solutions", label: t("Solutions", "解决方案"), href: L("/process/"), sub: [
+    { label: t("Design for Manufacturability", "可制造性设计（DFM）"), note: t("Validate before tooling", "开模前完成验证"), href: L("/solutions/dfm/") },
+    { label: t("Prototyping & Tooling", "样机与模具"), note: t("Prove it runs, prove it can be built", "证明能转起来，也能造出来"), href: L("/solutions/prototyping-tooling/") },
+    { label: t("Mass Production", "批量生产"), note: t("Consistent quality, protected IP", "品质稳定，设计不外泄"), href: L("/solutions/mass-production/") },
+    { label: t("The Whole Process", "完整流程"), note: t("Six stages, from idea to reorder", "六个阶段，从创意到返单"), href: L("/process/") },
   ]},
-  { key: "cases", label: "Case Library", href: "/case-studies/" },
-  { key: "contact", label: "Contact Us", href: "/contact/" },
+  { key: "cases", label: t("Case Library", "案例"), href: L("/case-studies/") },
+  { key: "contact", label: t("Contact Us", "联系我们"), href: L("/contact/") },
 ];
 const year = new Date().getFullYear();
 ---
 <!doctype html>
-<html lang="en">
+<html lang={t("en", "zh-CN")}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -53,10 +62,14 @@ const year = new Date().getFullYear();
   <meta name="description" content={description} />
   {!SITE.indexable && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en" href={new URL(alt.en, SITE.url).href} />
+  <link rel="alternate" hreflang="zh-CN" href={new URL(alt.zh, SITE.url).href} />
+  <link rel="alternate" hreflang="x-default" href={new URL(alt.en, SITE.url).href} />
+  <meta property="og:locale" content={t("en_US", "zh_CN")} />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta name="theme-color" content="#1E2329" />
   <meta property="og:type" content={type} />
-  <meta property="og:site_name" content="Trimotics" />
+  <meta property="og:site_name" content={brand} />
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -71,12 +84,12 @@ const year = new Date().getFullYear();
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/icon-180.png" />
 </head>
-<body class={active === "contact" ? "on-contact" : ""}>
-  <a href="#main" style="position:absolute;left:-9999px">Skip to content</a>
-  <div class="preview-bar"><b>Preview draft</b> · Photos, case studies and contact details are placeholders until Trimotics approves them.</div>
+<body class={`${active === "contact" ? "on-contact" : ""} lang-${lang}`}>
+  <a href="#main" style="position:absolute;left:-9999px">{t("Skip to content", "跳到正文")}</a>
+  <div class="preview-bar"><b>{t("Preview draft", "预览版")}</b> · {t("Photos, case studies and contact details are placeholders until Trimotics approves them.", "部分照片、案例和联系方式为占位内容，待鼎承电气确认后替换。")}</div>
   <header class="site-header" id="hdr">
     <div class="container nav">
-      <a class="nav-logo" href="/" aria-label="Trimotics home"><img src="/brand/trimotics.png" alt="Trimotics 鼎承电气" width="216" height="44" /></a>
+      <a class="nav-logo" href={L("/")} aria-label={t("Trimotics home", "鼎承电气首页")}>{lang === "zh" ? <img src="/brand/trimotics_zh.png" alt="鼎承电气 Trimotics" width="333" height="88" /> : <img src="/brand/trimotics_en.png" alt="Trimotics" width="446" height="80" />}</a>
       <ul class="nav-menu" id="menu">
         {nav.map((n) => (
           <li>
@@ -88,11 +101,13 @@ const year = new Date().getFullYear();
             )}
           </li>
         ))}
-        <li class="mobile-cta"><a class="btn btn-red" href="/contact/">Tell us what you are building</a></li>
+        <li class="mobile-lang"><a href={lang === "zh" ? alt.en : alt.zh} hreflang={lang === "zh" ? "en" : "zh-CN"} lang={lang === "zh" ? "en" : "zh-CN"}><Icon name="globe" />{lang === "zh" ? "English" : "中文"}</a></li>
+        <li class="mobile-cta"><a class="btn btn-red" href={L("/contact/")}>{t("Tell us what you are building", "告诉我们您的产品")}</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="btn btn-red" href="/contact/">Tell us what you are building <Icon name="arrow" /></a>
-        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <a class="lang-switch" href={lang === "zh" ? alt.en : alt.zh} hreflang={lang === "zh" ? "en" : "zh-CN"} lang={lang === "zh" ? "en" : "zh-CN"} title={lang === "zh" ? "Switch to English" : "切换到中文"}><Icon name="globe" /><span>{lang === "zh" ? "EN" : "中文"}</span></a>
+        <a class="btn btn-red" href={L("/contact/")}>{t("Tell us what you are building", "告诉我们您的产品")} <Icon name="arrow" /></a>
+        <button class="burger" id="burger" aria-label={t("Open menu", "打开菜单")} aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -103,60 +118,60 @@ const year = new Date().getFullYear();
     <div class="container">
       <div class="foot-top">
         <div class="foot-brand">
-          <img src="/brand/trimotics_white.png" alt="Trimotics 鼎承电气" width="196" height="40" />
-          <p>Electromechanical product development &amp; manufacturing. 17 years of motor manufacturing; motors, drives, control and mechanics under one roof.</p>
+          {lang === "zh" ? <img src="/brand/trimotics_zh_white.png" alt="鼎承电气 Trimotics" width="303" height="80" /> : <img src="/brand/trimotics_en_white.png" alt="Trimotics" width="446" height="80" />}
+          <p>{t("Electromechanical product development & manufacturing. 17 years of motor manufacturing; motors, drives, control and mechanics under one roof.", "机电一体化产品开发与制造。17 年电机制造经验，电机、驱动、控制和机械结构由一支团队完成。")}</p>
           <div class="socials">
             <a href="#" aria-label="LinkedIn (link to be added)"><Icon name="linkedin" /></a>
             <a href="#" aria-label="YouTube (link to be added)"><Icon name="youtube" /></a>
           </div>
         </div>
         <div>
-          <h4>Solutions</h4>
+          <h4>{t("Solutions", "解决方案")}</h4>
           <ul>
-            <li><a href="/solutions/dfm/">Design for Manufacturability</a></li>
-            <li><a href="/solutions/prototyping-tooling/">Prototyping &amp; Tooling</a></li>
-            <li><a href="/solutions/mass-production/">Mass Production</a></li>
-            <li><a href="/process/">The Whole Process</a></li>
+            <li><a href={L("/solutions/dfm/")}>{t("Design for Manufacturability", "可制造性设计（DFM）")}</a></li>
+            <li><a href={L("/solutions/prototyping-tooling/")}>{t("Prototyping & Tooling", "样机与模具")}</a></li>
+            <li><a href={L("/solutions/mass-production/")}>{t("Mass Production", "批量生产")}</a></li>
+            <li><a href={L("/process/")}>{t("The Whole Process", "完整流程")}</a></li>
           </ul>
         </div>
         <div>
-          <h4>Company</h4>
+          <h4>{t("Company", "公司")}</h4>
           <ul>
-            <li><a href="/about/">Who we are</a></li>
-            <li><a href="/about/why-trimotics/">Why Trimotics</a></li>
-            <li><a href="/case-studies/">Case Library</a></li>
-            <li><a href="/privacy/">Privacy notice</a></li>
+            <li><a href={L("/about/")}>{t("Who we are", "公司介绍")}</a></li>
+            <li><a href={L("/about/why-trimotics/")}>{t("Why Trimotics", "为什么选择鼎承")}</a></li>
+            <li><a href={L("/case-studies/")}>{t("Case Library", "案例")}</a></li>
+            <li><a href={L("/privacy/")}>{t("Privacy notice", "隐私声明")}</a></li>
           </ul>
         </div>
         <div>
-          <h4>Components</h4>
+          <h4>{t("Components", "产品")}</h4>
           <ul>
-            <li><a href="/components/#joints">Robot joint modules</a></li>
-            <li><a href="/components/#lv-servo">Low-voltage servo motors</a></li>
-            <li><a href="/components/#ac-servo">AC servo motors</a></li>
-            <li><a href="/components/#stepper">Stepper motors</a></li>
+            <li><a href={L("/components/#joints")}>{t("Robot joint modules", "机器人关节模组")}</a></li>
+            <li><a href={L("/components/#lv-servo")}>{t("Low-voltage servo motors", "低压伺服电机")}</a></li>
+            <li><a href={L("/components/#ac-servo")}>{t("AC servo motors", "交流伺服电机")}</a></li>
+            <li><a href={L("/components/#stepper")}>{t("Stepper motors", "步进电机")}</a></li>
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h4>{t("Contact", "联系")}</h4>
           <ul>
-            <li><a href="/contact/">Tell us about your product</a></li>
-            <li>Email: {SITE.email ? <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : <span class="todo">TODO</span>}</li>
+            <li><a href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")}</a></li>
+            <li>{t("Email", "邮箱")}: {SITE.email ? <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : <span class="todo">TODO</span>}</li>
             <li>WhatsApp: {wa ? <a href={wa} target="_blank" rel="noopener">+{SITE.whatsapp}</a> : <span class="todo">TODO</span>}</li>
-            <li>{SITE.address || "Shenzhen, China"} {!SITE.address && <span class="todo">address TODO</span>}</li>
+            <li>{SITE.address || t("Shenzhen, China", "中国 · 深圳")} {!SITE.address && <span class="todo">{t("address TODO", "地址待补充")}</span>}</li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
-        <span class="origin">Engineered &amp; built in Shenzhen, China</span>
-        <span>Trimotics is the brand of {SITE.legalName} ({SITE.legalNameZh}) © {year}</span>
+        <span class="origin">{t("Engineered & built in Shenzhen, China", "深圳设计 · 深圳制造")}</span>
+        <span>{t(`Trimotics is the brand of ${SITE.legalName}`, `鼎承电气 · ${SITE.legalNameZh}`)} © {year}</span>
       </div>
     </div>
   </footer>
 
-  <div class="float-cta" aria-label="Quick contact">
-    {wa && <a class="fc fc-wa" href={wa} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.98.24-3.3-.69-2.79-1.1-4.56-3.96-4.7-4.15-.13-.18-1.12-1.49-1.12-2.85s.71-2.02.97-2.3c.25-.27.55-.34.73-.34h.53c.17 0 .4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></svg><span>WhatsApp</span></a>}
-    <a class="fc fc-brief" href="/contact/" aria-label="Send us your project brief"><Icon name="mail" /><span>Send a brief</span></a>
+  <div class="float-cta" aria-label={t("Quick contact", "快速联系")}>
+    {wa && <a class="fc fc-wa" href={wa} target="_blank" rel="noopener" aria-label={t("Chat on WhatsApp", "WhatsApp 咨询")}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.98.24-3.3-.69-2.79-1.1-4.56-3.96-4.7-4.15-.13-.18-1.12-1.49-1.12-2.85s.71-2.02.97-2.3c.25-.27.55-.34.73-.34h.53c.17 0 .4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></svg><span>WhatsApp</span></a>}
+    <a class="fc fc-brief" href={L("/contact/")} aria-label={t("Send us your project brief", "提交项目需求")}><Icon name="mail" /><span>{t("Send a brief", "提交需求")}</span></a>
   </div>
 
   <script is:inline>

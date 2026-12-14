@@ -123,3 +123,9 @@ export const stages: { id: string; t: string; d: string; groups: Group[]; note?:
   },
 ];
 
+
+import type { Lang } from "./i18n";
+export const stagesZh: typeof stages = [];
+export function getStages(lang: Lang) {
+  return lang === "zh" && stagesZh.length ? stagesZh : stages;
+}

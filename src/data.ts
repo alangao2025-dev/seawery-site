@@ -96,3 +96,15 @@ export const steps = [
   { t: "Logistics & delivery", time: "EXW · FOB · DDP · DDU", d: "Packaging and compliance, freight and customs clearance, and optional third-party warehousing in the US, Europe and Asia." },
   { t: "Long-term partnership", time: "Reorders", d: "Early reminders before holidays and Chinese New Year, and flexible split batches — a partner for the long run, not a one-off supplier." },
 ];
+
+// ---------- Chinese versions (filled in casesZh / stepsZh below) ----------
+import type { Lang } from "./i18n";
+type CaseZh = Partial<Pick<Case, "title" | "sector" | "region" | "challenge" | "solution" | "outcome" | "photo" | "client" | "imgNote" | "specs">>;
+export const casesZh: Record<string, CaseZh> = {};
+export const stepsZh: typeof steps = [];
+export function getCases(lang: Lang): Case[] {
+  return lang === "zh" ? cases.map((c) => ({ ...c, ...(casesZh[c.slug] || {}) })) : cases;
+}
+export function getSteps(lang: Lang) {
+  return lang === "zh" && stepsZh.length ? stepsZh : steps;
+}

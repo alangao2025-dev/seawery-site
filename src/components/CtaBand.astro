@@ -1,10 +1,13 @@
 ---
 import Icon from "./Icon.astro";
 import Rings from "./Rings.astro";
+import { i18n, langFromPath } from "../i18n";
+const lang = Astro.props.lang || langFromPath(Astro.url.pathname);
+const { t, L } = i18n(lang);
 const {
-  title = "Your product doesn’t need ten suppliers.",
-  soft = "It needs one team that makes it work.",
-  text = "Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details.",
+  title = t("Your product doesn’t need ten suppliers.", "您的产品不需要十家供应商，"),
+  soft = t("It needs one team that makes it work.", "只需要一个能把它做成的团队。"),
+  text = t("Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details.", "告诉我们您要做的产品。我们通常一个工作日内回复；分享细节前，可以先签保密协议。"),
 } = Astro.props;
 ---
 <section class="section tight">
@@ -16,8 +19,8 @@ const {
         <h2>{title}<br /><span class="soft">{soft}</span></h2>
         <p>{text}</p>
         <div class="btn-row">
-          <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
-          <a class="btn btn-line on-dark" href="/process/">See the whole process</a>
+          <a class="btn btn-red" href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")} <Icon name="arrow" /></a>
+          <a class="btn btn-line on-dark" href={L("/process/")}>{t("See the whole process", "查看完整流程")}</a>
         </div>
       </div>
     </div>

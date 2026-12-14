@@ -1,6 +1,8 @@
 ---
 import Icon from "./Icon.astro";
-const { label, title = "Photo to shoot", dark = false, class: cls = "", style = "" } = Astro.props;
+import { langFromPath } from "../i18n";
+const zh = langFromPath(Astro.url.pathname) === "zh";
+const { label, title = zh ? "待拍摄照片" : "Photo to shoot", dark = false, class: cls = "", style = "" } = Astro.props;
 ---
 <div class={`ph ${dark ? "dark-ph" : ""} ${cls}`} style={style}>
   <Icon name="camera" class="ph-icon" />

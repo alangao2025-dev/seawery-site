@@ -347,3 +347,21 @@ body.on-contact .fc-brief { display: none; }
 :root { --accent-on-dark: #7FA8EC; }
 .hero h1 .accent, .page-hero .accent, .dark .accent, .cta-band .accent { color: var(--accent-on-dark); }
 .dark .link-arrow, .cta-band .link-arrow { color: var(--accent-on-dark); }
+
+/* Language switch */
+.lang-switch { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; font-size: .9rem; font-weight: 600; color: var(--dark); border: 1px solid var(--line); transition: border-color .2s, color .2s; }
+.lang-switch:hover { border-color: var(--dark); color: var(--red); }
+.lang-switch svg { width: 16px; height: 16px; }
+.nav-menu .mobile-lang { display: none; }
+@media (max-width: 1140px) {
+  .nav-cta .lang-switch { display: none; }
+  .nav-menu .mobile-lang { display: block; }
+  .nav-menu .mobile-lang a { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-weight: 600; }
+  .nav-menu .mobile-lang svg { width: 16px; height: 16px; }
+}
+/* Chinese typography */
+body.lang-zh { --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", "Inter Variable", Arial, sans-serif; letter-spacing: .01em; }
+body.lang-zh h1, body.lang-zh h2, body.lang-zh h3 { letter-spacing: 0; line-height: 1.25; }
+body.lang-zh .eyebrow { letter-spacing: .08em; }
+body.lang-zh .lead { line-height: 1.75; }
+.nav-logo img { height: 44px; width: auto; }
