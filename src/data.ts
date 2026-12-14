@@ -76,16 +76,6 @@ export const cases: Case[] = [
     img: "/stock/case-pickup.webp",
     imgNote: "Illustrative stock photo",
   },
-  {
-    slug: "voting-keypad",
-    title: "Voting & quiz keypad",
-    sector: "Electronics",
-    region: "All markets",
-    challenge: "A device that needed electronics, enclosure and software to work together from day one.",
-    solution: "Electronics, structure and software developed in one project by one engineering team.",
-    outcome: "Project details will be published after client approval.",
-    photo: "Keypad set with receiver; PCB close-up",
-  },
 ];
 
 export const steps = [
@@ -156,15 +146,6 @@ export const casesZh: Record<string, CaseZh> = {
     outcome: "防水测试结果将在客户授权后公开。",
     photo: "装在皮卡货箱上的卷帘机构；淋水测试",
     imgNote: "示意图（图库照片）",
-  },
-  "voting-keypad": {
-    title: "投票答题器",
-    sector: "电子产品",
-    region: "全球市场",
-    challenge: "一款从第一天起就要让电子、外壳和软件协同工作的设备。",
-    solution: "电子、结构和软件在同一个项目里，由同一支工程团队开发。",
-    outcome: "项目详情将在客户授权后公开。",
-    photo: "答题器套装与接收器；电路板特写",
   },
 };
 export const stepsZh: typeof steps = [
