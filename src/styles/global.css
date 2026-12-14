@@ -1,7 +1,7 @@
-/* SEAWERY web — tokens from Brand Book v1.0 (B2.1 colors, B3.1 type, B4.1 graphics) */
+/* Dingcheng Electric web — accent = logo blue (#1D4F9C); variable names kept from the earlier red theme */
 :root {
-  --red: #D52A2D;
-  --red-dark: #B71F22;
+  --red: #1D4F9C;
+  --red-dark: #163E7C;
   --dark: #1E2329;      /* Graphite */
   --ink: #2B3138;       /* body text */
   --steel: #6B7480;     /* secondary text on white */
@@ -163,7 +163,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 /* Badges */
 .badge { display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: #FFF1E6; color: #8A4B17; border: 1px solid #F1D3B6; }
 .badge.grey { background: var(--mist); color: var(--steel); border-color: var(--line); }
-.badge.red { background: #FCEBEB; color: var(--red-dark); border-color: #F5C9CA; }
+.badge.red { background: #E9F0FA; color: var(--red-dark); border-color: #C7D6EE; }
 
 /* Placeholder photo frame (brand book: no stock / AI images) */
 .ph { position: relative; background: repeating-linear-gradient(-12deg, #E9ECEF 0 14px, #E3E7EB 14px 28px); border-radius: var(--r); display: flex; align-items: flex-end; overflow: hidden; min-height: 220px; }
@@ -216,7 +216,7 @@ table.cmp { width: 100%; border-collapse: collapse; min-width: 760px; font-size:
 .cmp thead th { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: var(--steel); font-weight: 600; background: var(--mist); }
 .cmp tbody th { font-weight: 700; color: var(--dark); width: 18%; }
 .cmp td { color: var(--steel); }
-.cmp .us { background: #FDF4F4; color: var(--dark); font-weight: 500; }
+.cmp .us { background: #F2F6FC; color: var(--dark); font-weight: 500; }
 .cmp thead .us { background: var(--red); color: #fff; }
 .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
 
@@ -341,4 +341,9 @@ body.on-contact .fc-brief { display: none; }
 .form .more[open] summary { margin-bottom: 8px; }
 .form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form-note.ok { background: #EAF7EF; color: #1D5E36; }
-.form-note.err { background: #FCEBEB; color: var(--red-dark); }
+.form-note.err { background: #E9F0FA; color: var(--red-dark); }
+
+/* Lighter accent blue on dark backgrounds (contrast) */
+:root { --accent-on-dark: #7FA8EC; }
+.hero h1 .accent, .page-hero .accent, .dark .accent, .cta-band .accent { color: var(--accent-on-dark); }
+.dark .link-arrow, .cta-band .link-arrow { color: var(--accent-on-dark); }

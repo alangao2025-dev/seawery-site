@@ -14,7 +14,7 @@ const families: Family[] = [
     id: "joints",
     t: "Heavy-duty robot joint modules",
     img: "/motor/joint-exploded.webp",
-    alt: "SEAWERY joint module, exploded view",
+    alt: "Dingcheng joint module, exploded view",
     d: "Motor and reducer in one compact module, built from our legged-robot joint work — for robot legs, arms and other high-torque, low-speed joints.",
     range: "40–120 mm stator · 24–72 V · 9–146 N·m output",
     points: ["Integrated motor + reducer", "49:1 or 33:1 reduction", "Light: 350 g to 1.6 kg"],
@@ -35,7 +35,7 @@ const families: Family[] = [
     id: "lv-servo",
     t: "TCA low-voltage servo motors",
     img: "/products/tca-family.webp",
-    alt: "SEAWERY TCA low-voltage servo motor range",
+    alt: "Dingcheng TCA low-voltage servo motor range",
     d: "DC servo motors for AGVs, logistics robots and collaborative robots: high power density, strong overload capacity, very low torque ripple and smooth low-speed motion.",
     range: "40–130 mm flange · DC 24 / 48 V · 50 W – 3 kW · frameless versions available",
     points: ["IP65 (IP67 on request)", "Class F insulation, 10 poles", "Compact, gearbox-ready design"],
@@ -56,7 +56,7 @@ const families: Family[] = [
     id: "ac-servo",
     t: "AC servo motors (SFM series)",
     img: "/products/ac-servo-130.webp",
-    alt: "SEAWERY 130 series AC servo motor",
+    alt: "Dingcheng 130 series AC servo motor",
     d: "Three-phase AC permanent-magnet servo motors for automation equipment, machine tools and general industrial motion, paired with our servo drives.",
     range: "40–260 mm flange · AC 220 V / 380 V drive input",
     points: ["2500-line incremental or 17-bit absolute encoder", "IP65, Class F insulation", "Brake and oil-seal options"],
@@ -77,7 +77,7 @@ const families: Family[] = [
     id: "disc-spindle",
     t: "CTD disc spindle motors",
     img: "/products/disc-motor.webp",
-    alt: "SEAWERY CTD disc spindle motor",
+    alt: "Dingcheng CTD disc spindle motor",
     d: "Flat, rear-mounted permanent-magnet spindle motors for machine tools: a direct drive that fits existing mechanical spindles without changing their dimensions — no bearings, fan or transmission parts to wear out.",
     range: "CTD4 / CTD5 frames · 4.2–11 kW · 17–52 N·m · 380 VAC (220 VAC custom)",
     points: ["Water-cooled, S1 duty; IP54 once mounted", "Hollow shaft, KTY84 thermal sensor as standard", "Square-wave, sin/cos or absolute encoder"],
@@ -98,7 +98,7 @@ const families: Family[] = [
     id: "stepper",
     t: "Two-phase hybrid stepper motors",
     img: "/products/stepper-57.webp",
-    alt: "SEAWERY 57 mm two-phase hybrid stepper motor",
+    alt: "Dingcheng 57 mm two-phase hybrid stepper motor",
     d: "Two-phase hybrid stepper motors with matching stepper drives, for 3D printing, packaging, security, medical, smart-home, textile and communication equipment.",
     range: "42 / 57 / 60 / 86 mm frames · 1.8° step angle",
     points: ["Step accuracy 5%, temperature rise ≤ 80 K", "Class B insulation", "Custom versions on request"],
@@ -119,7 +119,7 @@ const families: Family[] = [
     id: "gear-pump",
     t: "HG internal gear pumps",
     img: "/products/gear-pump.webp",
-    alt: "SEAWERY HG series internal gear pump",
+    alt: "Dingcheng HG series internal gear pump",
     d: "Internal gear pumps designed for servo variable-speed hydraulic drives — for injection molding, shoe-making and die-casting machines, forklifts and other energy-saving hydraulic systems.",
     range: "HG0 / HG1 / HG2 · 8–180 cm³/r · up to 350 bar · 200–3000 rpm",
     points: ["Axial and radial pressure compensation", "Very low flow and pressure pulsation, low noise", "Tandem pumps available"],
@@ -144,8 +144,8 @@ const more: { id: string; icon: string; t: string; d: string; img?: string }[] =
   { id: "control", icon: "wave", t: "Motion controllers", d: "Control solutions proven in whole-machine projects; firmware customizable." },
 ];
 ---
-<Base title="Components — SEAWERY" description="SEAWERY components: robot joint modules, low-voltage and AC servo motors, disc spindle motors, stepper motors and internal gear pumps. Single units and batches, prices on request." active="components">
-  <PageHero crumb="Components" eyebrow="SEAWERY Components" title="Motors, drives, <span class='accent'>joint modules.</span>" lead="Single units and batches. Prices on request — tell us what the part goes into, and we’ll quote the right motor and drive together.">
+<Base title="Components — Dingcheng" description="Dingcheng components: robot joint modules, low-voltage and AC servo motors, disc spindle motors, stepper motors and internal gear pumps. Single units and batches, prices on request." active="components">
+  <PageHero crumb="Components" eyebrow="Dingcheng Components" title="Motors, drives, <span class='accent'>joint modules.</span>" lead="Single units and batches. Prices on request — tell us what the part goes into, and we’ll quote the right motor and drive together.">
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-red" href="/contact/">Ask for a quote <Icon name="arrow" /></a>
     </div>
@@ -154,7 +154,7 @@ const more: { id: string; icon: string; t: string; d: string; img?: string }[] =
   <!-- Product slider (layout modelled on morphomfg.com "Ideas we produced") -->
   <section class="pslider-wrap">
     <div class="container">
-      <div class="pslider" id="pslider" tabindex="0" aria-roledescription="carousel" aria-label="SEAWERY product families">
+      <div class="pslider" id="pslider" tabindex="0" aria-roledescription="carousel" aria-label="Dingcheng product families">
         <button class="ps-arrow prev" type="button" aria-label="Previous product family"><Icon name="left" /></button>
         <div class="ps-track" id="psTrack">
           {families.map((f, i) => (

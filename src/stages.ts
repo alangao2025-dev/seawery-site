@@ -75,16 +75,16 @@ export const stages: { id: string; t: string; d: string; groups: Group[]; note?:
     groups: [
       { h: "Quality system", items: [
         "<b>Pre-production sample</b> — the final product is sent to you for approval before volume.",
-        "<b>Quality standard</b> — tolerances, inspection methods and defect classes, agreed by SEAWERY, you and the suppliers.",
+        "<b>Quality standard</b> — tolerances, inspection methods and defect classes, agreed by Dingcheng, you and the suppliers.",
         "<b>QA and QC throughout</b> — audits during production and inspection of finished goods, so a defect never spreads to thousands of units.",
       ]},
       { h: "Core-component control", items: [
-        "Motors are made by SEAWERY; key parts such as batteries, sensors, PCBs and chips are bought directly from trusted suppliers.",
+        "Motors are made by Dingcheng; key parts such as batteries, sensors, PCBs and chips are bought directly from trusted suppliers.",
         "Every part passes incoming inspection before assembly, and batches are traceable from part to finished unit.",
         "This protects your IP and keeps every unit consistent.",
       ]},
       { h: "Assembly", items: [
-        "Assembled in SEAWERY’s own factory.",
+        "Assembled in Dingcheng’s own factory.",
         "Line setup, operator training and station-level checks keep the build repeatable.",
       ]},
     ],

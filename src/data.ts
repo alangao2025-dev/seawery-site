@@ -1,4 +1,4 @@
-// Content sources: Brand Book v1.0 (SEAWERY), 营销组合方案 2.1–3.1, 会议纪要 2026-11-21.
+// Content sources: Brand Book v1.0 (Dingcheng), 营销组合方案 2.1–3.1, 会议纪要 2026-11-21.
 // Cases: real completed projects, NOT yet authorized by clients — no client names, no photos, no results until approval.
 export type Case = {
   slug: string; title: string; sector: string; region: string;
@@ -16,7 +16,7 @@ export const cases: Case[] = [
     approved: true,
     client: "光卓智能 (Guangzhuo Intelligent)",
     challenge: "Large utility-scale solar farms in deserts and the Gobi need panels cleaned without water and without crews — by a 2.6-tonne machine that drives itself between panel rows, adapts to every tilt angle and runs a full shift on battery.",
-    solution: "A 6.6 m gantry robot on four independently steered drive wheels, with a 5 m twin roller brush that follows the panel surface. Drive, steering, brush and tilt-adjustment motion are coordinated by one control system, with remote control, 4G/5G connectivity and fleet dispatch. SEAWERY’s scope: <span class=\"todo\">TODO confirm — e.g. drive, steering and brush motors and control</span>",
+    solution: "A 6.6 m gantry robot on four independently steered drive wheels, with a 5 m twin roller brush that follows the panel surface. Drive, steering, brush and tilt-adjustment motion are coordinated by one control system, with remote control, 4G/5G connectivity and fleet dispatch. Dingcheng’s scope: <span class=\"todo\">TODO confirm — e.g. drive, steering and brush motors and control</span>",
     outcome: "Field-tested on a full panel row: water-free cleaning at 0.3 m/s, 5 h on battery and 12 h+ with the range extender, ≥ 15° climbing and 150 mm obstacle clearance.",
     photo: "Gantry robot cleaning a panel row on the test field",
     img: "/cases/pv-cleaning-robot.webp",
@@ -40,7 +40,7 @@ export const cases: Case[] = [
     outcome: "Torque, backlash and test data will be published after client approval.",
     photo: "Joint module on the test bench, torque readout visible",
     img: "/products/joint-module.webp",
-    imgNote: "Illustrative: SEAWERY joint module (render)",
+    imgNote: "Illustrative: Dingcheng joint module (render)",
   },
   {
     slug: "pickleball-launcher",

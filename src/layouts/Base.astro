@@ -4,20 +4,21 @@ import "../styles/global.css";
 import Icon from "../components/Icon.astro";
 import { SITE } from "../site";
 const {
-  title = "SEAWERY | Electromechanical Product Development & Manufacturing",
-  description = "SEAWERY is an electromechanical product development and manufacturing partner in Shenzhen. Motors, drives, control and mechanics under one roof — from idea to working product.",
+  title = "Dingcheng Electric | Electromechanical Product Development & Manufacturing",
+  description = "Dingcheng is an electromechanical product development and manufacturing partner in Shenzhen. Motors, drives, control and mechanics under one roof — from idea to working product.",
   active = "",
   image = "/og.jpg",
   type = "website",
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
-const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hello SEAWERY, I would like to discuss a product.")}` : "";
+const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hello Dingcheng, I would like to discuss a product.")}` : "";
 const orgLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: SITE.name,
-  legalName: SITE.legalName,
+  ...(SITE.legalName ? { legalName: SITE.legalName } : {}),
+  alternateName: "鼎承电气",
   url: SITE.url,
   logo: new URL("/icon-512.png", SITE.url).href,
   foundingDate: "2009",
@@ -29,7 +30,7 @@ const orgLd = {
 const nav = [
   { key: "about", label: "About", href: "/about/", sub: [
     { label: "Who we are", note: "Company, story and team", href: "/about/" },
-    { label: "Why SEAWERY", note: "What makes us different", href: "/about/why-seawery/" },
+    { label: "Why Dingcheng", note: "What makes us different", href: "/about/why-dingcheng/" },
   ]},
   { key: "components", label: "Components", href: "/components/" },
   { key: "solutions", label: "Solutions", href: "/process/", sub: [
@@ -55,7 +56,7 @@ const year = new Date().getFullYear();
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta name="theme-color" content="#1E2329" />
   <meta property="og:type" content={type} />
-  <meta property="og:site_name" content="SEAWERY" />
+  <meta property="og:site_name" content="Dingcheng Electric" />
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -72,10 +73,10 @@ const year = new Date().getFullYear();
 </head>
 <body class={active === "contact" ? "on-contact" : ""}>
   <a href="#main" style="position:absolute;left:-9999px">Skip to content</a>
-  <div class="preview-bar"><b>Preview draft</b> · Photos, case studies and contact details are placeholders until SEAWERY approves them.</div>
+  <div class="preview-bar"><b>Preview draft</b> · Photos, case studies and contact details are placeholders until Dingcheng approves them.</div>
   <header class="site-header" id="hdr">
     <div class="container nav">
-      <a class="nav-logo" href="/" aria-label="SEAWERY home"><img src="/brand/seawery_red.png" alt="SEAWERY" width="147" height="30" /></a>
+      <a class="nav-logo" href="/" aria-label="Dingcheng Electric home"><img src="/brand/dingcheng.png" alt="Dingcheng Electric 鼎承电气" width="177" height="40" /></a>
       <ul class="nav-menu" id="menu">
         {nav.map((n) => (
           <li>
@@ -102,7 +103,7 @@ const year = new Date().getFullYear();
     <div class="container">
       <div class="foot-top">
         <div class="foot-brand">
-          <img src="/brand/seawery_white.png" alt="SEAWERY" width="137" height="28" />
+          <img src="/brand/dingcheng_white.png" alt="Dingcheng Electric 鼎承电气" width="160" height="36" />
           <p>Electromechanical product development &amp; manufacturing. 17 years of motor manufacturing; motors, drives, control and mechanics under one roof.</p>
           <div class="socials">
             <a href="#" aria-label="LinkedIn (link to be added)"><Icon name="linkedin" /></a>
@@ -122,7 +123,7 @@ const year = new Date().getFullYear();
           <h4>Company</h4>
           <ul>
             <li><a href="/about/">Who we are</a></li>
-            <li><a href="/about/why-seawery/">Why SEAWERY</a></li>
+            <li><a href="/about/why-dingcheng/">Why Dingcheng</a></li>
             <li><a href="/case-studies/">Case Library</a></li>
             <li><a href="/privacy/">Privacy notice</a></li>
           </ul>
@@ -148,7 +149,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="foot-bottom">
         <span class="origin">Engineered &amp; built in Shenzhen, China</span>
-        <span>SEAWERY is the brand of Shenzhen Haibuli Electric Co., Ltd. © {year} SEAWERY</span>
+        <span>{SITE.legalName || "Dingcheng Electric (鼎承电气)"} © {year}</span>
       </div>
     </div>
   </footer>

@@ -7,13 +7,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>询盘后台 · SEAWERY</title>
+  <title>询盘后台 · 鼎承电气</title>
   <style>
     body { font-family: system-ui, "Microsoft YaHei", sans-serif; margin: 0; background: #F4F5F7; color: #2B3138; }
     header { background: #1E2329; color: #fff; padding: 14px 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
     header b { font-size: 1.05rem; }
     input, button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc; }
-    button { background: #D52A2D; color: #fff; border: 0; cursor: pointer; }
+    button { background: #1D4F9C; color: #fff; border: 0; cursor: pointer; }
     button.ghost { background: transparent; border: 1px solid #fff; }
     main { padding: 20px 24px; }
     .msg { margin: 10px 0; color: #8A4B17; }
@@ -21,12 +21,12 @@
     th, td { text-align: left; padding: 10px; border-bottom: 1px solid #E1E4E8; vertical-align: top; }
     th { background: #1E2329; color: #fff; position: sticky; top: 0; }
     td.p { max-width: 380px; white-space: pre-wrap; }
-    .tag { display: inline-block; font-size: .75rem; background: #FCEBEB; color: #B71F22; padding: 1px 6px; border-radius: 4px; }
+    .tag { display: inline-block; font-size: .75rem; background: #E9F0FA; color: #163E7C; padding: 1px 6px; border-radius: 4px; }
   </style>
 </head>
 <body>
   <header>
-    <b>SEAWERY 询盘后台</b>
+    <b>鼎承电气 询盘后台</b>
     <input id="tok" type="password" placeholder="管理口令 ADMIN_TOKEN" size="34" />
     <button id="load">查看询盘</button>
     <button id="csv" class="ghost">导出 CSV</button>
@@ -42,9 +42,9 @@
   <script is:inline>
     (function () {
       var tok = document.getElementById("tok"), msg = document.getElementById("msg"), tbl = document.getElementById("tbl"), tb = tbl.querySelector("tbody");
-      tok.value = localStorage.getItem("sw_admin_token") || "";
+      tok.value = localStorage.getItem("dc_admin_token") || "";
       function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-      function headers() { localStorage.setItem("sw_admin_token", tok.value); return { authorization: "Bearer " + tok.value }; }
+      function headers() { localStorage.setItem("dc_admin_token", tok.value); return { authorization: "Bearer " + tok.value }; }
       document.getElementById("load").onclick = function () {
         msg.textContent = "加载中…";
         fetch("/api/briefs", { headers: headers() }).then(function (r) { return r.json(); }).then(function (j) {

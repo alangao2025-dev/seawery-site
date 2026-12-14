@@ -1,4 +1,4 @@
-// SEAWERY site worker: static assets + inquiry API.
+// Dingcheng site worker: static assets + inquiry API.
 // POST /api/brief          -> validate, store in D1, notify (optional)
 // GET  /api/briefs[?format=csv] -> list inquiries (Authorization: Bearer <ADMIN_TOKEN>)
 // Optional secrets/vars: ADMIN_TOKEN, NOTIFY_WEBHOOK (Feishu / WeCom / Slack incoming webhook),
@@ -65,7 +65,7 @@ async function handleBrief(request, env, ctx) {
 
 function summary(b) {
   return [
-    `New SEAWERY inquiry #${b.id}`,
+    `New Dingcheng inquiry #${b.id}`,
     `Name: ${b.name}${b.company ? " · " + b.company : ""}`,
     `Email: ${b.email}`,
     `Country: ${b.country || "-"} (IP: ${b.country_cf || "-"})`,
@@ -94,7 +94,7 @@ async function notify(env, b) {
       method: "POST",
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
       body: JSON.stringify({
-        from: env.NOTIFY_FROM || "SEAWERY website <onboarding@resend.dev>",
+        from: env.NOTIFY_FROM || "Dingcheng Electric website <onboarding@resend.dev>",
         to: env.NOTIFY_EMAIL.split(",").map((s) => s.trim()),
         reply_to: b.email,
         subject: `New inquiry: ${b.product.slice(0, 80)} — ${b.name}`,
@@ -139,7 +139,7 @@ export default {
       let pass = "";
       if (auth.startsWith("Basic ")) { try { pass = atob(auth.slice(6)).split(":").slice(1).join(":"); } catch {} }
       if (!env.ADMIN_TOKEN || pass !== env.ADMIN_TOKEN) {
-        return new Response("Authentication required", { status: 401, headers: { "www-authenticate": 'Basic realm="SEAWERY internal", charset="UTF-8"', "cache-control": "no-store" } });
+        return new Response("Authentication required", { status: 401, headers: { "www-authenticate": 'Basic realm="Dingcheng internal", charset="UTF-8"', "cache-control": "no-store" } });
       }
       const res = await env.ASSETS.fetch(request);
       const r = new Response(res.body, res);
