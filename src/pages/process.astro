@@ -14,7 +14,7 @@ const detail = [
   { icon: "clock", you: "Share your sales forecast and reorder plans.", we: "Remind you early before holidays and Chinese New Year, and split batches when it helps your cash flow." },
 ];
 ---
-<Base title="The Whole Process — Dingcheng" description="Six stages from idea to shipment, with no surprises: kick-off, development, tooling, volume production, logistics and long-term partnership." active="solutions">
+<Base title="The Whole Process — Trimotics" description="Six stages from idea to shipment, with no surprises: kick-off, development, tooling, volume production, logistics and long-term partnership." active="solutions">
   <PageHero crumb="Solutions / The Whole Process" eyebrow="The whole process" title="From idea to shipment, <span class='accent'>with no surprises.</span>" lead="Protection is built into every stage: risks caught early, your IP safeguarded, and a product delivered ready to scale.">
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
@@ -64,7 +64,7 @@ const detail = [
       <div class="sec-head"><div class="eyebrow">Stage by stage</div><h2>Who does what.</h2></div>
       <div class="table-wrap reveal">
         <table class="cmp">
-          <thead><tr><th>Stage</th><th>You</th><th class="us">Dingcheng</th></tr></thead>
+          <thead><tr><th>Stage</th><th>You</th><th class="us">Trimotics</th></tr></thead>
           <tbody>
             {stages.map((s, i) => (
               <tr><th><span style="display:flex;gap:10px;align-items:center"><span class="icon-box" style="width:40px;height:40px;border-radius:10px"><Icon name={detail[i].icon} /></span><span set:html={`${i + 1}. ${s.t}`} /></span></th><td>{detail[i].you}</td><td class="us">{detail[i].we}</td></tr>

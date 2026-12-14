@@ -42,9 +42,9 @@
   <script is:inline>
     (function () {
       var tok = document.getElementById("tok"), msg = document.getElementById("msg"), tbl = document.getElementById("tbl"), tb = tbl.querySelector("tbody");
-      tok.value = localStorage.getItem("dc_admin_token") || "";
+      tok.value = localStorage.getItem("tm_admin_token") || "";
       function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-      function headers() { localStorage.setItem("dc_admin_token", tok.value); return { authorization: "Bearer " + tok.value }; }
+      function headers() { localStorage.setItem("tm_admin_token", tok.value); return { authorization: "Bearer " + tok.value }; }
       document.getElementById("load").onclick = function () {
         msg.textContent = "加载中…";
         fetch("/api/briefs", { headers: headers() }).then(function (r) { return r.json(); }).then(function (j) {

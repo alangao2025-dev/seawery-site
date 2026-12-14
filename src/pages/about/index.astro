@@ -7,7 +7,7 @@ import CtaBand from "../../components/CtaBand.astro";
 import Photo from "../../components/Photo.astro";
 import { cases } from "../../data";
 
-// Structure modelled on morphomfg.com/about. Orange TODO tags = facts Dingcheng must supply.
+// Structure modelled on morphomfg.com/about. Orange TODO tags = facts Trimotics must supply.
 const T = (s = "TODO") => `<span class="todo">${s}</span>`;
 
 const edges = [
@@ -42,7 +42,7 @@ const people = [
 ];
 
 const gallery = [
-  { src: "/factory/factory-gate.webp", alt: "Dingcheng factory entrance", cap: "Factory entrance" },
+  { src: "/factory/factory-gate.webp", alt: "Trimotics factory entrance", cap: "Factory entrance" },
   { src: "/factory/factory-bending.webp", alt: "CNC press-brake bending area", cap: "CNC bending" },
   { src: "/factory/factory-laser.webp", alt: "Fiber laser cutting area", cap: "Laser cutting" },
   { src: "/factory/factory-welding.webp", alt: "Welding area", cap: "Welding" },
@@ -59,12 +59,12 @@ const creds = [
   { icon: "doc", t: "Patents", d: `${T("XX")} motor and drive patents. ${T("list")}` },
 ];
 ---
-<Base title="Who we are — Dingcheng" description="Dingcheng is a Shenzhen electromechanical product development and manufacturing company: 17 years of motors, with drive, control and mechanics under one roof." active="about">
-  <PageHero crumb="About / Who we are" eyebrow="Who we are" title="Where good ideas <span class='accent'>start turning.</span>" lead="Dingcheng is an electromechanical product development and manufacturing company headquartered in Shenzhen, China, focused on motors, drive control and complete motorized products.">
-    <p class="lead" style="margin-top:-4px">Founded in Shenzhen in 2009, Dingcheng has built motors for 17 years — stepper, brushless DC and servo motors and their drives — and runs a 4,500 m² servo motor factory in Ningbo. Our products are exported to the United States, Canada, Denmark and more than 30 countries.</p>
+<Base title="Who we are — Trimotics" description="Trimotics is a Shenzhen electromechanical product development and manufacturing company: 17 years of motors, with drive, control and mechanics under one roof." active="about">
+  <PageHero crumb="About / Who we are" eyebrow="Who we are" title="Where good ideas <span class='accent'>start turning.</span>" lead="Trimotics is an electromechanical product development and manufacturing company headquartered in Shenzhen, China, focused on motors, drive control and complete motorized products.">
+    <p class="lead" style="margin-top:-4px">Founded in Shenzhen in 2009, Trimotics has built motors for 17 years — stepper, brushless DC and servo motors and their drives — and runs a 4,500 m² servo motor factory in Ningbo. Our products are exported to the United States, Canada, Denmark and more than 30 countries.</p>
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
-      <a class="btn btn-line on-dark" href="/about/why-dingcheng/">Why Dingcheng</a>
+      <a class="btn btn-line on-dark" href="/about/why-trimotics/">Why Trimotics</a>
     </div>
   </PageHero>
 
@@ -72,6 +72,19 @@ const creds = [
   <section class="section">
     <div class="container">
       <p class="big-line mb-0">We don’t chase volume, and we don’t win work on the lowest price. <span class="soft">We build products that stand the test of time — precise, reliable, and every unit as good as the first.</span></p>
+    </div>
+  </section>
+
+  <!-- Brand story -->
+  <section class="section" style="padding-top:0">
+    <div class="container split">
+      <div class="reveal">
+        <div class="eyebrow">Our name</div>
+        <h2>Three legs. One team. <span class="accent">Trimotics.</span></h2>
+        <p class="lead">Our Chinese name, 鼎承 (Dǐngchéng), begins with the <em>ding</em> — the three-legged bronze vessel that has stood for stability and trust in China for three thousand years. 承 means “to carry”.</p>
+        <p>The three legs are how we build: <b>motor</b>, <b>drive</b> and <b>control</b>, designed together and carried by one team from the first prototype to volume production. Take one leg away and the product doesn’t stand. <b>Tri</b> + <b>motion</b> + mecha<b>tronics</b> — that is Trimotics.</p>
+      </div>
+      <div class="reveal brand-mark"><img src="/brand/trimotics_symbol.png" alt="Trimotics symbol, inspired by the three-legged ding vessel" width="284" height="256" /></div>
     </div>
   </section>
 
@@ -83,14 +96,14 @@ const creds = [
         <h2>A product isn’t built by one factory. It’s built by a process.</h2>
         <p class="lead">We break every product into motor, drive, control and mechanics, give each to the right specialist, and coordinate them in one team. That is how we protect what clients care about most: their IP, their margin and their launch window.</p>
         <p>Six stages — kick-off, development, tooling, volume production, logistics and long-term partnership. Every project starts with a design-for-manufacturability review, so risks are removed before tooling.</p>
-        <p>Motors are designed and built by Dingcheng; drive and control are developed by our own engineers. Supporting parts go to audited partner factories, each making only its part, and final assembly happens under Dingcheng control — so no outside factory holds the complete design.</p>
+        <p>Motors are designed and built by Trimotics; drive and control are developed by our own engineers. Supporting parts go to audited partner factories, each making only its part, and final assembly happens under Trimotics control — so no outside factory holds the complete design.</p>
         <p>Quality is governed by a written quality standard, in-process QA audits, final inspection and pre-production sample approval. After production we handle packaging, compliance, freight and warehousing.</p>
         <div class="btn-row" style="margin-top:28px">
           <a class="btn btn-line" href="/process/">See the whole process <Icon name="arrow" /></a>
           <a class="btn btn-line" href="/solutions/dfm/">How DFM works</a>
         </div>
       </div>
-      <Photo class="reveal" style="min-height:520px" src="/factory/factory-welding.webp" alt="Welding area in the Dingcheng factory" note="Dingcheng factory · welding" />
+      <Photo class="reveal" style="min-height:520px" src="/factory/factory-welding.webp" alt="Welding area in the Trimotics factory" note="Trimotics factory · welding" />
     </div>
   </section>
 
@@ -152,7 +165,7 @@ const creds = [
         <div class="eyebrow">Our team</div>
         <h2>Led by engineers, working for founders.</h2>
         <p class="lead">We know what it is like to face the unknowns of manufacturing. We don’t hand you a quote and wish you luck — we stay with you from the first sketch to the reorder, bringing in the right people at every stage.</p>
-        <p class="muted">Dingcheng Electric (鼎承电气) <span class="todo">full registered company name</span>, led by <span class="todo">management names &amp; titles</span>.</p>
+        <p class="muted">Trimotics (鼎承电气) <span class="todo">full registered company name</span>, led by <span class="todo">management names &amp; titles</span>.</p>
       </div>
       <div class="grid g4">
         {people.map((p) => (
@@ -218,4 +231,6 @@ const creds = [
   .gal figcaption { position: absolute; left: 12px; bottom: 12px; font-size: .78rem; font-weight: 600; color: #fff; background: rgba(30,35,41,.72); padding: 4px 10px; border-radius: 6px; }
   .gal-big { grid-row: span 2; }
   @media (max-width: 860px) { .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; } .gal-big { grid-row: span 2; } }
+  .brand-mark { display: grid; place-items: center; background: var(--mist); border-radius: var(--r); min-height: 360px; }
+  .brand-mark img { width: 52%; max-width: 280px; height: auto; }
 </style>
