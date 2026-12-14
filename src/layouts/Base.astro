@@ -18,7 +18,7 @@ const orgLd = {
   "@type": "Organization",
   name: SITE.name,
   ...(SITE.legalName ? { legalName: SITE.legalName } : {}),
-  alternateName: "鼎承电气",
+  alternateName: ["鼎承电气", SITE.legalNameZh],
   url: SITE.url,
   logo: new URL("/icon-512.png", SITE.url).href,
   foundingDate: "2009",
@@ -149,7 +149,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="foot-bottom">
         <span class="origin">Engineered &amp; built in Shenzhen, China</span>
-        <span>Trimotics (鼎承电气){SITE.legalName ? ` · ${SITE.legalName}` : ""} © {year}</span>
+        <span>Trimotics is the brand of {SITE.legalName} ({SITE.legalNameZh}) © {year}</span>
       </div>
     </div>
   </footer>
