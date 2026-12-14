@@ -3,25 +3,43 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { stages } from "../stages";
+import { getStages } from "../stages";
+import { i18n, type Lang } from "../i18n";
 
-const detail = [
+const { lang = "en" } = Astro.props as { lang?: Lang };
+const { t, L } = i18n(lang);
+const stages = getStages(lang);
+
+const moreZh: Record<string, string> = {
+  "/solutions/dfm/": "可制造性设计",
+  "/solutions/prototyping-tooling/": "样机与模具",
+  "/solutions/mass-production/": "批量生产",
+};
+
+const detail = t([
   { icon: "chat", you: "Share the brief: product, what the moving part must do, budget, funding, quantity, timeline. Ask for an NDA first if you like.", we: "Reply within about one working day. Run business and product calls, sort features into must-have / nice-to-have / optional, and deliver a feasibility review and project proposal in about one week." },
   { icon: "flask", you: "Sign the NDA and development contract; review CAD, drawings and key design decisions; test the prototype.", we: "Design structure, motor, drive, control and electronics; build a motor sample, drive board and working prototype; share reports, photos, videos and regular video calls." },
   { icon: "ruler", you: "Approve the DFM report and the T1 samples.", we: "Run DFM and mold-flow analysis (with our tooling partner), have the molds built by partner mold makers, fix T1 issues and run a pilot batch — with certification support such as CE and FCC." },
   { icon: "factory", you: "Approve the pre-production sample and the quality standard; place the volume order.", we: "Build in our own factory with QA audits, QC inspection, incoming inspection of key parts and batch traceability; provide QA reports." },
   { icon: "truck", you: "Choose the trade terms (EXW, FOB, DDP or DDU) and destination.", we: "Handle packaging, compliance marks, freight, customs documents and, if needed, overseas third-party warehousing." },
   { icon: "clock", you: "Share your sales forecast and reorder plans.", we: "Remind you early before holidays and Chinese New Year, and split batches when it helps your cash flow." },
-];
+], [
+  { icon: "chat", you: "提供产品需求：产品是什么、运动部件要实现什么功能、预算、资金来源、数量和时间计划。如有需要，可先签保密协议。", we: "约一个工作日内回复。开展商务沟通和产品沟通，把功能分为必备、加分和可选三类，约一周内交付可行性评估和项目方案。" },
+  { icon: "flask", you: "签署保密协议和开发合同；审核 CAD、图纸和关键设计决策；测试样机。", we: "完成结构、电机、驱动、控制和电子设计；制作电机样品、驱动板和功能样机；定期提供报告、照片、视频，并定期视频沟通。" },
+  { icon: "ruler", you: "确认 DFM 报告和 T1 样品。", we: "完成 DFM 和模流分析（联合模具合作方），由合作模具厂开模，解决 T1 问题并进行小批试产，同时提供 CE、FCC 等认证支持。" },
+  { icon: "factory", you: "确认产前样和质量标准，下达批量订单。", we: "在自有工厂生产，执行 QA 审核、QC 检验、关键零部件来料检验和批次追溯，并提供 QA 报告。" },
+  { icon: "truck", you: "选择贸易条款（EXW、FOB、DDP 或 DDU）和目的地。", we: "负责包装、合规标识、货运、报关文件，如有需要，还可安排海外第三方仓储。" },
+  { icon: "clock", you: "分享销售预测和返单计划。", we: "在节假日和春节前提前提醒，并在有利于您资金周转时分批交货。" },
+]);
 ---
-<Base title="The Whole Process — Trimotics" description="Six stages from idea to shipment, with no surprises: kick-off, development, tooling, volume production, logistics and long-term partnership." active="solutions">
-  <PageHero crumb="Solutions / The Whole Process" eyebrow="The whole process" title="From idea to shipment, <span class='accent'>with no surprises.</span>" lead="Protection is built into every stage: risks caught early, your IP safeguarded, and a product delivered ready to scale.">
+<Base lang={lang} title={t("The Whole Process — Trimotics", "完整流程 — 鼎承电气")} description={t("Six stages from idea to shipment, with no surprises: kick-off, development, tooling, volume production, logistics and long-term partnership.", "从创意到出货的六个阶段，没有意外：项目启动、产品开发、模具、批量生产、物流和长期合作。")} active="solutions">
+  <PageHero lang={lang} crumb={t("Solutions / The Whole Process", "解决方案 / 完整流程")} eyebrow={t("The whole process", "完整流程")} title={t("From idea to shipment, <span class='accent'>with no surprises.</span>", "从创意到出货，<span class='accent'>没有意外。</span>")} lead={t("Protection is built into every stage: risks caught early, your IP safeguarded, and a product delivered ready to scale.", "每个阶段都有保障：风险尽早发现，知识产权得到保护，交付的产品随时可以放量。")}>
     <div class="btn-row" style="margin-top:32px">
-      <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
+      <a class="btn btn-red" href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")} <Icon name="arrow" /></a>
     </div>
   </PageHero>
 
-  <nav class="stage-nav" aria-label="Process stages">
+  <nav class="stage-nav" aria-label={t("Process stages", "流程阶段")}>
     <div class="container">
       {stages.map((s, i) => <a href={`#${s.id}`}><span>{i + 1}</span><b set:html={s.t} /></a>)}
     </div>
@@ -30,9 +48,9 @@ const detail = [
   <section class="section">
     <div class="container">
       <div class="sec-head">
-        <div class="eyebrow">From idea to market</div>
-        <h2>Six stages, from idea to reorder.</h2>
-        <p class="lead">A complete journey that takes your product through design, production and delivery with precision, transparency and care — and shows what you hold in your hands at the end of each stage.</p>
+        <div class="eyebrow">{t("From idea to market", "从创意到市场")}</div>
+        <h2>{t("Six stages, from idea to reorder.", "六个阶段，从创意到返单。")}</h2>
+        <p class="lead">{t("A complete journey that takes your product through design, production and delivery with precision, transparency and care — and shows what you hold in your hands at the end of each stage.", "一条完整的路径，带您的产品走完设计、生产和交付，精准、透明、用心，每个阶段结束时您拿到什么都一清二楚。")}</p>
       </div>
       <div class="stages">
         {stages.map((s, i) => (
@@ -42,8 +60,8 @@ const detail = [
               <h3 set:html={s.t} />
               <p>{s.d}</p>
               {s.note && <p class="stage-note"><Icon name="check" />{s.note}</p>}
-              <div class="stage-out"><b>{i === stages.length - 1 ? "Goal" : "Deliverables"}</b>{s.out}</div>
-              {s.more && <a class="link-arrow" style="margin-top:18px" href={s.more.href}>Learn more: {s.more.label} <Icon name="arrow" /></a>}
+              <div class="stage-out"><b>{i === stages.length - 1 ? t("Goal", "我们的目标") : t("Deliverables", "交付成果")}</b>{s.out}</div>
+              {s.more && <a class="link-arrow" style="margin-top:18px" href={L(s.more.href)}>{t("Learn more: ", "了解更多：")}{t(s.more.label, moreZh[s.more.href] ?? s.more.label)} <Icon name="arrow" /></a>}
             </div>
             <div class={`stage-groups ${s.groups.length > 1 ? "multi" : ""}`}>
               {s.groups.map((g) => (
@@ -61,10 +79,10 @@ const detail = [
 
   <section class="section mist">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">Stage by stage</div><h2>Who does what.</h2></div>
+      <div class="sec-head"><div class="eyebrow">{t("Stage by stage", "逐个阶段")}</div><h2>{t("Who does what.", "谁负责什么。")}</h2></div>
       <div class="table-wrap reveal">
         <table class="cmp">
-          <thead><tr><th>Stage</th><th>You</th><th class="us">Trimotics</th></tr></thead>
+          <thead><tr><th>{t("Stage", "阶段")}</th><th>{t("You", "您")}</th><th class="us">{t("Trimotics", "鼎承")}</th></tr></thead>
           <tbody>
             {stages.map((s, i) => (
               <tr><th><span style="display:flex;gap:10px;align-items:center"><span class="icon-box" style="width:40px;height:40px;border-radius:10px"><Icon name={detail[i].icon} /></span><span set:html={`${i + 1}. ${s.t}`} /></span></th><td>{detail[i].you}</td><td class="us">{detail[i].we}</td></tr>
@@ -77,19 +95,19 @@ const detail = [
 
   <section class="section">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">Service commitments</div><h2>What we aim for — and what goes in the contract.</h2></div>
+      <div class="sec-head"><div class="eyebrow">{t("Service commitments", "服务承诺")}</div><h2>{t("What we aim for — and what goes in the contract.", "我们的目标，以及写进合同的内容。")}</h2></div>
       <div class="grid g3">
-        <div class="card reveal"><span class="icon-box"><Icon name="clock" /></span><h3>First reply</h3><p>Within about one working day.</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="ruler" /></span><h3>Feasibility review</h3><p>About one week after the video call.</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="flask" /></span><h3>Working prototype</h3><p>Typically about two months.</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="team" /></span><h3>Progress</h3><p>Video progress call every two weeks; milestone reviews.</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="shield" /></span><h3>After sales</h3><p>Remote diagnosis and spare parts. Warranty terms <span class="todo">TODO confirm</span></p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="doc" /></span><h3>In writing</h3><p>Only what is written in the contract counts. We don’t promise what we haven’t confirmed.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="clock" /></span><h3>{t("First reply", "首次回复")}</h3><p>{t("Within about one working day.", "约一个工作日内。")}</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="ruler" /></span><h3>{t("Feasibility review", "可行性评估")}</h3><p>{t("About one week after the video call.", "视频沟通后约一周。")}</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="flask" /></span><h3>{t("Working prototype", "功能样机")}</h3><p>{t("Typically about two months.", "通常约两个月。")}</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="team" /></span><h3>{t("Progress", "进度同步")}</h3><p>{t("Video progress call every two weeks; milestone reviews.", "每两周一次视频进度会，并进行里程碑评审。")}</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="shield" /></span><h3>{t("After sales", "售后服务")}</h3><p>{t("Remote diagnosis and spare parts. Warranty terms ", "远程诊断和备件支持。质保条款")}<span class="todo">{t("TODO confirm", "待确认")}</span></p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="doc" /></span><h3>{t("In writing", "白纸黑字")}</h3><p>{t("Only what is written in the contract counts. We don’t promise what we haven’t confirmed.", "一切以合同为准。没有确认的事，我们不承诺。")}</p></div>
       </div>
     </div>
   </section>
 
-  <CtaBand title="Ready to see how this process applies" soft="to your product?" />
+  <CtaBand lang={lang} title={t("Ready to see how this process applies", "想看看这套流程")} soft={t("to your product?", "如何用在您的产品上？")} />
 </Base>
 
 <style>

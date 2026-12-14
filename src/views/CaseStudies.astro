@@ -4,14 +4,18 @@ import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
 import Placeholder from "../components/Placeholder.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { cases } from "../data";
+import { getCases } from "../data";
+import { i18n, type Lang } from "../i18n";
+const { lang = "en" } = Astro.props as { lang?: Lang };
+const { t, L } = i18n(lang);
+const cases = getCases(lang);
 ---
-<Base title="Case Library — Trimotics Electromechanical Projects" description="Electromechanical products developed and built by Trimotics: a solar-farm cleaning robot, legged-robot joint modules, a pickleball launcher, a pickup bed cover and more." active="cases">
-  <PageHero crumb="Case Library" eyebrow="Case Library" title="Real projects. <span class='accent'>Published only with permission.</span>" lead="Every project here was developed and built by our team. We publish client names, photos and results only after written approval — until then, ask us for a one-to-one walkthrough." />
+<Base lang={lang} title={t("Case Library — Trimotics Electromechanical Projects", "案例库 — 鼎承电气机电产品项目")} description={t("Electromechanical products developed and built by Trimotics: a solar-farm cleaning robot, legged-robot joint modules, a pickleball launcher, a pickup bed cover and more.", "鼎承电气开发并制造的机电产品：光伏电站清洗机器人、足式机器人关节模组、匹克球发球机、皮卡货箱盖等。")} active="cases">
+  <PageHero lang={lang} crumb={t("Case Library", "案例库")} eyebrow={t("Case Library", "案例库")} title={t("Real projects. <span class='accent'>Published only with permission.</span>", "真实项目，<span class='accent'>经客户许可才公开。</span>")} lead={t("Every project here was developed and built by our team. We publish client names, photos and results only after written approval — until then, ask us for a one-to-one walkthrough.", "这里的每个项目都由我们的团队开发和制造。客户名称、照片和成果须获得书面许可后才公开——在此之前，欢迎预约一对一讲解。")} />
 
   <section class="section">
     <div class="container">
-      <div class="note-box reveal mb-l">Every project below was completed by our team. Client names, photos, video and results are published only with the client’s written approval — the rest are shown in one-to-one calls until approval.</div>
+      <div class="note-box reveal mb-l">{t("Every project below was completed by our team. Client names, photos, video and results are published only with the client’s written approval — the rest are shown in one-to-one calls until approval.", "以下项目均由我们的团队完成。客户名称、照片、视频和成果仅在获得客户书面许可后公开；尚未获许可的项目，可在一对一沟通中为您讲解。")}</div>
       <div class="grid" style="gap:28px">
         {cases.map((c, i) => (
           <article class={`case reveal ${c.approved ? "case-full" : ""}`} style="flex:none;width:100%" id={c.slug}>
@@ -20,27 +24,27 @@ import { cases } from "../data";
             ) : c.img ? (
               <div class="case-media" style="position:relative"><img src={c.img} alt={c.title} loading="lazy" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div>
             ) : (
-              <Placeholder title="Case photo · after approval" label={c.photo} />
+              <Placeholder title={t("Case photo · after approval", "案例照片 · 待客户许可后公开")} label={c.photo} />
             )}
             <div class="case-body">
               <span class="tag">{String(i + 1).padStart(2, "0")} · {c.sector} · {c.region}</span>
               <h3>{c.title}</h3>
-              {c.client && <p class="muted" style="margin:-10px 0 18px;font-size:.92rem">Client: {c.client}</p>}
+              {c.client && <p class="muted" style="margin:-10px 0 18px;font-size:.92rem">{t("Client: ", "客户：")}{c.client}</p>}
               <dl>
-                <div><dt>Challenge</dt><dd>{c.challenge}</dd></div>
-                <div><dt>Solution</dt><dd set:html={c.solution} /></div>
-                <div><dt>Outcome</dt><dd>{c.outcome}</dd></div>
+                <div><dt>{t("Challenge", "挑战")}</dt><dd>{c.challenge}</dd></div>
+                <div><dt>{t("Solution", "方案")}</dt><dd set:html={c.solution} /></div>
+                <div><dt>{t("Outcome", "结果")}</dt><dd>{c.outcome}</dd></div>
               </dl>
               <div class="case-foot">
-                {c.approved ? <span class="badge red">Published with client approval</span> : <span class="badge">Pending client approval</span>}
-                <a class="link-arrow" href="/contact/">Ask for a walkthrough <Icon name="arrow" /></a>
+                {c.approved ? <span class="badge red">{t("Published with client approval", "经客户许可公开")}</span> : <span class="badge">{t("Pending client approval", "待客户许可")}</span>}
+                <a class="link-arrow" href={L("/contact/")}>{t("Ask for a walkthrough", "预约项目讲解")} <Icon name="arrow" /></a>
               </div>
             </div>
             {c.specs && (
               <div class="case-specs">
-                <h4>Key specifications</h4>
+                <h4>{t("Key specifications", "关键参数")}</h4>
                 <ul class="spec">{c.specs.map(([k, v]) => <li><span>{k}</span><span>{v}</span></li>)}</ul>
-                {c.img && c.video && <img class="case-still" src={c.img} alt={`${c.title} — field test`} loading="lazy" />}
+                {c.img && c.video && <img class="case-still" src={c.img} alt={`${c.title} — ${t("field test", "现场测试")}`} loading="lazy" />}
               </div>
             )}
           </article>
@@ -51,16 +55,16 @@ import { cases } from "../data";
 
   <section class="section mist">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">Application directions</div><h2>Not built yet — but in our range.</h2><p class="lead">These are fields we can take on. They are labelled as illustrations, not case studies.</p></div>
+      <div class="sec-head"><div class="eyebrow">{t("Application directions", "应用方向")}</div><h2>{t("Not built yet — but in our range.", "尚未落地，但在我们的能力范围内。")}</h2><p class="lead">{t("These are fields we can take on. They are labelled as illustrations, not case studies.", "以下是我们可以承接的领域，仅作示意，并非已完成案例。")}</p></div>
       <div class="grid g3">
-        <div class="card reveal"><span class="badge grey">Illustration</span><h3>Lawn mowers</h3><p>Weather-ready BLDC drive and control for outdoor machines.</p></div>
-        <div class="card reveal"><span class="badge grey">Illustration</span><h3>Pool cleaners</h3><p>Sealed motors and drives for wet environments.</p></div>
-        <div class="card reveal"><span class="badge grey">Illustration</span><h3>Window &amp; facade cleaning robots</h3><p>Compact drives and control for climbing and cleaning machines.</p></div>
+        <div class="card reveal"><span class="badge grey">{t("Illustration", "示意")}</span><h3>{t("Lawn mowers", "割草机")}</h3><p>{t("Weather-ready BLDC drive and control for outdoor machines.", "适应户外天气的 BLDC 驱动与控制方案。")}</p></div>
+        <div class="card reveal"><span class="badge grey">{t("Illustration", "示意")}</span><h3>{t("Pool cleaners", "泳池清洁机")}</h3><p>{t("Sealed motors and drives for wet environments.", "适用于潮湿环境的密封电机与驱动。")}</p></div>
+        <div class="card reveal"><span class="badge grey">{t("Illustration", "示意")}</span><h3>{t("Window & facade cleaning robots", "擦窗与幕墙清洁机器人")}</h3><p>{t("Compact drives and control for climbing and cleaning machines.", "面向攀爬与清洁设备的紧凑型驱动与控制。")}</p></div>
       </div>
     </div>
   </section>
 
-  <CtaBand title="Have a product like these?" soft="Let’s talk about yours." />
+  <CtaBand lang={lang} title={t("Have a product like these?", "有类似的产品想法？")} soft={t("Let’s talk about yours.", "聊聊您的项目。")} />
 </Base>
 
 <style>

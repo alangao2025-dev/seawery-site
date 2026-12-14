@@ -4,14 +4,22 @@ import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
 import Photo from "../components/Photo.astro";
 import CtaBand from "../components/CtaBand.astro";
+import { i18n, type Lang } from "../i18n";
 
-const pains = [
+const { lang = "en" } = Astro.props as { lang?: Lang };
+const { t, L } = i18n(lang);
+
+const pains = t([
   { n: "01", t: "Factories quote on looks, not on whether the design can be built in volume." },
   { n: "02", t: "Motor, drive and structure are designed by different suppliers. At integration you find the torque is short, the motor runs hot, or the noise is too high." },
   { n: "03", t: "Design flaws surface only after tooling. Every fix means new steel, new samples and months lost." },
-];
+], [
+  { n: "01", t: "工厂只看图纸外观报价，不评估能不能量产。" },
+  { n: "02", t: "电机、驱动和结构分开设计，到联调时才发现扭矩不够、发热严重、噪音超标。" },
+  { n: "03", t: "设计缺陷到开模后才暴露，每次修改都意味着重新开钢模、重新打样，耽误好几个月。" },
+]);
 
-const checks = [
+const checks = t([
   {
     icon: "motor",
     t: "Electromechanical matching",
@@ -40,34 +48,74 @@ const checks = [
       "Review reports and 3D visuals are shared with you; you sign off every key design decision.",
     ],
   },
-];
+], [
+  {
+    icon: "motor",
+    t: "机电匹配验证",
+    items: [
+      "<b>电机匹配</b> — 根据您的实际负载核算扭矩、转速、效率和温升，动力既不欠缺也不过剩。",
+      "<b>驱动与控制</b> — 工程师评估调速方案和过流、过热保护，并联合专业检测机构排查 EMC 风险。",
+      "<b>整机协同</b> — 核查电机、控制板与结构之间的安装空间、散热路径和走线。",
+    ],
+  },
+  {
+    icon: "ruler",
+    t: "结构与工艺检查",
+    items: [
+      "<b>公差分析</b> — 零件配合、装配间隙和材料特性。",
+      "<b>结构验证</b> — 强度和耐久性由内部评审，振动和噪音测试联合专业合作方完成。",
+      "<b>模流分析</b> — 联合模具合作方完成，开钢模前排查缩痕、翘曲、熔接线和分型线风险。",
+      "<b>装配评估</b> — 装配顺序、紧固和胶粘方式，确保产线每次都能稳定复现。",
+    ],
+  },
+  {
+    icon: "team",
+    t: "一支团队协同评审",
+    items: [
+      "电机、电子、结构工程师和供应链团队同步评估。专业检测由长期合作的第三方完成，鼎承统一对接、统一负责。",
+      "每一项风险都在开钢模前标出并解决。",
+      "评审报告和 3D 效果图与您共享，每个关键设计决策都由您确认。",
+    ],
+  },
+]);
 
-const protos = [
+const protos = t([
   { icon: "motor", t: "Motor sample", d: "A motor built to your torque, speed and mounting size, tested for efficiency, temperature rise, noise and performance curves." },
   { icon: "chip", t: "Drive & control board", d: "PCB prototyped and assembled, firmware flashed, and speed control, positioning and protection functions tuned." },
   { icon: "cube", t: "Working whole-machine prototype", d: "Structural parts 3D-printed or CNC-machined, motor and board installed, then the whole machine tested for running, load and reliability." },
-];
+], [
+  { icon: "motor", t: "电机样品", d: "按您的扭矩、转速和安装尺寸制作电机，测试效率、温升、噪音和性能曲线。" },
+  { icon: "chip", t: "驱动控制板", d: "PCB 打样并完成贴装，烧录固件，调好调速、定位和保护功能。" },
+  { icon: "cube", t: "整机功能样机", d: "结构件采用 3D 打印或 CNC 加工，装入电机和控制板，再对整机进行运行、负载和可靠性测试。" },
+]);
 
-const deliverables = [
+const deliverables = t([
   { icon: "doc", t: "DFM review report", d: "Design change recommendations, mold-flow analysis (issued by our tooling partner) and a risk list." },
   { icon: "wave", t: "Motor performance report", d: "Torque, speed, efficiency, temperature-rise and noise data." },
   { icon: "flask", t: "System test report", d: "Running, load and reliability results from whole-machine integration." },
   { icon: "ruler", t: "Production-ready file pack", d: "Revised CAD, engineering drawings, Gerber files and BOM." },
   { icon: "truck", t: "Working prototype", d: "Shipped to you for your own hands-on testing." },
   { icon: "factory", t: "Clean hand-off to tooling", d: "A validated design, ready to go into molds with confidence." },
-];
+], [
+  { icon: "doc", t: "DFM 评审报告", d: "设计修改建议、模流分析（由模具合作方出具）和风险清单。" },
+  { icon: "wave", t: "电机性能测试报告", d: "扭矩、转速、效率、温升和噪音数据。" },
+  { icon: "flask", t: "整机联调测试报告", d: "整机联调的运行、负载和可靠性测试结果。" },
+  { icon: "ruler", t: "量产级文件包", d: "修订后的 CAD、工程图纸、Gerber 文件和 BOM。" },
+  { icon: "truck", t: "可运行的功能样机", d: "寄到您手上，由您亲自上手测试。" },
+  { icon: "factory", t: "顺利转入模具阶段", d: "设计已经过验证，可以放心进入开模。" },
+]);
 ---
-<Base title="Design for Manufacturability (DFM) — Trimotics" description="Trimotics' DFM process validates motor, drive, control and structure before tooling — catching risks early, protecting your margin and your launch window." active="solutions">
-  <PageHero crumb="Solutions / Design for Manufacturability" eyebrow="Design for Manufacturability" title="A design that looks good must also <span class='accent'>run — and be buildable.</span>" lead="Trimotics’ DFM process validates your product before tooling — motor, drive, control and structure together. We catch the risks early, protect your margin and keep your launch window.">
+<Base lang={lang} title={t("Design for Manufacturability (DFM) — Trimotics", "可制造性设计（DFM）— 鼎承电气")} description={t("Trimotics' DFM process validates motor, drive, control and structure before tooling — catching risks early, protecting your margin and your launch window.", "鼎承电气的 DFM 流程在开模前全面验证电机、驱动、控制和结构，提前排除风险，守住利润，保住上市时间。")} active="solutions">
+  <PageHero lang={lang} crumb={t("Solutions / Design for Manufacturability", "解决方案 / 可制造性设计")} eyebrow={t("Design for Manufacturability", "可制造性设计（DFM）")} title={t("A design that looks good must also <span class='accent'>run — and be buildable.</span>", "好看的设计，更要<span class='accent'>转得起来、造得出来。</span>")} lead={t("Trimotics’ DFM process validates your product before tooling — motor, drive, control and structure together. We catch the risks early, protect your margin and keep your launch window.", "鼎承电气的 DFM 流程会在开模前全面验证您的产品，覆盖电机、驱动、控制和结构。我们帮您提前排除风险，守住利润，保住上市时间。")}>
     <div class="btn-row" style="margin-top:32px">
-      <a class="btn btn-red" href="/contact/">Book a project call <Icon name="arrow" /></a>
-      <a class="btn btn-line on-dark" href="/process/">See the whole process</a>
+      <a class="btn btn-red" href={L("/contact/")}>{t("Book a project call", "预约项目沟通")} <Icon name="arrow" /></a>
+      <a class="btn btn-line on-dark" href={L("/process/")}>{t("See the whole process", "查看完整流程")}</a>
     </div>
   </PageHero>
 
   <section class="section">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">Sound familiar?</div><h2>Where hardware projects go wrong.</h2></div>
+      <div class="sec-head"><div class="eyebrow">{t("Sound familiar?", "似曾相识？")}</div><h2>{t("Where hardware projects go wrong.", "硬件项目通常卡在这里。")}</h2></div>
       <div class="grid g3">
         {pains.map((p) => (
           <div class="card reveal"><div class="stat" style="padding:0"><div class="num" style="font-size:2.4rem;color:var(--red)">{p.n}</div></div><p style="margin-top:18px;color:var(--ink);font-size:1.02rem">{p.t}</p></div>
@@ -79,9 +127,9 @@ const deliverables = [
   <section class="section mist">
     <div class="container">
       <div class="sec-head">
-        <div class="eyebrow">What DFM checks</div>
-        <h2>“Looks like it works, can’t be built” is the #1 killer of electromechanical products.</h2>
-        <p class="lead">Many problems don’t show on a drawing: a motor that can’t carry the load, a control board that picks up interference, a structure that won’t assemble. Found in mass production, they are found too late. Our DFM tests your design against real production and real use — before you pay for molds.</p>
+        <div class="eyebrow">{t("What DFM checks", "DFM 检查什么")}</div>
+        <h2>{t("“Looks like it works, can’t be built” is the #1 killer of electromechanical products.", "“看起来能用，造出来不能用”，是机电产品失败的头号原因。")}</h2>
+        <p class="lead">{t("Many problems don’t show on a drawing: a motor that can’t carry the load, a control board that picks up interference, a structure that won’t assemble. Found in mass production, they are found too late. Our DFM tests your design against real production and real use — before you pay for molds.", "很多问题在图纸上看不出来，比如电机带不动负载、控制板受到干扰、结构装不进去……等到量产才发现，就太晚了。我们的 DFM 在您投入开模之前，用真实的生产条件和使用场景检验您的设计。")}</p>
       </div>
       <div class="grid g3">
         {checks.map((c) => (
@@ -100,41 +148,41 @@ const deliverables = [
   <section class="section">
     <div class="container">
       <div class="sec-head">
-        <div class="eyebrow">Prototyping as validation</div>
-        <h2>Prototypes that prove it works — not just how it looks.</h2>
-        <p class="lead">Our prototypes test whether the product runs reliably and whether it can be built in volume. They use production processes and production materials, so the performance you measure is the performance you will ship.</p>
+        <div class="eyebrow">{t("Prototyping as validation", "样机验证")}</div>
+        <h2>{t("Prototypes that prove it works — not just how it looks.", "用样机验证，而不只是用样机展示。")}</h2>
+        <p class="lead">{t("Our prototypes test whether the product runs reliably and whether it can be built in volume. They use production processes and production materials, so the performance you measure is the performance you will ship.", "我们的样机要验证产品能否稳定运行、能否批量制造。样机采用量产工艺和量产材料，您测到的性能，就是最终出货的性能。")}</p>
       </div>
       <div class="grid g3">
         {protos.map((x) => (
           <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
         ))}
       </div>
-      <figure class="reveal mt-l" style="margin:0;background:#EEF0F2;border-radius:var(--r);overflow:hidden;position:relative"><img src="/motor/joint-exploded.webp" alt="Exploded view of a Trimotics robot joint module: housing, frameless motor, harmonic reducer, bearings, encoder, brake and drive board" loading="lazy" style="width:100%;display:block" /><figcaption class="photo-tag">One design, reviewed together: motor, reducer, encoder, brake and drive</figcaption></figure>
+      <figure class="reveal mt-l" style="margin:0;background:#EEF0F2;border-radius:var(--r);overflow:hidden;position:relative"><img src="/motor/joint-exploded.webp" alt={t("Exploded view of a Trimotics robot joint module: housing, frameless motor, harmonic reducer, bearings, encoder, brake and drive board", "鼎承机器人关节模组爆炸图：壳体、无框电机、谐波减速器、轴承、编码器、制动器和驱动板")} loading="lazy" style="width:100%;display:block" /><figcaption class="photo-tag">{t("One design, reviewed together: motor, reducer, encoder, brake and drive", "同一套设计，协同评审：电机、减速器、编码器、制动器和驱动")}</figcaption></figure>
     </div>
   </section>
 
   <section class="section dark">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">Deliverables</div><h2>What you get at the end of DFM.</h2></div>
+      <div class="sec-head"><div class="eyebrow">{t("Deliverables", "交付成果")}</div><h2>{t("What you get at the end of DFM.", "DFM 结束时，您将拿到这些。")}</h2></div>
       <div class="grid g3">
         {deliverables.map((x) => (
           <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
         ))}
       </div>
-      <div style="margin-top:40px"><a class="btn btn-line" href="/process/">See the whole process <Icon name="arrow" /></a></div>
+      <div style="margin-top:40px"><a class="btn btn-line" href={L("/process/")}>{t("See the whole process", "查看完整流程")} <Icon name="arrow" /></a></div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">Why DFM with Trimotics</div><h2>Reviewed by people who build motors.</h2></div>
+      <div class="sec-head"><div class="eyebrow">{t("Why DFM with Trimotics", "为什么在鼎承做 DFM")}</div><h2>{t("Reviewed by people who build motors.", "由真正造电机的人来评审。")}</h2></div>
       <div class="grid g3">
-        <div class="card reveal"><span class="icon-box"><Icon name="motor" /></span><h3>Motor people do the review</h3><p>17 years of motor design and manufacturing. Power-train problems are spotted at a glance.</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="team" /></span><h3>One team, no gaps</h3><p>Motor, drive, control and structure are reviewed by one team — no “each part passed, the product didn’t”.</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="clock" /></span><h3>Prototype in about two months</h3><p>Core parts are made in-house and supporting parts are sampled in days, so validation and iteration move fast. About two months is typical, not a guarantee.</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="motor" /></span><h3>{t("Motor people do the review", "懂电机的人做评审")}</h3><p>{t("17 years of motor design and manufacturing. Power-train problems are spotted at a glance.", "17 年电机设计与制造经验，动力系统的问题一眼就能看出来。")}</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="team" /></span><h3>{t("One team, no gaps", "一支团队，不留缝隙")}</h3><p>{t("Motor, drive, control and structure are reviewed by one team — no “each part passed, the product didn’t”.", "电机、驱动、控制和结构由同一支团队评审，不会出现“每个部件都合格，整机却不行”。")}</p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="clock" /></span><h3>{t("Prototype in about two months", "约两个月出样机")}</h3><p>{t("Core parts are made in-house and supporting parts are sampled in days, so validation and iteration move fast. About two months is typical, not a guarantee.", "核心部件自制，配套件几天就能打样，验证和迭代都很快。约两个月是常见周期，并非承诺。")}</p></div>
       </div>
     </div>
   </section>
 
-  <CtaBand title="Don’t find out at tooling that it won’t run." soft="Ten revisions on paper beat one regret in production." text="Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details." />
+  <CtaBand lang={lang} title={t("Don’t find out at tooling that it won’t run.", "别让您的产品在开模时才发现转不起来。")} soft={t("Ten revisions on paper beat one regret in production.", "在图纸上多改十遍，也比在量产时后悔一次好。")} text={t("Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details.", "告诉我们您要做的产品。我们通常一个工作日内回复；分享细节前，可以先签保密协议。")} />
 </Base>

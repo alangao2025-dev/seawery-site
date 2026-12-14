@@ -5,26 +5,41 @@ import PageHero from "../components/PageHero.astro";
 import Placeholder from "../components/Placeholder.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Photo from "../components/Photo.astro";
-import { cases } from "../data";
+import { getCases } from "../data";
+import { i18n, type Lang } from "../i18n";
+
+const { lang = "en" } = Astro.props as { lang?: Lang };
+const { t, L } = i18n(lang);
+const cases = getCases(lang);
 
 // Structure modelled on morphomfg.com/about. Orange TODO tags = facts Trimotics must supply.
-const T = (s = "TODO") => `<span class="todo">${s}</span>`;
+const T = (s = "TODO", zh = "待补充") => `<span class="todo">${t(s, zh)}</span>`;
 
-const edges = [
+const edges = t([
   { icon: "motor", t: "We make the motor", d: "17 years of motor design and manufacturing. Core power parts are designed and built in-house, tuned to your product." },
   { icon: "team", t: "One team for the whole machine", d: "Motor, drive, control and mechanics designed by one team. Problems are solved on the drawing, not between suppliers." },
   { icon: "clock", t: "Prototype in about two months", d: "Prototypes use production processes and materials, then go straight to volume. About two months is typical, not a guarantee." },
   { icon: "shield", t: "Safe design, consistent quality", d: "NDA first, core work in-house, partner factories see only their part. A written quality standard keeps every batch the same." },
-];
+], [
+  { icon: "motor", t: "电机自己做", d: "17 年电机设计与制造经验。核心动力部件自主设计、自主生产，按您的产品调校。" },
+  { icon: "team", t: "整机一支团队", d: "电机、驱动、控制和机械结构由同一支团队设计，问题在图纸上解决，而不是在供应商之间推来推去。" },
+  { icon: "clock", t: "约两个月出样机", d: "样机采用量产工艺和量产物料，验证后直接转量产。约两个月是常见周期，并非承诺。" },
+  { icon: "shield", t: "设计安全，品质如一", d: "先签保密协议，核心环节在内部完成，合作工厂只接触自己负责的部分。书面品质标准书确保每一批都一样。" },
+]);
 
-const stats = [
+const stats = t([
   { n: "17", u: "yrs", d: "building motors, since 2009" },
   { n: "30", u: "+", d: "countries our products are exported to" },
   { n: "4,500", u: "m²", d: "servo motor factory in Ningbo" },
   { n: "7", u: "sizes", d: "servo motor frames, 40 to 180 mm" },
-];
+], [
+  { n: "17", u: "年", d: "专注电机，始于 2009 年" },
+  { n: "30", u: "+", d: "个国家和地区出口" },
+  { n: "4,500", u: "m²", d: "宁波伺服电机工厂" },
+  { n: "7", u: "种", d: "伺服电机机座，40–180 mm" },
+]);
 
-const history = [
+const history = t([
   { y: "2009", t: "Founded in Shenzhen", d: "The company is founded in Shenzhen, starting with hybrid stepper motors and stepper drives." },
   { y: T("Year"), t: "Brushless DC and low-voltage servo", d: "The range grows to brushless DC motors, low-voltage servo motors and their drives, used in 3D printing, packaging, security, medical, smart-home, textile and communication equipment." },
   { y: T("Year"), t: "Overseas markets", d: "Products are exported to the United States, Canada, Denmark and more than 30 countries." },
@@ -32,16 +47,29 @@ const history = [
   { y: T("Year"), t: "Robotics core components", d: "TX servo drives, TC / TCA servo motors, integrated mechanisms and heavy-duty joint modules for industrial, collaborative and legged robots and logistics vehicles." },
   { y: T("Year"), t: "Electromechanical solutions", d: "Motor, drive, control and mechanical design brought together, so one team takes a product from idea and prototype to volume." },
   { y: "Today", t: "17 years and still turning", d: `A High-Tech Enterprise with ISO 9001 quality management, CE-certified and RoHS-compliant products, serving ${T("XX")}+ clients in more than 30 countries.` },
-];
+], [
+  { y: "2009", t: "深圳创立", d: "公司在深圳成立，从混合式步进电机和步进驱动器起步。" },
+  { y: T("Year", "年份待补充"), t: "无刷直流与低压伺服", d: "产品线扩展到无刷直流电机、低压伺服电机及配套驱动器，应用于 3D 打印、包装、安防、医疗、智能家居、纺织和通信设备。" },
+  { y: T("Year", "年份待补充"), t: "走向海外", d: "产品出口美国、加拿大、丹麦等 30 多个国家和地区。" },
+  { y: T("Year", "年份待补充"), t: "宁波伺服工厂", d: "4,500 m² 定制伺服电机工厂在宁波投产。伺服电机覆盖 40–180 mm 机座，伺服驱动器覆盖 400 W 至 10 kW，并提供多轴驱动和实时运动控制。" },
+  { y: T("Year", "年份待补充"), t: "机器人核心部件", d: "TX 伺服驱动器、TC / TCA 伺服电机、一体化机构和重载关节模组，用于工业机器人、协作机器人、足式机器人和物流车。" },
+  { y: T("Year", "年份待补充"), t: "机电一体化解决方案", d: "整合电机、驱动、控制和机械设计，由一支团队把产品从想法、样机一路做到量产。" },
+  { y: "至今", t: "17 年，仍在转动", d: `国家高新技术企业，通过 ISO 9001 质量管理体系认证，产品通过 CE 认证并符合 RoHS，服务 30 多个国家和地区的 ${T("XX")}+ 客户。` },
+]);
 
-const people = [
+const people = t([
   { n: `Dr. Cao ${T("full name")}`, r: `Leads development projects &amp; contracts ${T("title")}`, d: `Signs every development contract and reviews each milestone. ${T("bio")}`, ph: "Portrait, real photo, same series as the workshop shots" },
   { n: `Chief Engineer ${T("name")}`, r: "Motor, drive &amp; control", d: `Product types developed, years of experience ${T()}`, ph: "Chief engineer at the test bench" },
   { n: `${T("Name")}`, r: `Supply chain &amp; production ${T("title")}`, d: `Manages partner factories, quality and delivery. ${T("bio")}`, ph: "Production lead on the assembly line" },
   { n: `${T("Name")}`, r: `Project management / client contact ${T("title")}`, d: `Your day-to-day contact; English communication. ${T("bio")}`, ph: "Project manager on a client video call" },
-];
+], [
+  { n: `曹博士 ${T("full name", "全名待补充")}`, r: `负责开发项目与合同 ${T("title", "职务待补充")}`, d: `签署每一份开发合同，评审每一个里程碑。${T("bio", "简介待补充")}`, ph: "人像，真实照片，与车间照片同一系列" },
+  { n: `总工程师 ${T("name", "姓名待补充")}`, r: "电机、驱动与控制", d: `开发过的产品类型、从业年限 ${T()}`, ph: "总工程师在测试台前" },
+  { n: `${T("Name", "姓名待补充")}`, r: `供应链与生产 ${T("title", "职务待补充")}`, d: `管理合作工厂、品质和交期。${T("bio", "简介待补充")}`, ph: "生产负责人在装配线上" },
+  { n: `${T("Name", "姓名待补充")}`, r: `项目管理 / 客户对接 ${T("title", "职务待补充")}`, d: `您的日常对接人，可用英文沟通。${T("bio", "简介待补充")}`, ph: "项目经理与客户视频会议" },
+]);
 
-const gallery = [
+const gallery = t([
   { src: "/factory/factory-gate.webp", alt: "Trimotics factory entrance", cap: "Factory entrance" },
   { src: "/factory/factory-bending.webp", alt: "CNC press-brake bending area", cap: "CNC bending" },
   { src: "/factory/factory-laser.webp", alt: "Fiber laser cutting area", cap: "Laser cutting" },
@@ -50,28 +78,42 @@ const gallery = [
   { src: "/motor/stator-winding.webp", alt: "Stator winding", cap: "Stator winding" },
   { src: "/motor/motor-test-bench.webp", alt: "Motor test bench", cap: "Motor test bench" },
   { src: "/factory/product-conveyors.webp", alt: "Finished belt conveyors ready for delivery", cap: "Finished units, ready to ship" },
-];
+], [
+  { src: "/factory/factory-gate.webp", alt: "鼎承电气工厂大门", cap: "工厂大门" },
+  { src: "/factory/factory-bending.webp", alt: "数控折弯区", cap: "数控折弯" },
+  { src: "/factory/factory-laser.webp", alt: "光纤激光切割区", cap: "激光切割" },
+  { src: "/factory/factory-welding.webp", alt: "焊接区", cap: "焊接" },
+  { src: "/factory/factory-grinding.webp", alt: "打磨与表面处理区", cap: "打磨与表面处理" },
+  { src: "/motor/stator-winding.webp", alt: "定子绕线", cap: "定子绕线" },
+  { src: "/motor/motor-test-bench.webp", alt: "电机测试台", cap: "电机测试台" },
+  { src: "/factory/product-conveyors.webp", alt: "待发货的皮带输送机成品", cap: "成品待发货" },
+]);
 
-const creds = [
+const creds = t([
   { icon: "shield", t: "ISO 9001", d: `Quality management system certificate, sent on request. ${T("validity")}` },
   { icon: "check", t: "CE · RoHS · UL", d: "All products CE certified and compliant with EU RoHS; selected products UL certified." },
   { icon: "factory", t: "High-Tech Enterprise", d: "Recognized High-Tech Enterprise for R&amp;D and manufacturing of robot servo drives, motors and control products." },
   { icon: "doc", t: "Patents", d: `${T("XX")} motor and drive patents. ${T("list")}` },
-];
+], [
+  { icon: "shield", t: "ISO 9001", d: `质量管理体系认证证书，可按需提供。${T("validity", "有效期待补充")}` },
+  { icon: "check", t: "CE · RoHS · UL", d: "全部产品通过 CE 认证并符合欧盟 RoHS 要求，部分产品通过 UL 认证。" },
+  { icon: "factory", t: "国家高新技术企业", d: "以机器人伺服驱动器、电机及控制产品的研发与制造，获评国家高新技术企业。" },
+  { icon: "doc", t: "专利", d: `${T("XX")} 项电机与驱动专利。${T("list", "清单待补充")}` },
+]);
 ---
-<Base title="Who we are — Trimotics" description="Trimotics is a Shenzhen electromechanical product development and manufacturing company: 17 years of motors, with drive, control and mechanics under one roof." active="about">
-  <PageHero crumb="About / Who we are" eyebrow="Who we are" title="Where good ideas <span class='accent'>start turning.</span>" lead="Trimotics is an electromechanical product development and manufacturing company headquartered in Shenzhen, China, focused on motors, drive control and complete motorized products.">
-    <p class="lead" style="margin-top:-4px">Founded in Shenzhen in 2009, Trimotics has built motors for 17 years — stepper, brushless DC and servo motors and their drives — and runs a 4,500 m² servo motor factory in Ningbo. Our products are exported to the United States, Canada, Denmark and more than 30 countries.</p>
+<Base lang={lang} title={t("Who we are — Trimotics", "关于我们 — 鼎承电气")} description={t("Trimotics is a Shenzhen electromechanical product development and manufacturing company: 17 years of motors, with drive, control and mechanics under one roof.", "鼎承电气是一家总部位于深圳的机电一体化产品开发与制造公司：17 年专注电机，驱动、控制与机械结构由一支团队完成。")} active="about">
+  <PageHero lang={lang} crumb={t("About / Who we are", "关于我们 / 公司介绍")} eyebrow={t("Who we are", "公司介绍")} title={t("Where good ideas <span class='accent'>start turning.</span>", "让好创意<span class='accent'>转起来。</span>")} lead={t("Trimotics is an electromechanical product development and manufacturing company headquartered in Shenzhen, China, focused on motors, drive control and complete motorized products.", "鼎承电气总部位于深圳，是一家专注于机电一体化的产品开发与制造公司，聚焦电机、驱动控制和整机电动产品。")}>
+    <p class="lead" style="margin-top:-4px">{t("Founded in Shenzhen in 2009, Trimotics has built motors for 17 years — stepper, brushless DC and servo motors and their drives — and runs a 4,500 m² servo motor factory in Ningbo. Our products are exported to the United States, Canada, Denmark and more than 30 countries.", "鼎承 2009 年创立于深圳，17 年来专注电机——步进电机、无刷直流电机、伺服电机及配套驱动器，并在宁波拥有 4,500 m² 的伺服电机工厂。产品出口美国、加拿大、丹麦等 30 多个国家和地区。")}</p>
     <div class="btn-row" style="margin-top:32px">
-      <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
-      <a class="btn btn-line on-dark" href="/about/why-trimotics/">Why Trimotics</a>
+      <a class="btn btn-red" href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")} <Icon name="arrow" /></a>
+      <a class="btn btn-line on-dark" href={L("/about/why-trimotics/")}>{t("Why Trimotics", "为什么选择鼎承")}</a>
     </div>
   </PageHero>
 
   <!-- 1. Attitude -->
   <section class="section">
     <div class="container">
-      <p class="big-line mb-0">We don’t chase volume, and we don’t win work on the lowest price. <span class="soft">We build products that stand the test of time — precise, reliable, and every unit as good as the first.</span></p>
+      <p class="big-line mb-0">{t("We don’t chase volume, and we don’t win work on the lowest price.", "在鼎承，我们不追求走量，也不靠压低报价抢单。")} <span class="soft">{t("We build products that stand the test of time — precise, reliable, and every unit as good as the first.", "我们要做的是经得起时间检验的产品：性能精准，品质稳定，每一台都和第一台一样可靠。")}</span></p>
     </div>
   </section>
 
@@ -79,12 +121,22 @@ const creds = [
   <section class="section" style="padding-top:0">
     <div class="container split">
       <div class="reveal">
-        <div class="eyebrow">Our name</div>
-        <h2>Three legs. One team. <span class="accent">Trimotics.</span></h2>
-        <p class="lead">Our Chinese name, 鼎承 (Dǐngchéng), begins with the <em>ding</em> — the three-legged bronze vessel that has stood for stability and trust in China for three thousand years. 承 means “to carry”.</p>
-        <p>The three legs are how we build: <b>motor</b>, <b>drive</b> and <b>control</b>, designed together and carried by one team from the first prototype to volume production. Take one leg away and the product doesn’t stand. <b>Tri</b> + <b>motion</b> + mecha<b>tronics</b> — that is Trimotics.</p>
+        <div class="eyebrow">{t("Our name", "名字的由来")}</div>
+        {lang === "zh" ? (
+          <Fragment>
+            <h2>三足鼎立，<span class="accent">一肩承担。</span></h2>
+            <p class="lead">“鼎”有三足，三千年来在中国象征着稳定与信任；“承”是承载。</p>
+            <p>三足，就是我们做产品的方式：<b>电机</b>、<b>驱动</b>、<b>控制</b>协同设计，由一支团队从第一台样机承担到批量生产。少了任何一足，产品都立不稳。我们的英文名 Trimotics 取自 Tri（三）+ motion（运动）+ mechatronics（机电一体化）。</p>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <h2>Three legs. One team. <span class="accent">Trimotics.</span></h2>
+            <p class="lead">Our Chinese name, 鼎承 (Dǐngchéng), begins with the <em>ding</em> — the three-legged bronze vessel that has stood for stability and trust in China for three thousand years. 承 means “to carry”.</p>
+            <p>The three legs are how we build: <b>motor</b>, <b>drive</b> and <b>control</b>, designed together and carried by one team from the first prototype to volume production. Take one leg away and the product doesn’t stand. <b>Tri</b> + <b>motion</b> + mecha<b>tronics</b> — that is Trimotics.</p>
+          </Fragment>
+        )}
       </div>
-      <div class="reveal brand-mark"><img src="/brand/trimotics_symbol.png" alt="Trimotics symbol, inspired by the three-legged ding vessel" width="284" height="256" /></div>
+      <div class="reveal brand-mark"><img src="/brand/trimotics_symbol.png" alt={t("Trimotics symbol, inspired by the three-legged ding vessel", "鼎承标志，灵感来自三足鼎")} width="284" height="256" /></div>
     </div>
   </section>
 
@@ -92,18 +144,18 @@ const creds = [
   <section class="section mist">
     <div class="container split top">
       <div class="reveal">
-        <div class="eyebrow">How we work</div>
-        <h2>A product isn’t built by one factory. It’s built by a process.</h2>
-        <p class="lead">We break every product into motor, drive, control and mechanics, give each to the right specialist, and coordinate them in one team. That is how we protect what clients care about most: their IP, their margin and their launch window.</p>
-        <p>Six stages — kick-off, development, tooling, volume production, logistics and long-term partnership. Every project starts with a design-for-manufacturability review, so risks are removed before tooling.</p>
-        <p>Motors are designed and built by Trimotics; drive and control are developed by our own engineers. Supporting parts go to audited partner factories, each making only its part, and final assembly happens under Trimotics control — so no outside factory holds the complete design.</p>
-        <p>Quality is governed by a written quality standard, in-process QA audits, final inspection and pre-production sample approval. After production we handle packaging, compliance, freight and warehousing.</p>
+        <div class="eyebrow">{t("How we work", "做事方式")}</div>
+        <h2>{t("A product isn’t built by one factory. It’s built by a process.", "好产品不是靠一家工厂做出来的，而是靠一套流程。")}</h2>
+        <p class="lead">{t("We break every product into motor, drive, control and mechanics, give each to the right specialist, and coordinate them in one team. That is how we protect what clients care about most: their IP, their margin and their launch window.", "我们把每个产品拆成电机、驱动、控制和机械结构几个核心部分，每个部分都交给对应的专家负责，再由同一支团队统筹协同。我们用这种方式守护客户最在意的三件事：知识产权、利润空间和上市时间。")}</p>
+        <p>{t("Six stages — kick-off, development, tooling, volume production, logistics and long-term partnership. Every project starts with a design-for-manufacturability review, so risks are removed before tooling.", "六个阶段：项目启动、产品开发、模具开发、批量生产、物流交付和长期合作。每个项目都从可制造性（DFM）评审开始，在开模前就把风险排除掉。")}</p>
+        <p>{t("Motors are designed and built by Trimotics; drive and control are developed by our own engineers. Supporting parts go to audited partner factories, each making only its part, and final assembly happens under Trimotics control — so no outside factory holds the complete design.", "电机由鼎承自主设计和生产，驱动与控制由我们自己的工程师开发。配套部件交给经过审核的合作工厂，每家只做自己负责的部分，总装由鼎承把控——没有任何一家外部工厂掌握完整设计。")}</p>
+        <p>{t("Quality is governed by a written quality standard, in-process QA audits, final inspection and pre-production sample approval. After production we handle packaging, compliance, freight and warehousing.", "品质由书面品质标准书、过程 QA 稽核、成品检验和产前样确认共同保障。生产完成后，包装、合规、货运和仓储也由我们一并处理。")}</p>
         <div class="btn-row" style="margin-top:28px">
-          <a class="btn btn-line" href="/process/">See the whole process <Icon name="arrow" /></a>
-          <a class="btn btn-line" href="/solutions/dfm/">How DFM works</a>
+          <a class="btn btn-line" href={L("/process/")}>{t("See the whole process", "查看完整流程")} <Icon name="arrow" /></a>
+          <a class="btn btn-line" href={L("/solutions/dfm/")}>{t("How DFM works", "了解 DFM 评审")}</a>
         </div>
       </div>
-      <Photo class="reveal" style="min-height:520px" src="/factory/factory-welding.webp" alt="Welding area in the Trimotics factory" note="Trimotics factory · welding" />
+      <Photo class="reveal" style="min-height:520px" src="/factory/factory-welding.webp" alt={t("Welding area in the Trimotics factory", "鼎承工厂焊接区")} note={t("Trimotics factory · welding", "鼎承工厂 · 焊接")} />
     </div>
   </section>
 
@@ -111,8 +163,8 @@ const creds = [
   <section class="section">
     <div class="container">
       <div class="sec-head split">
-        <div><div class="eyebrow">Inside our factory</div><h2 class="mb-0">Where your product gets built.</h2></div>
-        <p class="lead mb-0" style="max-width:460px">Cutting, bending, welding, machining and assembly in one place — so parts don’t travel between suppliers. Visit us, or ask for a live video walk-through.</p>
+        <div><div class="eyebrow">{t("Inside our factory", "走进工厂")}</div><h2 class="mb-0">{t("Where your product gets built.", "您的产品在这里诞生。")}</h2></div>
+        <p class="lead mb-0" style="max-width:460px">{t("Cutting, bending, welding, machining and assembly in one place — so parts don’t travel between suppliers. Visit us, or ask for a live video walk-through.", "切割、折弯、焊接、机加工和组装集中在一处，零件不必在供应商之间来回周转。欢迎来厂参观，也可以预约视频看厂。")}</p>
       </div>
       <div class="gallery">
         {gallery.map((g, i) => (
@@ -125,7 +177,7 @@ const creds = [
   <!-- 3. Edge + numbers -->
   <section class="section">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">Our edge</div><h2>Four reasons founders choose us.</h2></div>
+      <div class="sec-head"><div class="eyebrow">{t("Our edge", "我们的优势")}</div><h2>{t("Four reasons founders choose us.", "创业者选择我们的四个理由")}</h2></div>
       <div class="grid g4">
         {edges.map((e) => (
           <div class="card reveal"><span class="icon-box"><Icon name={e.icon} /></span><h3>{e.t}</h3><p>{e.d}</p></div>
@@ -143,9 +195,9 @@ const creds = [
   <section class="section dark">
     <div class="container">
       <div class="sec-head">
-        <div class="eyebrow">Our story</div>
-        <h2>From one motor to products the world can buy.</h2>
-        <p class="lead">We have seen too many good ideas stall halfway. So we spent 17 years building the road from idea to product.</p>
+        <div class="eyebrow">{t("Our story", "发展历程")}</div>
+        <h2>{t("From one motor to products the world can buy.", "从一台电机，到卖向全球的产品。")}</h2>
+        <p class="lead">{t("We have seen too many good ideas stall halfway. So we spent 17 years building the road from idea to product.", "我们见过太多好创意倒在半路，所以花了 17 年，修好这条从想法到产品的路。")}</p>
       </div>
       <div class="timeline">
         {history.map((h) => (
@@ -162,15 +214,17 @@ const creds = [
   <section class="section">
     <div class="container">
       <div class="sec-head">
-        <div class="eyebrow">Our team</div>
-        <h2>Led by engineers, working for founders.</h2>
-        <p class="lead">We know what it is like to face the unknowns of manufacturing. We don’t hand you a quote and wish you luck — we stay with you from the first sketch to the reorder, bringing in the right people at every stage.</p>
-        <p class="muted">Trimotics is the brand of Shenzhen Dingcheng Electric Co., Ltd. (深圳市鼎承电气有限公司), led by <span class="todo">management names &amp; titles</span>.</p>
+        <div class="eyebrow">{t("Our team", "我们的团队")}</div>
+        <h2>{t("Led by engineers, working for founders.", "工程师带队，为创业者服务。")}</h2>
+        <p class="lead">{t("We know what it is like to face the unknowns of manufacturing. We don’t hand you a quote and wish you luck — we stay with you from the first sketch to the reorder, bringing in the right people at every stage.", "我们深知面对制造中的种种未知是什么感受。我们不会报个价就让您自求多福，而是从第一张草图陪您走到返单，在每个阶段调配合适的人。")}</p>
+        {lang === "zh"
+          ? <p class="muted">鼎承电气（深圳市鼎承电气有限公司），管理团队：<span class="todo">管理层姓名与职务待补充</span>。</p>
+          : <p class="muted">Trimotics is the brand of Shenzhen Dingcheng Electric Co., Ltd., led by <span class="todo">management names &amp; titles</span>.</p>}
       </div>
       <div class="grid g4">
         {people.map((p) => (
           <div class="person reveal">
-            <Placeholder label={p.ph} title="Portrait to shoot" />
+            <Placeholder label={p.ph} title={t("Portrait to shoot", "待拍摄人像")} />
             <h3 set:html={p.n} />
             <div class="role" set:html={p.r} />
             <p set:html={p.d} />
@@ -184,17 +238,17 @@ const creds = [
   <section class="section mist">
     <div class="container">
       <div class="sec-head split">
-        <div><div class="eyebrow">Proof, not promises</div><h2 class="mb-0">Products we have built.</h2></div>
-        <a class="btn btn-line" href="/case-studies/">View all cases <Icon name="arrow" /></a>
+        <div><div class="eyebrow">{t("Proof, not promises", "用案例说话")}</div><h2 class="mb-0">{t("Products we have built.", "我们做过的产品")}</h2></div>
+        <a class="btn btn-line" href={L("/case-studies/")}>{t("View all cases", "查看全部案例")} <Icon name="arrow" /></a>
       </div>
       <div class="grid g3">
         {cases.slice(0, 3).map((c) => (
-          <a class="card hover reveal" href={`/case-studies/#${c.slug}`}>
+          <a class="card hover reveal" href={L(`/case-studies/#${c.slug}`)}>
             {c.img && <div style="position:relative;margin:-8px 0 16px"><img src={c.img} alt={c.title} loading="lazy" style="border-radius:10px;aspect-ratio:16/10;object-fit:cover;width:100%" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div>}
             <span class="badge grey">{c.sector}</span>
             <h3>{c.title}</h3>
             <p>{c.challenge}</p>
-            {c.approved ? <p class="muted" style="font-size:.88rem">{c.outcome}</p> : <p class="muted" style="font-size:.88rem">Results: <span class="todo">published after client approval</span></p>}
+            {c.approved ? <p class="muted" style="font-size:.88rem">{c.outcome}</p> : <p class="muted" style="font-size:.88rem">{t("Results:", "成果：")} <span class="todo">{t("published after client approval", "经客户同意后公布")}</span></p>}
           </a>
         ))}
       </div>
@@ -204,7 +258,7 @@ const creds = [
   <!-- 7. Credentials (Morpho: press & partners) -->
   <section class="section">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">Credentials</div><h2>Certificates, patents and recognition.</h2><p class="lead">Documents we can send you today.</p></div>
+      <div class="sec-head"><div class="eyebrow">{t("Credentials", "资质认证")}</div><h2>{t("Certificates, patents and recognition.", "证书、专利与荣誉")}</h2><p class="lead">{t("Documents we can send you today.", "以下文件，今天就可以发给您。")}</p></div>
       <div class="grid g4">
         {creds.map((c) => (
           <div class="card reveal"><span class="icon-box"><Icon name={c.icon} /></span><h3 set:html={c.t} /><p set:html={c.d} /></div>
@@ -213,7 +267,7 @@ const creds = [
     </div>
   </section>
 
-  <CtaBand title="Every good idea" soft="deserves to be built." text="We’ll be your engineering and manufacturing team on the ground in Shenzhen. Tell us what you are building — you can ask for an NDA before you share any details." />
+  <CtaBand lang={lang} title={t("Every good idea", "每一个好想法，")} soft={t("deserves to be built.", "都值得被做出来。")} text={t("We’ll be your engineering and manufacturing team on the ground in Shenzhen. Tell us what you are building — you can ask for an NDA before you share any details.", "我们就是您在深圳的工程与制造团队。告诉我们您要做的产品；分享细节前，可以先签保密协议。")} />
 </Base>
 
 <style>

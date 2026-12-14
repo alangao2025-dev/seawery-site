@@ -4,49 +4,54 @@ import Icon from "../components/Icon.astro";
 import Rings from "../components/Rings.astro";
 import Placeholder from "../components/Placeholder.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { cases, steps } from "../data";
+import { getCases, getSteps } from "../data";
+import { i18n, type Lang } from "../i18n";
+const { lang = "en" } = Astro.props as { lang?: Lang };
+const { t, L } = i18n(lang);
+const cases = getCases(lang);
+const steps = getSteps(lang);
 
 const services = [
-  { icon: "ruler", t: "Design for Manufacturability", d: "Motor, drive, control and structure validated together <b>before tooling</b> — so the design runs, and can be built in volume.", href: "/solutions/dfm/" },
-  { icon: "flask", t: "Prototyping & Tooling", d: "Motor sample, drive board and a working whole-machine prototype in <b>about two months</b>; precision molds with our partner mold makers.", href: "/solutions/prototyping-tooling/" },
-  { icon: "factory", t: "Mass Production", d: "Motors built in-house, final assembly in <b>our own factory</b>, part-level QC and full traceability — under your brand.", href: "/solutions/mass-production/" },
-  { icon: "motor", t: "Components", d: "Joint modules, servo, disc spindle and stepper motors, drives and gear pumps. <b>Single units available.</b> Prices on request.", href: "/components/" },
+  { icon: "ruler", t: t("Design for Manufacturability", "可制造性设计"), d: t("Motor, drive, control and structure validated together <b>before tooling</b> — so the design runs, and can be built in volume.", "电机、驱动、控制和结构在<b>开模之前</b>一起验证——设计能转起来，也能批量做出来。"), href: L("/solutions/dfm/") },
+  { icon: "flask", t: t("Prototyping & Tooling", "样机与模具"), d: t("Motor sample, drive board and a working whole-machine prototype in <b>about two months</b>; precision molds with our partner mold makers.", "电机样品、驱动板和可运行的整机样机，<b>约两个月</b>完成；精密模具由合作模具厂配合开制。"), href: L("/solutions/prototyping-tooling/") },
+  { icon: "factory", t: t("Mass Production", "批量生产"), d: t("Motors built in-house, final assembly in <b>our own factory</b>, part-level QC and full traceability — under your brand.", "电机自产，总装在<b>自有工厂</b>完成，零件级质检、全程可追溯——贴您的品牌。"), href: L("/solutions/mass-production/") },
+  { icon: "motor", t: t("Components", "核心部件"), d: t("Joint modules, servo, disc spindle and stepper motors, drives and gear pumps. <b>Single units available.</b> Prices on request.", "关节模组、伺服电机、盘式主轴电机、步进电机、驱动器和齿轮泵。<b>支持单件采购。</b>价格请询。"), href: L("/components/") },
 ];
 ---
-<Base active="home">
+<Base active="home" lang={lang} title={t("Trimotics | Mechatronics Product Development & Manufacturing", "鼎承电气 | 机电一体化产品开发与制造")} description={t("Trimotics is an electromechanical product development and manufacturing partner in Shenzhen. Motors, drives, control and mechanics under one roof — from idea to working product.", "鼎承电气深耕电机 17 年，由同一支工程团队统筹电机、驱动、控制和机械结构，通常约两个月做出可运行的样机，随后直接推进量产。从创意，到能用的产品。")}>
   <!-- HERO -->
   <section class="hero">
     <div class="container hero-grid">
       <div style="position:relative;z-index:2">
-        <div class="eyebrow">Electromechanical product development &amp; manufacturing</div>
-        <h1>From idea to<br /><span class="accent">working product.</span></h1>
-        <p class="lead">Trimotics builds on 17 years of motor manufacturing in Shenzhen. Our engineers handle motors, drives, control and mechanics under one roof — and typically turn an idea into a working prototype in about two months, then build it in volume.</p>
+        <div class="eyebrow">{t("Electromechanical product development & manufacturing", "机电一体化产品开发与制造")}</div>
+        {lang === "zh" ? <h1>从创意，<br /><span class="accent">到能用的产品。</span></h1> : <h1>From idea to<br /><span class="accent">working product.</span></h1>}
+        <p class="lead">{t("Trimotics builds on 17 years of motor manufacturing in Shenzhen. Our engineers handle motors, drives, control and mechanics under one roof — and typically turn an idea into a working prototype in about two months, then build it in volume.", "鼎承电气在深圳深耕电机 17 年。由同一支工程团队统筹电机、驱动、控制和机械结构，通常约两个月就能把创意变成可运行的样机，随后直接推进量产。")}</p>
         <div class="btn-row">
-          <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
-          <a class="btn btn-line on-dark" href="/process/">See the whole process</a>
+          <a class="btn btn-red" href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")} <Icon name="arrow" /></a>
+          <a class="btn btn-line on-dark" href={L("/process/")}>{t("See the whole process", "查看完整流程")}</a>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-shape">
           <Rings class="motor-svg" />
-          <img class="hero-photo" src="/motor/motor-test-bench.webp" alt="Servo motor on the Trimotics dynamometer test bench" />
-          <span class="img-tag" style="left:30%">Trimotics lab · motor test bench</span>
+          <img class="hero-photo" src="/motor/motor-test-bench.webp" alt={t("Servo motor on the Trimotics dynamometer test bench", "鼎承实验室测功机台架上的伺服电机")} />
+          <span class="img-tag" style="left:30%">{t("Trimotics lab · motor test bench", "鼎承实验室 · 电机测试台")}</span>
         </div>
       </div>
     </div>
     <div class="hero-cut"></div>
-    <div class="hero-scroll">Scroll<i></i></div>
+    <div class="hero-scroll">{t("Scroll", "向下")}<i></i></div>
   </section>
 
   <!-- STATS -->
   <section class="section">
     <div class="container">
-      <p class="big-line reveal">Motors, drives, control and mechanics. <span class="soft">One team is responsible for the whole machine — not ten suppliers who each own a part.</span></p>
+      <p class="big-line reveal">{t("Motors, drives, control and mechanics.", "电机、驱动、控制、机械结构。")} <span class="soft">{t("One team is responsible for the whole machine — not ten suppliers who each own a part.", "一支团队对整机负责——而不是十家供应商各管一块。")}</span></p>
       <div class="stats reveal">
-        <div class="stat"><div class="num">17<small>yrs</small></div><p>of motor manufacturing in Shenzhen</p></div>
-        <div class="stat"><div class="num">~2<small>months</small></div><p>typical time from brief to a working prototype</p></div>
-        <div class="stat"><div class="num">1<small>week</small></div><p>feasibility review: concept, selection, timeline, cost range</p></div>
-        <div class="stat"><div class="num">1<small>contract</small></div><p>for motors, drives, control and mechanics</p></div>
+        <div class="stat"><div class="num">17<small>{t("yrs", "年")}</small></div><p>{t("of motor manufacturing in Shenzhen", "深圳电机制造经验")}</p></div>
+        <div class="stat"><div class="num">~2<small>{t("months", "个月")}</small></div><p>{t("typical time from brief to a working prototype", "从需求到可运行样机的典型周期")}</p></div>
+        <div class="stat"><div class="num">1<small>{t("week", "周")}</small></div><p>{t("feasibility review: concept, selection, timeline, cost range", "完成可行性评估：方案、选型、周期、成本区间")}</p></div>
+        <div class="stat"><div class="num">1<small>{t("contract", "份合同")}</small></div><p>{t("for motors, drives, control and mechanics", "涵盖电机、驱动、控制和机械结构")}</p></div>
       </div>
     </div>
   </section>
@@ -55,11 +60,11 @@ const services = [
   <section>
     <div class="container">
       <div class="strip reveal">
-        <span class="lbl">Built for</span>
-        <span class="item">Hardware founders</span>
-        <span class="item">Small &amp; mid-size brands</span>
-        <span class="item">Robotics teams</span>
-        <span class="item">Equipment &amp; machine builders</span>
+        <span class="lbl">{t("Built for", "服务对象")}</span>
+        <span class="item">{t("Hardware founders", "硬件创业者")}</span>
+        <span class="item">{t("Small & mid-size brands", "中小品牌")}</span>
+        <span class="item">{t("Robotics teams", "机器人团队")}</span>
+        <span class="item">{t("Equipment & machine builders", "设备与整机厂商")}</span>
       </div>
     </div>
   </section>
@@ -69,29 +74,29 @@ const services = [
     <div class="container cases">
       <div class="sec-head split">
         <div>
-          <div class="eyebrow">Case Library</div>
-          <h2 class="mb-0">Products we have built.</h2>
+          <div class="eyebrow">{t("Case Library", "案例库")}</div>
+          <h2 class="mb-0">{t("Products we have built.", "我们做出来的产品。")}</h2>
         </div>
         <div class="slider-ctrl">
-          <button type="button" data-dir="-1" aria-label="Previous case"><Icon name="left" /></button>
-          <button type="button" data-dir="1" aria-label="Next case"><Icon name="arrow" /></button>
+          <button type="button" data-dir="-1" aria-label={t("Previous case", "上一个案例")}><Icon name="left" /></button>
+          <button type="button" data-dir="1" aria-label={t("Next case", "下一个案例")}><Icon name="arrow" /></button>
         </div>
       </div>
       <div class="case-track" id="caseTrack">
         {cases.map((c, i) => (
           <article class="case">
-            {c.img ? <div class="case-imgwrap"><img class="case-img" src={c.img} alt={c.title} loading="lazy" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div> : <Placeholder title="Case photo · after approval" label={c.photo} />}
+            {c.img ? <div class="case-imgwrap"><img class="case-img" src={c.img} alt={c.title} loading="lazy" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div> : <Placeholder title={t("Case photo · after approval", "案例照片 · 待客户许可后公开")} label={c.photo} />}
             <div class="case-body">
               <span class="tag">{String(i + 1).padStart(2, "0")} · {c.sector}</span>
               <h3>{c.title}</h3>
               <dl>
-                <div><dt>Challenge</dt><dd>{c.challenge}</dd></div>
-                <div><dt>Solution</dt><dd set:html={c.solution} /></div>
-                <div><dt>Outcome</dt><dd>{c.outcome}</dd></div>
+                <div><dt>{t("Challenge", "挑战")}</dt><dd>{c.challenge}</dd></div>
+                <div><dt>{t("Solution", "方案")}</dt><dd set:html={c.solution} /></div>
+                <div><dt>{t("Outcome", "结果")}</dt><dd>{c.outcome}</dd></div>
               </dl>
               <div class="case-foot">
-                {c.approved ? <span class="badge red">Published with client approval</span> : <span class="badge">Pending client approval</span>}
-                <a class="link-arrow" href={`/case-studies/#${c.slug}`}>{c.approved ? "Full case & video" : "All cases"} <Icon name="arrow" /></a>
+                {c.approved ? <span class="badge red">{t("Published with client approval", "经客户许可公开")}</span> : <span class="badge">{t("Pending client approval", "待客户许可")}</span>}
+                <a class="link-arrow" href={L(`/case-studies/#${c.slug}`)}>{c.approved ? t("Full case & video", "完整案例与视频") : t("All cases", "全部案例")} <Icon name="arrow" /></a>
               </div>
             </div>
           </article>
@@ -104,9 +109,9 @@ const services = [
   <section class="section mist">
     <div class="container">
       <div class="sec-head">
-        <div class="eyebrow">What we do</div>
-        <h2>One team, from the first sketch to the shipping carton.</h2>
-        <p class="lead">Most hardware delays happen between suppliers. We keep the motor, the electronics and the mechanics in one engineering team and one factory network in the Pearl River Delta.</p>
+        <div class="eyebrow">{t("What we do", "我们做什么")}</div>
+        <h2>{t("One team, from the first sketch to the shipping carton.", "从第一张草图到出货纸箱，一支团队到底。")}</h2>
+        <p class="lead">{t("Most hardware delays happen between suppliers. We keep the motor, the electronics and the mechanics in one engineering team and one factory network in the Pearl River Delta.", "硬件项目的延误，大多发生在供应商之间。我们把电机、电子和机械放在同一支工程团队、同一个珠三角工厂网络里完成。")}</p>
       </div>
       <div class="grid g4">
         {services.map((s) => (
@@ -114,7 +119,7 @@ const services = [
             <span class="icon-box"><Icon name={s.icon} /></span>
             <h3>{s.t}</h3>
             <p set:html={s.d} />
-            <span class="link-arrow">Learn more <Icon name="arrow" /></span>
+            <span class="link-arrow">{t("Learn more", "了解更多")} <Icon name="arrow" /></span>
           </a>
         ))}
       </div>
@@ -126,10 +131,10 @@ const services = [
     <div class="container">
       <div class="sec-head split">
         <div>
-          <div class="eyebrow">How we do it</div>
-          <h2 class="mb-0">Six stages. Every step in writing.</h2>
+          <div class="eyebrow">{t("How we do it", "我们怎么做")}</div>
+          <h2 class="mb-0">{t("Six stages. Every step in writing.", "六个阶段，每一步都白纸黑字。")}</h2>
         </div>
-        <a class="btn btn-line" href="/process/">Explore the full process <Icon name="arrow" /></a>
+        <a class="btn btn-line" href={L("/process/")}>{t("Explore the full process", "查看完整流程")} <Icon name="arrow" /></a>
       </div>
       <div class="process reveal">
         {steps.map((s, i) => (
@@ -148,18 +153,18 @@ const services = [
   <section class="section dark">
     <div class="container">
       <div class="sec-head">
-        <div class="eyebrow">Why Trimotics</div>
-        <h2>We make the motor. <span style="color:var(--steel-light)">And everything around it.</span></h2>
-        <p class="lead">Two common ways to build electromechanical products — and where we are different.</p>
+        <div class="eyebrow">{t("Why Trimotics", "为什么选择鼎承")}</div>
+        <h2>{t("We make the motor.", "我们做电机，")} <span style="color:var(--steel-light)">{t("And everything around it.", "也做电机周围的一切。")}</span></h2>
+        <p class="lead">{t("Two common ways to build electromechanical products — and where we are different.", "做机电产品，常见有两种合作方式——以及我们的不同之处。")}</p>
       </div>
       <div class="table-wrap reveal" style="border-color:#333A42">
         <table class="cmp">
-          <thead><tr><th></th><th>Motor-only suppliers</th><th>Design studios</th><th class="us">Trimotics</th></tr></thead>
+          <thead><tr><th></th><th>{t("Motor-only suppliers", "只做电机的供应商")}</th><th>{t("Design studios", "设计公司")}</th><th class="us">{t("Trimotics", "鼎承电气")}</th></tr></thead>
           <tbody>
-            <tr><th>Scope</th><td>Deliver the motor; making the machine work is your job</td><td>Deliver drawings and a prototype; production needs another factory</td><td class="us">Motor, drive, control and mechanics — responsible for the working machine</td></tr>
-            <tr><th>Speed</th><td>Fast for parts, but you integrate several vendors</td><td>Longer design cycles; prototypes often outsourced</td><td class="us">Typically about two months to a working prototype; testing in Shenzhen</td></tr>
-            <tr><th>Cost clarity</th><td>Low part price; integration cost lands on you</td><td>Design fee, then production cost quoted separately</td><td class="us">One contract; development fee, unit price, freight and duties listed separately</td></tr>
-            <tr><th>Motor know-how</th><td>Strong</td><td>Usually buys motors in</td><td class="us">17 years of motor manufacturing; full-copper windings on export units</td></tr>
+            <tr><th>{t("Scope", "交付范围")}</th><td>{t("Deliver the motor; making the machine work is your job", "只交电机；整机能不能转，要您自己解决")}</td><td>{t("Deliver drawings and a prototype; production needs another factory", "交图纸和样机；量产还得另找工厂")}</td><td class="us">{t("Motor, drive, control and mechanics — responsible for the working machine", "电机、驱动、控制和机械结构——对能运行的整机负责")}</td></tr>
+            <tr><th>{t("Speed", "速度")}</th><td>{t("Fast for parts, but you integrate several vendors", "零件交付快，但多家供应商要您自己整合")}</td><td>{t("Longer design cycles; prototypes often outsourced", "设计周期较长；样机常常外包")}</td><td class="us">{t("Typically about two months to a working prototype; testing in Shenzhen", "通常约两个月做出可运行样机；测试在深圳完成")}</td></tr>
+            <tr><th>{t("Cost clarity", "成本透明度")}</th><td>{t("Low part price; integration cost lands on you", "零件单价低；整合成本由您承担")}</td><td>{t("Design fee, then production cost quoted separately", "先收设计费，生产成本另行报价")}</td><td class="us">{t("One contract; development fee, unit price, freight and duties listed separately", "一份合同；开发费、单价、运费和关税分项列明")}</td></tr>
+            <tr><th>{t("Motor know-how", "电机能力")}</th><td>{t("Strong", "强")}</td><td>{t("Usually buys motors in", "电机通常外购")}</td><td class="us">{t("17 years of motor manufacturing; full-copper windings on export units", "17 年电机制造经验；出口产品采用全铜绕组")}</td></tr>
           </tbody>
         </table>
       </div>
@@ -170,21 +175,21 @@ const services = [
   <section class="section">
     <div class="container split top">
       <div>
-        <div class="eyebrow">Working with us</div>
-        <h2>What you can hold us to.</h2>
-        <p class="lead">Hardware founders tell us the same worries: delays, surprise costs, and someone copying their design. These are the things we put in writing.</p>
-        <a class="btn btn-red" href="/contact/">Start with a 1-week review <Icon name="arrow" /></a>
+        <div class="eyebrow">{t("Working with us", "与我们合作")}</div>
+        <h2>{t("What you can hold us to.", "我们写进合同的承诺。")}</h2>
+        <p class="lead">{t("Hardware founders tell us the same worries: delays, surprise costs, and someone copying their design. These are the things we put in writing.", "硬件创业者的顾虑大多相同：延期、意外费用、设计被抄。下面这些，我们都会白纸黑字写下来。")}</p>
+        <a class="btn btn-red" href={L("/contact/")}>{t("Start with a 1-week review", "从 1 周可行性评估开始")} <Icon name="arrow" /></a>
       </div>
       <div>
-        <div class="commit reveal"><span class="icon-box"><Icon name="shield" /></span><div><h3>NDA first. Your IP stays yours.</h3><p>Sign an NDA before you share details. The development contract states that the design, drawings and tooling ownership belong to you.</p></div></div>
-        <div class="commit reveal"><span class="icon-box"><Icon name="coins" /></span><div><h3>Pay by milestones</h3><p>Development fees are split into milestones — typically 30 / 40 / 30 — so you pay as you see progress.</p></div></div>
-        <div class="commit reveal"><span class="icon-box"><Icon name="doc" /></span><div><h3>Itemized quotes</h3><p>Development fee, unit price, freight and duties are listed line by line. No prices hidden in a bundle.</p></div></div>
-        <div class="commit reveal"><span class="icon-box"><Icon name="chat" /></span><div><h3>Straight answers</h3><p>Progress call every two weeks. If something can’t be done, or a risk appears, we say so early.</p></div></div>
+        <div class="commit reveal"><span class="icon-box"><Icon name="shield" /></span><div><h3>{t("NDA first. Your IP stays yours.", "先签 NDA，知识产权归您。")}</h3><p>{t("Sign an NDA before you share details. The development contract states that the design, drawings and tooling ownership belong to you.", "分享细节前先签保密协议。开发合同明确约定：设计、图纸和模具所有权归您。")}</p></div></div>
+        <div class="commit reveal"><span class="icon-box"><Icon name="coins" /></span><div><h3>{t("Pay by milestones", "按里程碑付款")}</h3><p>{t("Development fees are split into milestones — typically 30 / 40 / 30 — so you pay as you see progress.", "开发费按里程碑分期支付，通常为 30 / 40 / 30——看到进展再付款。")}</p></div></div>
+        <div class="commit reveal"><span class="icon-box"><Icon name="doc" /></span><div><h3>{t("Itemized quotes", "分项报价")}</h3><p>{t("Development fee, unit price, freight and duties are listed line by line. No prices hidden in a bundle.", "开发费、单价、运费和关税逐项列明，不打包藏价。")}</p></div></div>
+        <div class="commit reveal"><span class="icon-box"><Icon name="chat" /></span><div><h3>{t("Straight answers", "有话直说")}</h3><p>{t("Progress call every two weeks. If something can’t be done, or a risk appears, we say so early.", "每两周一次进度会议。做不到的事、出现的风险，我们会尽早告诉您。")}</p></div></div>
       </div>
     </div>
   </section>
 
-  <CtaBand title="You bring the dream." soft="We make it turn." text="Your product doesn’t need ten suppliers — it needs one team that makes it work. Tell us what you are building; we usually reply within one working day, and you can ask for an NDA first." />
+  <CtaBand lang={lang} title={t("You bring the dream.", "您负责梦想，")} soft={t("We make it turn.", "我们负责让它转起来。")} text={t("Your product doesn’t need ten suppliers — it needs one team that makes it work. Tell us what you are building; we usually reply within one working day, and you can ask for an NDA first.", "您的产品不需要十家供应商，只需要一个能把它做成的团队。告诉我们您要做的产品；我们通常一个工作日内回复，也可以先签保密协议。")} />
 
   <script is:inline>
     (function () {

@@ -2,8 +2,9 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 ---
-<Base title="Page not found — Trimotics">
-  <PageHero crumb="404" eyebrow="404" title="This page doesn’t exist." lead="But your product could. Head back home or tell us what you are building.">
-    <div class="btn-row" style="margin-top:32px"><a class="btn btn-red" href="/">Back to home</a><a class="btn btn-line on-dark" href="/contact/">Contact</a></div>
+<Base lang="en" title="Page not found · 页面不存在 — Trimotics">
+  <PageHero lang="en" crumb="404" eyebrow="404" title="This page doesn’t exist.<br /><span class='accent'>页面不存在。</span>" lead="But your product could. Head back home or tell us what you are building.">
+    <p class="lead" lang="zh-CN" style="margin-top:12px">但您的产品可以存在。返回首页，或告诉我们您想做的产品。</p>
+    <div class="btn-row" style="margin-top:32px"><a class="btn btn-red" href="/">Back to home</a><a class="btn btn-line on-dark" href="/zh/">返回中文首页</a></div>
   </PageHero>
 </Base>

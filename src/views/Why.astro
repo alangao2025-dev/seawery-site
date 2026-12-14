@@ -3,45 +3,69 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { steps } from "../data";
+import { getSteps } from "../data";
+import { i18n, type Lang } from "../i18n";
+
+const { lang = "en" } = Astro.props as { lang?: Lang };
+const { t, L } = i18n(lang);
+const steps = getSteps(lang);
 
 // Source: "About - Why海布里.docx" (client-approved Chinese copy)
-const fails = [
+const fails = t([
   { t: "Not designed for production", d: "The prototype runs, but in volume the yield is low and the cost is high — so it’s back to the drawing board." },
   { t: "Endless rework", d: "Motor, electronics and structure are designed separately. The interfaces don’t match, and every change means a new round of samples." },
   { t: "A scattered supply chain", d: "Several suppliers each own one piece. Communication is costly, and when something goes wrong, everyone blames someone else." },
   { t: "Cost overruns", d: "Tooling, sampling and revision costs keep rising, and every layer adds its markup until the margin is gone." },
   { t: "IP leaks", d: "Drawings pass through many outside suppliers. Copies may appear before your product even launches." },
   { t: "Launch keeps slipping", d: "Delay follows delay, cash runs out, and the market window closes." },
-];
+], [
+  { t: "设计没有考虑量产", d: "样机能跑，量产时却良率低、成本高，只能推倒重来。" },
+  { t: "反复返工", d: "电机、电子、结构分开设计，接口对不上，改一次就要重新打样。" },
+  { t: "供应链分散", d: "多家供应商各管一段，沟通成本高，出了问题互相推诿。" },
+  { t: "成本超支", d: "开模、打样、改版费用不断增加，层层加价吃掉利润。" },
+  { t: "知识产权外泄", d: "图纸经过多家外部供应商，产品还没上市，仿品可能已经出现。" },
+  { t: "上市时间一拖再拖", d: "项目一再延期，资金耗尽，市场窗口也错过了。" },
+]);
 
-const edges = [
+const edges = t([
   { icon: "flask", t: "Prototypes built to production standard", d: "A manufacturability review starts on day one. Prototypes use production processes and materials, so the performance you test is the performance you ship." },
   { icon: "team", t: "One team, done right the first time", d: "Motor, drive, control and mechanics are designed together by one team, so problems are solved on the drawing." },
   { icon: "chat", t: "One point of contact, start to finish", d: "Our supplier network, built over 17 years, becomes your supply chain. From prototype to volume, you talk to one team: ours." },
   { icon: "coins", t: "Fewer links, clear costs", d: "No layers of subcontracting and no endless revisions. The cost structure is clear from the start, so you know your unit price before volume." },
   { icon: "shield", t: "Core technology stays in-house", d: "Core work is done inside Trimotics, drawings don’t pass from hand to hand, and we sign an NDA to protect your design." },
   { icon: "clock", t: "Samples in days", d: "We make the core parts ourselves and supporting parts are sampled in days. Every milestone has a date, and a working prototype typically takes about two months." },
-];
+], [
+  { icon: "flask", t: "样机按量产标准来做", d: "立项时就做可制造性评审，样机采用量产工艺和量产物料，测出来的性能就是量产后的性能。" },
+  { icon: "team", t: "一支团队，一次做对", d: "电机、驱动、控制和机械结构由同一支团队协同设计，问题在图纸阶段就解决。" },
+  { icon: "chat", t: "一个窗口，负责到底", d: "17 年积累的供应商网络就是您的供应链，从样机到量产，您只需要和我们一个团队沟通。" },
+  { icon: "coins", t: "环节更少，成本透明", d: "省去层层转包和反复改版，项目一开始就明确成本结构，量产单价心中有数。" },
+  { icon: "shield", t: "核心技术不出门", d: "核心环节在鼎承内部完成，图纸不经多方转手，并签署保密协议，保护您的设计。" },
+  { icon: "clock", t: "打样以天计算", d: "核心部件自己做，配套件打样以天计算，每个节点都有明确时间，一般约两个月交付可运行的样机。" },
+]);
 
-const faq = [
+const faq = t([
   { q: "I only have an idea, no drawings. Can we work together?", a: "Yes. Many clients start with just a sketch or a written description. We talk through your needs, assess feasibility, then issue a development proposal with milestones and start from the design." },
   { q: "How long does a prototype take?", a: "A working prototype typically takes about two months, depending on product complexity, how complete your files are, and how fast feedback comes back. At kick-off we give you a timeline for every milestone." },
   { q: "What’s your minimum order quantity?", a: "We support everything from small pilot runs to volume production; the exact minimum depends on the product and process. If you want to test the market first, you can start with a small pilot run." },
   { q: "Do you outsource the work?", a: "No. The core motor, drive, control and structural design is all done by Trimotics. Supporting processes go to audited, long-term partner factories, and we control their quality and delivery — from start to finish, we are the ones responsible to you." },
-];
+], [
+  { q: "我只有一个想法，没有图纸，可以合作吗？", a: "可以。很多客户一开始只有草图或文字描述。我们会先和您沟通需求，评估可行性，再出具带里程碑的开发方案，从设计开始帮您做起。" },
+  { q: "做出一台样机要多久？", a: "一般约两个月就能交付可运行的样机，具体取决于产品复杂度、资料是否齐全，以及确认反馈的速度。启动阶段我们会给出每个节点的时间表。" },
+  { q: "最小起订量是多少？", a: "我们支持从小批量试产到大批量生产，具体起订量根据产品和工艺确定。如果您需要先测试市场，可以先做小批量试产。" },
+  { q: "你们是外包的吗？", a: "不是。核心的电机、驱动、控制和结构设计都由鼎承自己完成，配套工序交给经过审核的长期合作工厂，品质和交期由我们统一把控，从头到尾都是我们对您负责。" },
+]);
 ---
-<Base title="Why Trimotics — Electromechanical Product Development" description="Rework, design leaks and lost margin are the three biggest traps in hardware. Why founders build their electromechanical products with Trimotics." active="about">
-  <PageHero crumb="About / Why Trimotics" eyebrow="About Trimotics" title="Why <span class='accent'>Trimotics?</span>" lead="Rework, design leaks and lost margin are the three biggest traps in hardware projects. At Trimotics, one team covers motor, drive, control and structure, and solves problems at the design stage. Core technology doesn’t pass through many hands, so your design is safer; fewer links keep costs clear and under control. We deliver products that lead their market — not another failed prototype.">
+<Base lang={lang} title={t("Why Trimotics — Electromechanical Product Development", "为什么选择鼎承电气 — 机电一体化产品开发")} description={t("Rework, design leaks and lost margin are the three biggest traps in hardware. Why founders build their electromechanical products with Trimotics.", "返工、设计外泄、利润流失，是硬件项目最常见的三大陷阱。为什么创业者选择与鼎承电气一起开发机电产品。")} active="about">
+  <PageHero lang={lang} crumb={t("About / Why Trimotics", "关于我们 / 为什么选择鼎承")} eyebrow={t("About Trimotics", "关于鼎承电气")} title={t("Why <span class='accent'>Trimotics?</span>", "为什么是<span class='accent'>鼎承？</span>")} lead={t("Rework, design leaks and lost margin are the three biggest traps in hardware projects. At Trimotics, one team covers motor, drive, control and structure, and solves problems at the design stage. Core technology doesn’t pass through many hands, so your design is safer; fewer links keep costs clear and under control. We deliver products that lead their market — not another failed prototype.", "返工、设计外泄、利润流失，是硬件项目最常见的三大陷阱。鼎承电气由一支团队贯通电机、驱动、控制与结构，在设计阶段就把问题解决掉；核心技术不经多方转手，设计更安全；环节更少，成本也更透明可控。我们交付的是能领跑市场的产品，而非一个失败原型。")}>
     <div class="btn-row" style="margin-top:32px">
-      <a class="btn btn-red" href="/contact/">Tell us about your product <Icon name="arrow" /></a>
-      <a class="btn btn-line on-dark" href="#process">Our process</a>
+      <a class="btn btn-red" href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")} <Icon name="arrow" /></a>
+      <a class="btn btn-line on-dark" href="#process">{t("Our process", "合作流程")}</a>
     </div>
   </PageHero>
 
   <section class="section">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">The problem</div><h2>Why do most hardware projects fail?</h2></div>
+      <div class="sec-head"><div class="eyebrow">{t("The problem", "问题所在")}</div><h2>{t("Why do most hardware projects fail?", "为什么大多数硬件项目都会失败？")}</h2></div>
       <div class="grid g3">
         {fails.map((f, i) => (
           <div class="card reveal">
@@ -56,7 +80,7 @@ const faq = [
 
   <section class="section dark">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">Our edge</div><h2>What makes Trimotics different?</h2></div>
+      <div class="sec-head"><div class="eyebrow">{t("Our edge", "我们的优势")}</div><h2>{t("What makes Trimotics different?", "鼎承有什么不同？")}</h2></div>
       <div class="grid g3">
         {edges.map((e) => (
           <div class="card reveal"><span class="icon-box"><Icon name={e.icon} /></span><h3>{e.t}</h3><p>{e.d}</p></div>
@@ -69,10 +93,10 @@ const faq = [
     <div class="container">
       <div class="sec-head split">
         <div>
-          <div class="eyebrow">Our process</div>
-          <h2 class="mb-0">Six stages, from idea to reorder.</h2>
+          <div class="eyebrow">{t("Our process", "合作流程")}</div>
+          <h2 class="mb-0">{t("Six stages, from idea to reorder.", "六个阶段，从想法到返单。")}</h2>
         </div>
-        <a class="btn btn-line" href="/process/">See the whole process <Icon name="arrow" /></a>
+        <a class="btn btn-line" href={L("/process/")}>{t("See the whole process", "查看完整流程")} <Icon name="arrow" /></a>
       </div>
       <div class="process reveal">
         {steps.map((s, i) => (
@@ -85,9 +109,9 @@ const faq = [
   <section class="section mist">
     <div class="container split top">
       <div>
-        <div class="eyebrow">FAQ</div>
-        <h2>Questions clients ask us.</h2>
-        <p class="lead">Still unsure? Ask us directly — an engineer will answer.</p>
+        <div class="eyebrow">{t("FAQ", "常见问题")}</div>
+        <h2>{t("Questions clients ask us.", "客户常见问题")}</h2>
+        <p class="lead">{t("Still unsure? Ask us directly — an engineer will answer.", "还有疑问？直接问我们，由工程师为您解答。")}</p>
       </div>
       <div class="faq">
         {faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
@@ -95,7 +119,7 @@ const faq = [
     </div>
   </section>
 
-  <CtaBand title="Your dream has waited long enough." soft="Now let’s get it turning." text="Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details." />
+  <CtaBand lang={lang} title={t("Your dream has waited long enough.", "您的梦想已经等了很久，")} soft={t("Now let’s get it turning.", "现在，让它转起来吧。")} text={t("Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details.", "告诉我们您要做的产品。我们通常一个工作日内回复；分享细节前，可以先签保密协议。")} />
 </Base>
 
 <style>

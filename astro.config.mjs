@@ -5,5 +5,10 @@ import { SITE } from "./src/site.ts";
 export default defineConfig({
   site: SITE.url,
   build: { format: "directory" },
-  integrations: [sitemap({ filter: (page) => !page.includes("/admin/") && !page.includes("/review/") && !page.includes("/internal/") && !page.includes("/404") })],
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/(admin|review|internal)\//.test(page) && !page.includes("/404"),
+      i18n: { defaultLocale: "en", locales: { en: "en", zh: "zh-CN" } },
+    }),
+  ],
 });

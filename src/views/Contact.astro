@@ -3,104 +3,129 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
 import { SITE } from "../site";
+import { i18n, type Lang } from "../i18n";
+const { lang = "en" } = Astro.props as { lang?: Lang };
+const { t, L } = i18n(lang);
+const sel = t("Select…", "请选择…");
+const msg = t({
+  invalid: "Please fill in questions 1–4 with a valid email, and agree to the privacy notice.",
+  ok: "<b>Thank you — your brief has been received.</b> An engineer will reply within about one working day.",
+  nda: " We’ll send the NDA first.",
+  e422: null,
+  e429: null,
+  error: "Something went wrong. Please try again.",
+  network: "Network error. Please try again, or contact us by email.",
+}, {
+  invalid: "请填写第 1–4 项（含有效邮箱），并勾选同意隐私声明。",
+  ok: "<b>已收到您的需求，谢谢！</b>工程师通常会在一个工作日内回复。",
+  nda: " 我们会先发送保密协议。",
+  e422: "请检查标红的字段。",
+  e429: "提交过于频繁，请几分钟后再试，或直接发邮件给我们。",
+  error: "出错了，请稍后再试，或直接发邮件给我们。",
+  network: "网络错误，请重试，或直接发邮件给我们。",
+});
 ---
-<Base title="Contact Trimotics — Tell us what you are building" description="Send your product brief to Trimotics’ engineers. We reply within about one working day; an NDA is available before you share details." active="contact">
-  <PageHero crumb="Contact" eyebrow="Contact" title="Tell us what you are <span class='accent'>building.</span>" lead="We usually reply within one working day. NDA available before you share details." />
+<Base lang={lang} title={t("Contact Trimotics — Tell us what you are building", "联系鼎承电气 — 告诉我们您要做的产品")} description={t("Send your product brief to Trimotics’ engineers. We reply within about one working day; an NDA is available before you share details.", "把产品需求发给鼎承电气的工程师。我们通常一个工作日内回复；分享细节前，可以先签保密协议。")} active="contact">
+  <PageHero lang={lang} crumb={t("Contact", "联系我们")} eyebrow={t("Contact", "联系我们")} title={t("Tell us what you are <span class='accent'>building.</span>", "告诉我们您要做的<span class='accent'>产品。</span>")} lead={t("We usually reply within one working day. NDA available before you share details.", "我们通常一个工作日内回复；分享细节前，可以先签保密协议。")} />
 
   <section class="section">
     <div class="container split top">
       <form class="form reveal" id="brief" action="/api/brief" method="post" novalidate>
         <div class="field">
-          <label for="f1"><span class="q">1</span> What product is it for?</label>
-          <input id="f1" name="product" required maxlength="500" placeholder="e.g. a ball launcher for coaching clubs" />
+          <label for="f1"><span class="q">1</span> {t("What product is it for?", "用在什么产品上？")}</label>
+          <input id="f1" name="product" required maxlength="500" placeholder={t("e.g. a ball launcher for coaching clubs", "例如：俱乐部训练用的发球机")} />
         </div>
         <div class="field">
-          <label for="f2"><span class="q">2</span> What should the motion part do?</label>
-          <textarea id="f2" name="problem" required maxlength="5000" placeholder="Load, speed, duty cycle, size, environment, budget…"></textarea>
+          <label for="f2"><span class="q">2</span> {t("What should the motion part do?", "运动部件需要实现什么？")}</label>
+          <textarea id="f2" name="problem" required maxlength="5000" placeholder={t("Load, speed, duty cycle, size, environment, budget…", "负载、速度、工作制、尺寸、使用环境、预算…")}></textarea>
         </div>
         <div class="row">
-          <div class="field"><label for="n"><span class="q">3</span> Name</label><input id="n" name="name" required maxlength="120" autocomplete="name" /></div>
-          <div class="field"><label for="e"><span class="q">4</span> Work email</label><input id="e" name="email" type="email" required maxlength="200" autocomplete="email" /></div>
+          <div class="field"><label for="n"><span class="q">3</span> {t("Name", "姓名")}</label><input id="n" name="name" required maxlength="120" autocomplete="name" /></div>
+          <div class="field"><label for="e"><span class="q">4</span> {t("Work email", "工作邮箱")}</label><input id="e" name="email" type="email" required maxlength="200" autocomplete="email" /></div>
         </div>
 
         <details class="more">
-          <summary>Add more details <small>(optional — helps us reply faster)</small></summary>
+          <summary>{t("Add more details", "补充更多信息")} <small>{t("(optional — helps us reply faster)", "（选填，便于我们更快回复）")}</small></summary>
           <div class="row">
-            <div class="field"><label for="c">Company</label><input id="c" name="company" maxlength="200" autocomplete="organization" /></div>
-            <div class="field"><label for="co">Country</label><input id="co" name="country" maxlength="100" autocomplete="country-name" /></div>
+            <div class="field"><label for="c">{t("Company", "公司")}</label><input id="c" name="company" maxlength="200" autocomplete="organization" /></div>
+            <div class="field"><label for="co">{t("Country", "国家/地区")}</label><input id="co" name="country" maxlength="100" autocomplete="country-name" /></div>
           </div>
           <div class="row">
             <div class="field">
-              <label for="f3">Stage</label>
-              <select id="f3" name="stage"><option value="">Select…</option><option>Idea</option><option>Prototype</option><option>Ready for production</option><option>Just need components</option></select>
+              <label for="f3">{t("Stage", "项目阶段")}</label>
+              <select id="f3" name="stage"><option value="">{sel}</option><option value="Idea">{t("Idea", "想法阶段")}</option><option value="Prototype">{t("Prototype", "样机阶段")}</option><option value="Ready for production">{t("Ready for production", "准备量产")}</option><option value="Just need components">{t("Just need components", "只需要零部件")}</option></select>
             </div>
             <div class="field">
-              <label for="f4">Quantity / year</label>
-              <select id="f4" name="qty"><option value="">Select…</option><option>1–10 (samples)</option><option>10–500</option><option>500–5,000</option><option>5,000+</option></select>
+              <label for="f4">{t("Quantity / year", "年需求量")}</label>
+              <select id="f4" name="qty"><option value="">{sel}</option><option value="1–10 (samples)">{t("1–10 (samples)", "1–10（样品）")}</option><option value="10–500">10–500</option><option value="500–5,000">500–5,000</option><option value="5,000+">5,000+</option></select>
             </div>
           </div>
           <div class="row">
             <div class="field">
-              <label for="f5">Target timeline</label>
-              <select id="f5" name="timeline"><option value="">Select…</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Not decided</option></select>
+              <label for="f5">{t("Target timeline", "目标周期")}</label>
+              <select id="f5" name="timeline"><option value="">{sel}</option><option value="Within 3 months">{t("Within 3 months", "3 个月内")}</option><option value="3–6 months">{t("3–6 months", "3–6 个月")}</option><option value="6–12 months">{t("6–12 months", "6–12 个月")}</option><option value="Not decided">{t("Not decided", "尚未确定")}</option></select>
             </div>
             <div class="field">
-              <label for="f6">Target market</label>
-              <select id="f6" name="market"><option value="">Select…</option><option>North America</option><option>Europe</option><option>Southeast Asia</option><option>Middle East / Türkiye</option><option>Japan</option><option>Korea</option><option>Other</option></select>
+              <label for="f6">{t("Target market", "目标市场")}</label>
+              <select id="f6" name="market"><option value="">{sel}</option><option value="North America">{t("North America", "北美")}</option><option value="Europe">{t("Europe", "欧洲")}</option><option value="Southeast Asia">{t("Southeast Asia", "东南亚")}</option><option value="Middle East / Türkiye">{t("Middle East / Türkiye", "中东 / 土耳其")}</option><option value="Japan">{t("Japan", "日本")}</option><option value="Korea">{t("Korea", "韩国")}</option><option value="Other">{t("Other", "其他")}</option></select>
             </div>
           </div>
           <div class="field">
-            <label for="f7">Link to drawings or photos</label>
-            <input id="f7" name="files_link" type="url" maxlength="500" placeholder="Google Drive, Dropbox or WeTransfer link" />
-            <div class="hint">Prefer to send files after an NDA? Tick the box below.</div>
+            <label for="f7">{t("Link to drawings or photos", "图纸或照片链接")}</label>
+            <input id="f7" name="files_link" type="url" maxlength="500" placeholder={t("Google Drive, Dropbox or WeTransfer link", "网盘链接（Google Drive、Dropbox、WeTransfer、百度网盘等）")} />
+            <div class="hint">{t("Prefer to send files after an NDA? Tick the box below.", "希望签完保密协议再发文件？请勾选下方选项。")}</div>
           </div>
         </details>
 
         <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
         <input type="hidden" name="source_page" id="srcPage" />
-        <label class="check"><input type="checkbox" name="nda" /> Send me an NDA first</label>
-        <label class="check"><input type="checkbox" name="gdpr" required /> <span>I agree to the <a class="accent" href="/privacy/">privacy notice</a>.</span></label>
-        <button class="btn btn-red" type="submit" id="sendBtn" style="margin-top:10px">Send <Icon name="arrow" /></button>
+        <input type="hidden" name="lang" value={lang} />
+        <label class="check"><input type="checkbox" name="nda" /> {t("Send me an NDA first", "请先发我保密协议")}</label>
+        <label class="check"><input type="checkbox" name="gdpr" required /> <span>{t("I agree to the ", "我已阅读并同意")}<a class="accent" href={L("/privacy/")}>{t("privacy notice", "隐私声明")}</a>{t(".", "。")}</span></label>
+        <button class="btn btn-red" type="submit" id="sendBtn" style="margin-top:10px">{t("Send", "提交")} <Icon name="arrow" /></button>
         <div class="form-note" id="formNote" role="status" aria-live="polite"></div>
       </form>
 
       <div class="reveal">
-        <h2 style="font-size:1.8rem">What happens next</h2>
-        <div class="commit"><span class="icon-box"><Icon name="clock" /></span><div><h3>1 · Reply in about one working day</h3><p>An engineer reads your brief and asks what we need to know.</p></div></div>
-        <div class="commit"><span class="icon-box"><Icon name="chat" /></span><div><h3>2 · Video call</h3><p>30–45 minutes on the product, the motion part and your timeline.</p></div></div>
-        <div class="commit"><span class="icon-box"><Icon name="ruler" /></span><div><h3>3 · Feasibility review in ~1 week</h3><p>Concept, selection, timeline and a cost range — free for qualified projects.</p></div></div>
-        <div class="commit" style="border-bottom:1px solid var(--line)"><span class="icon-box"><Icon name="motor" /></span><div><h3>Only need a part?</h3><p>Yes, we sell single units. Tell us what it goes into and we’ll quote the right motor and drive.</p></div></div>
+        <h2 style="font-size:1.8rem">{t("What happens next", "接下来会怎样")}</h2>
+        <div class="commit"><span class="icon-box"><Icon name="clock" /></span><div><h3>{t("1 · Reply in about one working day", "1 · 约一个工作日内回复")}</h3><p>{t("An engineer reads your brief and asks what we need to know.", "工程师阅读您的需求，并就关键信息向您确认。")}</p></div></div>
+        <div class="commit"><span class="icon-box"><Icon name="chat" /></span><div><h3>{t("2 · Video call", "2 · 视频会议")}</h3><p>{t("30–45 minutes on the product, the motion part and your timeline.", "30–45 分钟，沟通产品、运动部件和项目周期。")}</p></div></div>
+        <div class="commit"><span class="icon-box"><Icon name="ruler" /></span><div><h3>{t("3 · Feasibility review in ~1 week", "3 · 约 1 周完成可行性评估")}</h3><p>{t("Concept, selection, timeline and a cost range — free for qualified projects.", "方案构想、选型、周期和成本区间——符合条件的项目免费。")}</p></div></div>
+        <div class="commit" style="border-bottom:1px solid var(--line)"><span class="icon-box"><Icon name="motor" /></span><div><h3>{t("Only need a part?", "只需要零部件？")}</h3><p>{t("Yes, we sell single units. Tell us what it goes into and we’ll quote the right motor and drive.", "可以，单件也卖。告诉我们用在什么设备上，我们为您报合适的电机和驱动器。")}</p></div></div>
         <div class="contact-lines">
-          <div><Icon name="mail" /> Email {SITE.email ? <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : <span class="todo">TODO</span>}</div>
-          <div><Icon name="chat" /> WhatsApp {SITE.whatsapp ? <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">+{SITE.whatsapp}</a> : <span class="todo">TODO</span>}</div>
-          <div><Icon name="pin" /> {SITE.address || "Shenzhen, China"} {!SITE.address && <span class="todo">address TODO</span>}</div>
+          <div><Icon name="mail" /> {t("Email", "邮箱")} {SITE.email ? <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : <span class="todo">{t("TODO", "待补充")}</span>}</div>
+          <div><Icon name="chat" /> WhatsApp {SITE.whatsapp ? <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">+{SITE.whatsapp}</a> : <span class="todo">{t("TODO", "待补充")}</span>}</div>
+          <div><Icon name="pin" /> {SITE.address || t("Shenzhen, China", "中国 深圳")} {!SITE.address && <span class="todo">{t("address TODO", "地址待补充")}</span>}</div>
         </div>
       </div>
     </div>
   </section>
 
-  <script is:inline>
+  <script is:inline define:vars={{ msg }}>
     (function () {
       var f = document.getElementById("brief"), n = document.getElementById("formNote"), btn = document.getElementById("sendBtn");
       document.getElementById("srcPage").value = document.referrer ? new URL(document.referrer).pathname : "";
       function say(html, ok) { n.innerHTML = html; n.classList.add("show"); n.classList.toggle("ok", !!ok); n.classList.toggle("err", !ok); }
       f.addEventListener("submit", function (e) {
         e.preventDefault();
-        if (!f.checkValidity()) { say("Please fill in questions 1–4 with a valid email, and agree to the privacy notice."); f.reportValidity(); return; }
+        if (!f.checkValidity()) { say(msg.invalid); f.reportValidity(); return; }
         var data = {};
         new FormData(f).forEach(function (v, k) { if (typeof v === "string") data[k] = v; });
         data.nda = f.nda.checked; data.gdpr = f.gdpr.checked;
         btn.disabled = true; btn.style.opacity = ".6";
         fetch("/api/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
-          .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
           .then(function (res) {
             if (res.j.ok) {
               f.reset();
-              say("<b>Thank you — your brief has been received.</b> An engineer will reply within about one working day." + (data.nda ? " We’ll send the NDA first." : ""), true);
+              say(msg.ok + (data.nda ? msg.nda : ""), true);
               if (window.gtag) window.gtag("event", "generate_lead", { form: "brief" });
-            } else { say(res.j.error || "Something went wrong. Please try again."); }
+            } else {
+              var m = res.status === 422 ? msg.e422 : res.status === 429 ? msg.e429 : null;
+              say(m || (msg.e422 === null ? res.j.error : null) || msg.error);
+            }
           })
-          .catch(function () { say("Network error. Please try again, or contact us by email."); })
+          .catch(function () { say(msg.network); })
           .finally(function () { btn.disabled = false; btn.style.opacity = ""; });
       });
     })();
