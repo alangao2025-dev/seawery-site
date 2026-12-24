@@ -16,7 +16,7 @@ export const cases: Case[] = [
     approved: true,
     client: "光卓智能 (Guangzhuo Intelligent)",
     challenge: "Large utility-scale solar farms in deserts and the Gobi need panels cleaned without water and without crews — by a 2.6-tonne machine that drives itself between panel rows, adapts to every tilt angle and runs a full shift on battery.",
-    solution: "A 6.6 m gantry robot on four independently steered drive wheels, with a 5 m twin roller brush that follows the panel surface. Drive, steering, brush and tilt-adjustment motion are coordinated by one control system, with remote control, 4G/5G connectivity and fleet dispatch. Ask us which parts of this project Trimotics delivered.",
+    solution: "A 6.6 m gantry robot on four independently steered drive wheels, with a 5 m twin roller brush that follows the panel surface. Drive, steering, brush and tilt-adjustment motion are coordinated by one control system, with remote control, 4G/5G connectivity and fleet dispatch. Trimotics designed and built the whole machine, including the drive, steering, roller-brush and control systems.",
     outcome: "Field-tested on a full panel row: water-free cleaning at 0.3 m/s, 5 h on battery and 12 h+ with the range extender, ≥ 15° climbing and 150 mm obstacle clearance.",
     photo: "Gantry robot cleaning a panel row on the test field",
     img: "/cases/pv-cleaning-robot.webp",
@@ -97,7 +97,7 @@ export const casesZh: Record<string, CaseZh> = {
     region: "中国",
     client: "光卓智能",
     challenge: "沙漠、戈壁中的大型集中式光伏电站，需要不用水、不靠人工清洗光伏板：一台 2.6 吨的设备要在板排之间自主行驶，适应各种倾角，并靠电池跑满一个班次。",
-    solution: "6.6 米宽的龙门式机器人，四轮独立驱动、独立转向，5 米长的双滚刷贴合板面清扫。行走、转向、滚刷和倾角自适应由同一套控制系统协同，支持遥控、4G/5G 联网和集群调度。鼎承在本项目中的具体分工，欢迎向我们了解。",
+    solution: "6.6 米宽的龙门式机器人，四轮独立驱动、独立转向，5 米长的双滚刷贴合板面清扫。行走、转向、滚刷和倾角自适应由同一套控制系统协同，支持遥控、4G/5G 联网和集群调度。整机由鼎承电气设计和制造，包括行走、转向、滚刷和控制系统。",
     outcome: "已在整排光伏板上完成实地测试：无水清洁速度 0.3 m/s，纯电续航 5 小时，增程后 12 小时以上，爬坡 ≥ 15°，越障 150 mm。",
     photo: "龙门机器人在测试场清洁一排光伏板",
     specs: [
