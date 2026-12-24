@@ -1,10 +1,10 @@
 ---
+// Panel used where a client has not yet approved photos.
 import Icon from "./Icon.astro";
-import { langFromPath } from "../i18n";
-const zh = langFromPath(Astro.url.pathname) === "zh";
-const { label, title = zh ? "待拍摄照片" : "Photo to shoot", dark = false, class: cls = "", style = "" } = Astro.props;
+import Rings from "./Rings.astro";
+const { title, class: cls = "", style = "" } = Astro.props;
 ---
-<div class={`ph ${dark ? "dark-ph" : ""} ${cls}`} style={style}>
-  <Icon name="camera" class="ph-icon" />
-  <div class="ph-label"><b><Icon name="camera" />{title}</b>{label}</div>
+<div class={`ph ${cls}`} style={style}>
+  <Rings class="ph-rings" slots={false} />
+  <div class="ph-note"><Icon name="shield" />{title}</div>
 </div>

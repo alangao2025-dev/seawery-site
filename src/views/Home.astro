@@ -5,11 +5,14 @@ import Rings from "../components/Rings.astro";
 import Placeholder from "../components/Placeholder.astro";
 import CtaBand from "../components/CtaBand.astro";
 import { getCases, getSteps } from "../data";
+import { getFamilies } from "../products";
 import { i18n, type Lang } from "../i18n";
 const { lang = "en" } = Astro.props as { lang?: Lang };
 const { t, L } = i18n(lang);
 const cases = getCases(lang);
 const steps = getSteps(lang);
+// Servo first: it is what most motor buyers come for.
+const families = ["lv-servo", "ac-servo", "joints", "disc-spindle", "stepper", "gear-pump"].map((id) => getFamilies(lang).find((f) => f.id === id)!);
 
 const services = [
   { icon: "ruler", t: t("Design for Manufacturability", "可制造性设计"), d: t("Motor, drive, control and structure validated together <b>before tooling</b> — so the design runs, and can be built in volume.", "电机、驱动、控制和结构在<b>开模之前</b>一起验证——设计能转起来，也能批量做出来。"), href: L("/solutions/dfm/") },
@@ -28,7 +31,7 @@ const services = [
         <p class="lead">{t("Trimotics builds on 17 years of motor manufacturing in Shenzhen. Our engineers handle motors, drives, control and mechanics under one roof — and typically turn an idea into a working prototype in about two months, then build it in volume.", "鼎承电气在深圳深耕电机 17 年。由同一支工程团队统筹电机、驱动、控制和机械结构，通常约两个月就能把创意变成可运行的样机，随后直接推进量产。")}</p>
         <div class="btn-row">
           <a class="btn btn-red" href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")} <Icon name="arrow" /></a>
-          <a class="btn btn-line on-dark" href={L("/process/")}>{t("See the whole process", "查看完整流程")}</a>
+          <a class="btn btn-line on-dark" href={L("/components/")}>{t("Browse motors & drives", "查看电机产品")}</a>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -46,7 +49,7 @@ const services = [
   <!-- STATS -->
   <section class="section">
     <div class="container">
-      <p class="big-line reveal">{t("Motors, drives, control and mechanics.", "电机、驱动、控制、机械结构。")} <span class="soft">{t("One team is responsible for the whole machine — not ten suppliers who each own a part.", "一支团队对整机负责——而不是十家供应商各管一块。")}</span></p>
+      <p class="big-line reveal">{t("Motors, drives, control and mechanics.", "电机、驱动、控制、机械结构。")} <span class="soft">{t("One team is responsible for the whole machine — not a non-specialist supplier who goes looking for the real specialists.", "一支团队对整机负责——而不是通过一个不专业供应商去找更专业的供应商。")}</span></p>
       <div class="stats reveal">
         <div class="stat"><div class="num">17<small>{t("yrs", "年")}</small></div><p>{t("of motor manufacturing in Shenzhen", "深圳电机制造经验")}</p></div>
         <div class="stat"><div class="num">~2<small>{t("months", "个月")}</small></div><p>{t("typical time from brief to a working prototype", "从需求到可运行样机的典型周期")}</p></div>
@@ -69,8 +72,30 @@ const services = [
     </div>
   </section>
 
-  <!-- CASES (Morpho: "Ideas we produced") -->
+  <!-- PRODUCTS -->
   <section class="section">
+    <div class="container">
+      <div class="sec-head split">
+        <div>
+          <div class="eyebrow">{t("Motors & components", "电机与零部件")}</div>
+          <h2 class="mb-0">{t("Need the motor first? Start here.", "只需要电机？从这里开始。")}</h2>
+        </div>
+        <a class="btn btn-line" href={L("/components/")}>{t("All specifications", "查看全部参数")} <Icon name="arrow" /></a>
+      </div>
+      <div class="prod-grid">
+        {families.map((f) => (
+          <a class="prod reveal" href={L(`/components/#${f.id}`)}>
+            <div class="prod-img"><img src={f.id === "joints" ? "/products/joint-module-white.webp" : f.img} alt={f.alt} loading="lazy" /></div>
+            <h3>{f.t}</h3>
+            <p>{f.range}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES (Morpho: "Ideas we produced") -->
+  <section class="section" style="padding-top:0">
     <div class="container cases">
       <div class="sec-head split">
         <div>
@@ -85,7 +110,7 @@ const services = [
       <div class="case-track" id="caseTrack">
         {cases.map((c, i) => (
           <article class="case">
-            {c.img ? <div class="case-imgwrap"><img class="case-img" src={c.img} alt={c.title} loading="lazy" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div> : <Placeholder title={t("Case photo · after approval", "案例照片 · 待客户许可后公开")} label={c.photo} />}
+            {c.img ? <div class="case-imgwrap"><img class="case-img" src={c.img} alt={c.title} loading="lazy" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div> : <Placeholder title={t("Photos shown after client approval", "照片经客户许可后公开")} />}
             <div class="case-body">
               <span class="tag">{String(i + 1).padStart(2, "0")} · {c.sector}</span>
               <h3>{c.title}</h3>
@@ -110,7 +135,7 @@ const services = [
     <div class="container">
       <div class="sec-head">
         <div class="eyebrow">{t("What we do", "我们做什么")}</div>
-        <h2>{t("One team, from the first sketch to the shipping carton.", "从第一张草图到出货纸箱，一支团队到底。")}</h2>
+        <h2>{t("One team, from the first sketch to the packed shipment.", "从第一张草图到出货包装，一支团队到底。")}</h2>
         <p class="lead">{t("Most hardware delays happen between suppliers. We keep the motor, the electronics and the mechanics in one engineering team and one factory network in the Pearl River Delta.", "硬件项目的延误，大多发生在供应商之间。我们把电机、电子和机械放在同一支工程团队、同一个珠三角工厂网络里完成。")}</p>
       </div>
       <div class="grid g4">
@@ -161,10 +186,10 @@ const services = [
         <table class="cmp">
           <thead><tr><th></th><th>{t("Motor-only suppliers", "只做电机的供应商")}</th><th>{t("Design studios", "设计公司")}</th><th class="us">{t("Trimotics", "鼎承电气")}</th></tr></thead>
           <tbody>
-            <tr><th>{t("Scope", "交付范围")}</th><td>{t("Deliver the motor; making the machine work is your job", "只交电机；整机能不能转，要您自己解决")}</td><td>{t("Deliver drawings and a prototype; production needs another factory", "交图纸和样机；量产还得另找工厂")}</td><td class="us">{t("Motor, drive, control and mechanics — responsible for the working machine", "电机、驱动、控制和机械结构——对能运行的整机负责")}</td></tr>
-            <tr><th>{t("Speed", "速度")}</th><td>{t("Fast for parts, but you integrate several vendors", "零件交付快，但多家供应商要您自己整合")}</td><td>{t("Longer design cycles; prototypes often outsourced", "设计周期较长；样机常常外包")}</td><td class="us">{t("Typically about two months to a working prototype; testing in Shenzhen", "通常约两个月做出可运行样机；测试在深圳完成")}</td></tr>
-            <tr><th>{t("Cost clarity", "成本透明度")}</th><td>{t("Low part price; integration cost lands on you", "零件单价低；整合成本由您承担")}</td><td>{t("Design fee, then production cost quoted separately", "先收设计费，生产成本另行报价")}</td><td class="us">{t("One contract; development fee, unit price, freight and duties listed separately", "一份合同；开发费、单价、运费和关税分项列明")}</td></tr>
-            <tr><th>{t("Motor know-how", "电机能力")}</th><td>{t("Strong", "强")}</td><td>{t("Usually buys motors in", "电机通常外购")}</td><td class="us">{t("17 years of motor manufacturing; full-copper windings on export units", "17 年电机制造经验；出口产品采用全铜绕组")}</td></tr>
+            <tr><th>{t("Scope", "交付范围")}</th><td data-label={t("Motor-only suppliers", "只做电机的供应商")}>{t("Deliver the motor; making the machine work is your job", "只交电机；整机能不能转，要您自己解决")}</td><td data-label={t("Design studios", "设计公司")}>{t("Deliver drawings and a prototype; production needs another factory", "交图纸和样机；量产还得另找工厂")}</td><td data-label={t("Trimotics", "鼎承电气")} class="us">{t("Motor, drive, control and mechanics — responsible for the working machine", "电机、驱动、控制和机械结构——对能运行的整机负责")}</td></tr>
+            <tr><th>{t("Speed", "速度")}</th><td data-label={t("Motor-only suppliers", "只做电机的供应商")}>{t("Fast for parts, but you integrate several vendors", "零件交付快，但多家供应商要您自己整合")}</td><td data-label={t("Design studios", "设计公司")}>{t("Longer design cycles; prototypes often outsourced", "设计周期较长；样机常常外包")}</td><td data-label={t("Trimotics", "鼎承电气")} class="us">{t("Typically about two months to a working prototype; testing in Shenzhen", "通常约两个月做出可运行样机；测试在深圳完成")}</td></tr>
+            <tr><th>{t("Cost clarity", "成本透明度")}</th><td data-label={t("Motor-only suppliers", "只做电机的供应商")}>{t("Low part price; integration cost lands on you", "零件单价低；整合成本由您承担")}</td><td data-label={t("Design studios", "设计公司")}>{t("Design fee, then production cost quoted separately", "先收设计费，生产成本另行报价")}</td><td data-label={t("Trimotics", "鼎承电气")} class="us">{t("One contract; development fee, unit price, freight and duties listed separately", "一份合同；开发费、单价、运费和关税分项列明")}</td></tr>
+            <tr><th>{t("Motor know-how", "电机能力")}</th><td data-label={t("Motor-only suppliers", "只做电机的供应商")}>{t("Strong", "强")}</td><td data-label={t("Design studios", "设计公司")}>{t("Usually buys motors in", "电机通常外购")}</td><td data-label={t("Trimotics", "鼎承电气")} class="us">{t("17 years of motor manufacturing; full-copper windings on export units", "17 年电机制造经验；出口产品采用全铜绕组")}</td></tr>
           </tbody>
         </table>
       </div>

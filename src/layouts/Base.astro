@@ -17,7 +17,8 @@ const {
   image = "/og.jpg",
   type = "website",
 } = props;
-const alt = altPaths(Astro.url.pathname);
+// The single 404 page has no /zh/ copy: switch to the other home page instead.
+const alt = Astro.url.pathname.startsWith("/404") ? { en: "/", zh: "/zh/" } : altPaths(Astro.url.pathname);
 const brand = t("Trimotics", "鼎承电气");
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
@@ -120,10 +121,10 @@ const year = new Date().getFullYear();
         <div class="foot-brand">
           {lang === "zh" ? <img src="/brand/trimotics_zh_white.png" alt="鼎承电气 Trimotics" width="303" height="80" /> : <img src="/brand/trimotics_en_white.png" alt="Trimotics" width="446" height="80" />}
           <p>{t("Electromechanical product development & manufacturing. 17 years of motor manufacturing; motors, drives, control and mechanics under one roof.", "机电一体化产品开发与制造。17 年电机制造经验，电机、驱动、控制和机械结构由一支团队完成。")}</p>
-          <div class="socials">
-            <a href="#" aria-label="LinkedIn (link to be added)"><Icon name="linkedin" /></a>
-            <a href="#" aria-label="YouTube (link to be added)"><Icon name="youtube" /></a>
-          </div>
+          {(SITE.linkedin || SITE.youtube) && <div class="socials">
+            {SITE.linkedin && <a href={SITE.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a>}
+            {SITE.youtube && <a href={SITE.youtube} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" /></a>}
+          </div>}
         </div>
         <div>
           <h4>{t("Solutions", "解决方案")}</h4>
@@ -156,9 +157,9 @@ const year = new Date().getFullYear();
           <h4>{t("Contact", "联系")}</h4>
           <ul>
             <li><a href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")}</a></li>
-            <li>{t("Email", "邮箱")}: {SITE.email ? <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : <span class="todo">TODO</span>}</li>
-            <li>WhatsApp: {wa ? <a href={wa} target="_blank" rel="noopener">+{SITE.whatsapp}</a> : <span class="todo">TODO</span>}</li>
-            <li>{SITE.address || t("Shenzhen, China", "中国 · 深圳")} {!SITE.address && <span class="todo">{t("address TODO", "地址待补充")}</span>}</li>
+            {SITE.email && <li>{t("Email", "邮箱")}: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+            {wa && <li>WhatsApp: <a href={wa} target="_blank" rel="noopener">+{SITE.whatsapp}</a></li>}
+            <li>{SITE.address || t("Shenzhen, China", "中国 · 深圳")}</li>
           </ul>
         </div>
       </div>

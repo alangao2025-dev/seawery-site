@@ -31,6 +31,7 @@ const msg = t({
   <section class="section">
     <div class="container split top">
       <form class="form reveal" id="brief" action="/api/brief" method="post" novalidate>
+        <div class="ask-model" id="askModel" hidden><Icon name="motor" /><span>{t("You are asking about", "您正在咨询")} <b></b></span></div>
         <div class="field">
           <label for="f1"><span class="q">1</span> {t("What product is it for?", "用在什么产品上？")}</label>
           <input id="f1" name="product" required maxlength="500" placeholder={t("e.g. a ball launcher for coaching clubs", "例如：俱乐部训练用的发球机")} />
@@ -93,18 +94,26 @@ const msg = t({
         <div class="commit"><span class="icon-box"><Icon name="ruler" /></span><div><h3>{t("3 · Feasibility review in ~1 week", "3 · 约 1 周完成可行性评估")}</h3><p>{t("Concept, selection, timeline and a cost range — free for qualified projects.", "方案构想、选型、周期和成本区间——符合条件的项目免费。")}</p></div></div>
         <div class="commit" style="border-bottom:1px solid var(--line)"><span class="icon-box"><Icon name="motor" /></span><div><h3>{t("Only need a part?", "只需要零部件？")}</h3><p>{t("Yes, we sell single units. Tell us what it goes into and we’ll quote the right motor and drive.", "可以，单件也卖。告诉我们用在什么设备上，我们为您报合适的电机和驱动器。")}</p></div></div>
         <div class="contact-lines">
-          <div><Icon name="mail" /> {t("Email", "邮箱")} {SITE.email ? <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : <span class="todo">{t("TODO", "待补充")}</span>}</div>
-          <div><Icon name="chat" /> WhatsApp {SITE.whatsapp ? <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">+{SITE.whatsapp}</a> : <span class="todo">{t("TODO", "待补充")}</span>}</div>
-          <div><Icon name="pin" /> {SITE.address || t("Shenzhen, China", "中国 深圳")} {!SITE.address && <span class="todo">{t("address TODO", "地址待补充")}</span>}</div>
+          {SITE.email && <div><Icon name="mail" /> {t("Email", "邮箱")} <a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>}
+          {SITE.whatsapp && <div><Icon name="chat" /> WhatsApp <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">+{SITE.whatsapp}</a></div>}
+          <div><Icon name="pin" /> {SITE.address || t("Shenzhen, China", "中国 深圳")}</div>
         </div>
       </div>
     </div>
   </section>
 
-  <script is:inline define:vars={{ msg }}>
+  <script is:inline define:vars={{ msg, modelLine: t("Model: ", "咨询型号：") }}>
     (function () {
       var f = document.getElementById("brief"), n = document.getElementById("formNote"), btn = document.getElementById("sendBtn");
       document.getElementById("srcPage").value = document.referrer ? new URL(document.referrer).pathname : "";
+      // Arriving from a product card: /contact/?model=TCA060-01330BM2-01BA0
+      var model = (new URLSearchParams(location.search).get("model") || "").trim().slice(0, 120);
+      if (model) {
+        var box = document.getElementById("askModel");
+        box.querySelector("b").textContent = model; box.hidden = false;
+        f.problem.value = modelLine + model + "\n";
+        f.stage.value = "Just need components";
+      }
       function say(html, ok) { n.innerHTML = html; n.classList.add("show"); n.classList.toggle("ok", !!ok); n.classList.toggle("err", !ok); }
       f.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -117,7 +126,7 @@ const msg = t({
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
           .then(function (res) {
             if (res.j.ok) {
-              f.reset();
+              f.reset(); document.getElementById("askModel").hidden = true;
               say(msg.ok + (data.nda ? msg.nda : ""), true);
               if (window.gtag) window.gtag("event", "generate_lead", { form: "brief" });
             } else {

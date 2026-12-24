@@ -85,7 +85,7 @@ const detail = t([
           <thead><tr><th>{t("Stage", "阶段")}</th><th>{t("You", "您")}</th><th class="us">{t("Trimotics", "鼎承")}</th></tr></thead>
           <tbody>
             {stages.map((s, i) => (
-              <tr><th><span style="display:flex;gap:10px;align-items:center"><span class="icon-box" style="width:40px;height:40px;border-radius:10px"><Icon name={detail[i].icon} /></span><span set:html={`${i + 1}. ${s.t}`} /></span></th><td>{detail[i].you}</td><td class="us">{detail[i].we}</td></tr>
+              <tr><th><span style="display:flex;gap:10px;align-items:center"><span class="icon-box" style="width:40px;height:40px;border-radius:10px"><Icon name={detail[i].icon} /></span><span set:html={`${i + 1}. ${s.t}`} /></span></th><td data-label={t("You", "您")}>{detail[i].you}</td><td data-label={t("Trimotics", "鼎承")} class="us">{detail[i].we}</td></tr>
             ))}
           </tbody>
         </table>
@@ -101,7 +101,7 @@ const detail = t([
         <div class="card reveal"><span class="icon-box"><Icon name="ruler" /></span><h3>{t("Feasibility review", "可行性评估")}</h3><p>{t("About one week after the video call.", "视频沟通后约一周。")}</p></div>
         <div class="card reveal"><span class="icon-box"><Icon name="flask" /></span><h3>{t("Working prototype", "功能样机")}</h3><p>{t("Typically about two months.", "通常约两个月。")}</p></div>
         <div class="card reveal"><span class="icon-box"><Icon name="team" /></span><h3>{t("Progress", "进度同步")}</h3><p>{t("Video progress call every two weeks; milestone reviews.", "每两周一次视频进度会，并进行里程碑评审。")}</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="shield" /></span><h3>{t("After sales", "售后服务")}</h3><p>{t("Remote diagnosis and spare parts. Warranty terms ", "远程诊断和备件支持。质保条款")}<span class="todo">{t("TODO confirm", "待确认")}</span></p></div>
+        <div class="card reveal"><span class="icon-box"><Icon name="shield" /></span><h3>{t("After sales", "售后服务")}</h3><p>{t("Remote diagnosis and spare parts.", "远程诊断和备件支持。")}</p></div>
         <div class="card reveal"><span class="icon-box"><Icon name="doc" /></span><h3>{t("In writing", "白纸黑字")}</h3><p>{t("Only what is written in the contract counts. We don’t promise what we haven’t confirmed.", "一切以合同为准。没有确认的事，我们不承诺。")}</p></div>
       </div>
     </div>

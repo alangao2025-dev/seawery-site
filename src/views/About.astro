@@ -2,7 +2,6 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
-import Placeholder from "../components/Placeholder.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Photo from "../components/Photo.astro";
 import { getCases } from "../data";
@@ -12,8 +11,7 @@ const { lang = "en" } = Astro.props as { lang?: Lang };
 const { t, L } = i18n(lang);
 const cases = getCases(lang);
 
-// Structure modelled on morphomfg.com/about. Orange TODO tags = facts Trimotics must supply.
-const T = (s = "TODO", zh = "待补充") => `<span class="todo">${t(s, zh)}</span>`;
+// Structure modelled on morphomfg.com/about.
 
 const edges = t([
   { icon: "motor", t: "We make the motor", d: "17 years of motor design and manufacturing. Core power parts are designed and built in-house, tuned to your product." },
@@ -41,32 +39,32 @@ const stats = t([
 
 const history = t([
   { y: "2009", t: "Founded in Shenzhen", d: "The company is founded in Shenzhen, starting with hybrid stepper motors and stepper drives." },
-  { y: T("Year"), t: "Brushless DC and low-voltage servo", d: "The range grows to brushless DC motors, low-voltage servo motors and their drives, used in 3D printing, packaging, security, medical, smart-home, textile and communication equipment." },
-  { y: T("Year"), t: "Overseas markets", d: "Products are exported to the United States, Canada, Denmark and more than 30 countries." },
-  { y: T("Year"), t: "Servo factory in Ningbo", d: "A 4,500 m² factory for custom servo motors opens in Ningbo. Servo motors now cover 40–180 mm frames, servo drives 400 W to 10 kW, plus multi-axis drives and real-time motion control." },
-  { y: T("Year"), t: "Robotics core components", d: "TX servo drives, TC / TCA servo motors, integrated mechanisms and heavy-duty joint modules for industrial, collaborative and legged robots and logistics vehicles." },
-  { y: T("Year"), t: "Electromechanical solutions", d: "Motor, drive, control and mechanical design brought together, so one team takes a product from idea and prototype to volume." },
-  { y: "Today", t: "17 years and still turning", d: `A High-Tech Enterprise with ISO 9001 quality management, CE-certified and RoHS-compliant products, serving ${T("XX")}+ clients in more than 30 countries.` },
+  { y: "Products", t: "Brushless DC and low-voltage servo", d: "The range grows to brushless DC motors, low-voltage servo motors and their drives, used in 3D printing, packaging, security, medical, smart-home, textile and communication equipment." },
+  { y: "Markets", t: "Overseas markets", d: "Products are exported to the United States, Canada, Denmark and more than 30 countries." },
+  { y: "Factory", t: "Servo factory in Ningbo", d: "A 4,500 m² factory for custom servo motors opens in Ningbo. Servo motors now cover 40–180 mm frames, servo drives 400 W to 10 kW, plus multi-axis drives and real-time motion control." },
+  { y: "Robotics", t: "Robotics core components", d: "TX servo drives, TC / TCA servo motors, integrated mechanisms and heavy-duty joint modules for industrial, collaborative and legged robots and logistics vehicles." },
+  { y: "Solutions", t: "Electromechanical solutions", d: "Motor, drive, control and mechanical design brought together, so one team takes a product from idea and prototype to volume." },
+  { y: "Today", t: "17 years and still turning", d: "A High-Tech Enterprise with ISO 9001 quality management, CE-certified and RoHS-compliant products, serving clients in more than 30 countries." },
 ], [
   { y: "2009", t: "深圳创立", d: "公司在深圳成立，从混合式步进电机和步进驱动器起步。" },
-  { y: T("Year", "年份待补充"), t: "无刷直流与低压伺服", d: "产品线扩展到无刷直流电机、低压伺服电机及配套驱动器，应用于 3D 打印、包装、安防、医疗、智能家居、纺织和通信设备。" },
-  { y: T("Year", "年份待补充"), t: "走向海外", d: "产品出口美国、加拿大、丹麦等 30 多个国家和地区。" },
-  { y: T("Year", "年份待补充"), t: "宁波伺服工厂", d: "4,500 m² 定制伺服电机工厂在宁波投产。伺服电机覆盖 40–180 mm 机座，伺服驱动器覆盖 400 W 至 10 kW，并提供多轴驱动和实时运动控制。" },
-  { y: T("Year", "年份待补充"), t: "机器人核心部件", d: "TX 伺服驱动器、TC / TCA 伺服电机、一体化机构和重载关节模组，用于工业机器人、协作机器人、足式机器人和物流车。" },
-  { y: T("Year", "年份待补充"), t: "机电一体化解决方案", d: "整合电机、驱动、控制和机械设计，由一支团队把产品从想法、样机一路做到量产。" },
-  { y: "至今", t: "17 年，仍在转动", d: `国家高新技术企业，通过 ISO 9001 质量管理体系认证，产品通过 CE 认证并符合 RoHS，服务 30 多个国家和地区的 ${T("XX")}+ 客户。` },
+  { y: "产品", t: "无刷直流与低压伺服", d: "产品线扩展到无刷直流电机、低压伺服电机及配套驱动器，应用于 3D 打印、包装、安防、医疗、智能家居、纺织和通信设备。" },
+  { y: "市场", t: "走向海外", d: "产品出口美国、加拿大、丹麦等 30 多个国家和地区。" },
+  { y: "工厂", t: "宁波伺服工厂", d: "4,500 m² 定制伺服电机工厂在宁波投产。伺服电机覆盖 40–180 mm 机座，伺服驱动器覆盖 400 W 至 10 kW，并提供多轴驱动和实时运动控制。" },
+  { y: "机器人", t: "机器人核心部件", d: "TX 伺服驱动器、TC / TCA 伺服电机、一体化机构和重载关节模组，用于工业机器人、协作机器人、足式机器人和物流车。" },
+  { y: "整机", t: "机电一体化解决方案", d: "整合电机、驱动、控制和机械设计，由一支团队把产品从想法、样机一路做到量产。" },
+  { y: "至今", t: "17 年，仍在转动", d: `国家高新技术企业，通过 ISO 9001 质量管理体系认证，产品通过 CE 认证并符合 RoHS，服务 30 多个国家和地区的客户。` },
 ]);
 
 const people = t([
-  { n: `Dr. Cao ${T("full name")}`, r: `Leads development projects &amp; contracts ${T("title")}`, d: `Signs every development contract and reviews each milestone. ${T("bio")}`, ph: "Portrait, real photo, same series as the workshop shots" },
-  { n: `Chief Engineer ${T("name")}`, r: "Motor, drive &amp; control", d: `Product types developed, years of experience ${T()}`, ph: "Chief engineer at the test bench" },
-  { n: `${T("Name")}`, r: `Supply chain &amp; production ${T("title")}`, d: `Manages partner factories, quality and delivery. ${T("bio")}`, ph: "Production lead on the assembly line" },
-  { n: `${T("Name")}`, r: `Project management / client contact ${T("title")}`, d: `Your day-to-day contact; English communication. ${T("bio")}`, ph: "Project manager on a client video call" },
+  { icon: "doc", n: "Development lead", d: "Signs every development contract and reviews each milestone." },
+  { icon: "motor", n: "Chief engineer", d: "Responsible for motor, drive and control." },
+  { icon: "factory", n: "Supply chain & production", d: "Manages partner factories, quality and delivery." },
+  { icon: "chat", n: "Project manager", d: "Your day-to-day contact; English communication." },
 ], [
-  { n: `曹博士 ${T("full name", "全名待补充")}`, r: `负责开发项目与合同 ${T("title", "职务待补充")}`, d: `签署每一份开发合同，评审每一个里程碑。${T("bio", "简介待补充")}`, ph: "人像，真实照片，与车间照片同一系列" },
-  { n: `总工程师 ${T("name", "姓名待补充")}`, r: "电机、驱动与控制", d: `开发过的产品类型、从业年限 ${T()}`, ph: "总工程师在测试台前" },
-  { n: `${T("Name", "姓名待补充")}`, r: `供应链与生产 ${T("title", "职务待补充")}`, d: `管理合作工厂、品质和交期。${T("bio", "简介待补充")}`, ph: "生产负责人在装配线上" },
-  { n: `${T("Name", "姓名待补充")}`, r: `项目管理 / 客户对接 ${T("title", "职务待补充")}`, d: `您的日常对接人，可用英文沟通。${T("bio", "简介待补充")}`, ph: "项目经理与客户视频会议" },
+  { icon: "doc", n: "开发负责人", d: "签署每一份开发合同，评审每一个里程碑。" },
+  { icon: "motor", n: "总工程师", d: "负责电机、驱动与控制。" },
+  { icon: "factory", n: "供应链与生产", d: "管理合作工厂、品质和交期。" },
+  { icon: "chat", n: "项目经理", d: "您的日常对接人，可用英文沟通。" },
 ]);
 
 const gallery = t([
@@ -90,15 +88,13 @@ const gallery = t([
 ]);
 
 const creds = t([
-  { icon: "shield", t: "ISO 9001", d: `Quality management system certificate, sent on request. ${T("validity")}` },
+  { icon: "shield", t: "ISO 9001", d: `Quality management system certificate, sent on request.` },
   { icon: "check", t: "CE · RoHS · UL", d: "All products CE certified and compliant with EU RoHS; selected products UL certified." },
   { icon: "factory", t: "High-Tech Enterprise", d: "Recognized High-Tech Enterprise for R&amp;D and manufacturing of robot servo drives, motors and control products." },
-  { icon: "doc", t: "Patents", d: `${T("XX")} motor and drive patents. ${T("list")}` },
 ], [
-  { icon: "shield", t: "ISO 9001", d: `质量管理体系认证证书，可按需提供。${T("validity", "有效期待补充")}` },
+  { icon: "shield", t: "ISO 9001", d: `质量管理体系认证证书，可按需提供。` },
   { icon: "check", t: "CE · RoHS · UL", d: "全部产品通过 CE 认证并符合欧盟 RoHS 要求，部分产品通过 UL 认证。" },
   { icon: "factory", t: "国家高新技术企业", d: "以机器人伺服驱动器、电机及控制产品的研发与制造，获评国家高新技术企业。" },
-  { icon: "doc", t: "专利", d: `${T("XX")} 项电机与驱动专利。${T("list", "清单待补充")}` },
 ]);
 ---
 <Base lang={lang} title={t("Who we are — Trimotics", "关于我们 — 鼎承电气")} description={t("Trimotics is a Shenzhen electromechanical product development and manufacturing company: 17 years of motors, with drive, control and mechanics under one roof.", "鼎承电气是一家总部位于深圳的机电一体化产品开发与制造公司：17 年专注电机，驱动、控制与机械结构由一支团队完成。")} active="about">
@@ -218,17 +214,12 @@ const creds = t([
         <h2>{t("Led by engineers, working for founders.", "工程师带队，为创业者服务。")}</h2>
         <p class="lead">{t("We know what it is like to face the unknowns of manufacturing. We don’t hand you a quote and wish you luck — we stay with you from the first sketch to the reorder, bringing in the right people at every stage.", "我们深知面对制造中的种种未知是什么感受。我们不会报个价就让您自求多福，而是从第一张草图陪您走到返单，在每个阶段调配合适的人。")}</p>
         {lang === "zh"
-          ? <p class="muted">鼎承电气（深圳市鼎承电气有限公司），管理团队：<span class="todo">管理层姓名与职务待补充</span>。</p>
-          : <p class="muted">Trimotics is the brand of Shenzhen Dingcheng Electric Co., Ltd., led by <span class="todo">management names &amp; titles</span>.</p>}
+          ? <p class="muted">鼎承电气是深圳市鼎承电气有限公司的品牌。</p>
+          : <p class="muted">Trimotics is the brand of Shenzhen Dingcheng Electric Co., Ltd..</p>}
       </div>
-      <div class="grid g4">
+      <div class="team-cols">
         {people.map((p) => (
-          <div class="person reveal">
-            <Placeholder label={p.ph} title={t("Portrait to shoot", "待拍摄人像")} />
-            <h3 set:html={p.n} />
-            <div class="role" set:html={p.r} />
-            <p set:html={p.d} />
-          </div>
+          <div class="commit reveal"><span class="icon-box"><Icon name={p.icon} /></span><div><h3>{p.n}</h3><p>{p.d}</p></div></div>
         ))}
       </div>
     </div>
@@ -242,13 +233,13 @@ const creds = t([
         <a class="btn btn-line" href={L("/case-studies/")}>{t("View all cases", "查看全部案例")} <Icon name="arrow" /></a>
       </div>
       <div class="grid g3">
-        {cases.slice(0, 3).map((c) => (
+        {cases.filter((c) => c.img).slice(0, 3).map((c) => (
           <a class="card hover reveal" href={L(`/case-studies/#${c.slug}`)}>
             {c.img && <div style="position:relative;margin:-8px 0 16px"><img src={c.img} alt={c.title} loading="lazy" style="border-radius:10px;aspect-ratio:16/10;object-fit:cover;width:100%" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div>}
             <span class="badge grey">{c.sector}</span>
             <h3>{c.title}</h3>
             <p>{c.challenge}</p>
-            {c.approved ? <p class="muted" style="font-size:.88rem">{c.outcome}</p> : <p class="muted" style="font-size:.88rem">{t("Results:", "成果：")} <span class="todo">{t("published after client approval", "经客户同意后公布")}</span></p>}
+            {c.approved ? <p class="muted" style="font-size:.88rem">{c.outcome}</p> : <p class="muted" style="font-size:.88rem">{t("Results are published after client approval.", "成果经客户同意后公布。")}</p>}
           </a>
         ))}
       </div>
@@ -258,8 +249,8 @@ const creds = t([
   <!-- 7. Credentials (Morpho: press & partners) -->
   <section class="section">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">{t("Credentials", "资质认证")}</div><h2>{t("Certificates, patents and recognition.", "证书、专利与荣誉")}</h2><p class="lead">{t("Documents we can send you today.", "以下文件，今天就可以发给您。")}</p></div>
-      <div class="grid g4">
+      <div class="sec-head"><div class="eyebrow">{t("Credentials", "资质认证")}</div><h2>{t("Certificates and recognition.", "证书与荣誉")}</h2><p class="lead">{t("Documents we can send you today.", "以下文件，今天就可以发给您。")}</p></div>
+      <div class="grid g3">
         {creds.map((c) => (
           <div class="card reveal"><span class="icon-box"><Icon name={c.icon} /></span><h3 set:html={c.t} /><p set:html={c.d} /></div>
         ))}
@@ -285,6 +276,8 @@ const creds = t([
   .gal figcaption { position: absolute; left: 12px; bottom: 12px; font-size: .78rem; font-weight: 600; color: #fff; background: rgba(30,35,41,.72); padding: 4px 10px; border-radius: 6px; }
   .gal-big { grid-row: span 2; }
   @media (max-width: 860px) { .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; } .gal-big { grid-row: span 2; } }
+  .team-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 88px); }
+  @media (max-width: 760px) { .team-cols { grid-template-columns: 1fr; } }
   .brand-mark { display: grid; place-items: center; background: var(--mist); border-radius: var(--r); min-height: 360px; }
   .brand-mark img { width: 52%; max-width: 280px; height: auto; }
 </style>

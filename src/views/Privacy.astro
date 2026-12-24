@@ -3,14 +3,14 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import { i18n, type Lang } from "../i18n";
 const { lang = "en" } = Astro.props as { lang?: Lang };
-const { t } = i18n(lang);
+const { t, L } = i18n(lang);
 ---
 <Base lang={lang} title={t("Privacy notice — Trimotics", "隐私声明 — 鼎承电气")} description={t("How Trimotics handles the information you send through this website.", "鼎承电气如何处理您通过本网站提交的信息。")}>
   <PageHero lang={lang} crumb={t("Privacy notice", "隐私声明")} title={t("Privacy notice", "隐私声明")} lead={t("Draft for legal review.", "草稿，待法务审核。")} />
   <section class="section"><div class="container" style="max-width:820px">
-    <p class="note-box">{t("Placeholder text. The final privacy notice (GDPR) must be written and reviewed by counsel before launch.", "占位文本。正式隐私声明（GDPR）须在上线前由律师撰写并审核。")} <span class="todo">{t("TODO legal", "待法务确认")}</span></p>
+    <p class="note-box">{t("Placeholder text. The final privacy notice (GDPR) must be written and reviewed by counsel before launch.", "占位文本。正式隐私声明（GDPR）须在上线前由律师撰写并审核。")}</p>
     <h3 class="mt-l">{t("What we collect", "我们收集哪些信息")}</h3><p>{t("Only what you send in the brief form: your product description, contact details and any files you choose to upload. We use it to evaluate your project and reply to you.", "仅限您在需求表单中提交的内容：产品描述、联系方式，以及您选择上传的文件。我们只用这些信息评估您的项目并回复您。")}</p>
     <h3>{t("What we don’t do", "我们不会做什么")}</h3><p>{t("We don’t sell your data, and we don’t share project details with third parties without your consent. NDA available on request.", "我们不会出售您的数据，未经您同意也不会向第三方透露项目细节。如有需要，可签署保密协议（NDA）。")}</p>
-    <h3>{t("Your rights", "您的权利")}</h3><p>{t("You can ask us to see, correct or delete your data at any time. Contact:", "您可以随时要求查看、更正或删除您的数据。联系方式：")} <span class="todo">{t("email TODO", "邮箱待补充")}</span></p>
+    <h3>{t("Your rights", "您的权利")}</h3><p>{t("You can ask us to see, correct or delete your data at any time. Contact:", "您可以随时要求查看、更正或删除您的数据。联系方式：")} <a class="accent" href={L("/contact/")}>{t("contact form", "联系表单")}</a></p>
   </div></section>
 </Base>

@@ -24,7 +24,7 @@ const cases = getCases(lang);
             ) : c.img ? (
               <div class="case-media" style="position:relative"><img src={c.img} alt={c.title} loading="lazy" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div>
             ) : (
-              <Placeholder title={t("Case photo · after approval", "案例照片 · 待客户许可后公开")} label={c.photo} />
+              <Placeholder title={t("Photos shown after client approval", "照片经客户许可后公开")} />
             )}
             <div class="case-body">
               <span class="tag">{String(i + 1).padStart(2, "0")} · {c.sector} · {c.region}</span>
