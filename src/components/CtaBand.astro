@@ -8,6 +8,7 @@ const {
   title = t("Your product doesn’t need ten suppliers.", "您的产品不需要十家供应商，"),
   soft = t("It needs one team that makes it work.", "只需要一个能把它做成的团队。"),
   text = t("Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details.", "告诉我们您要做的产品。我们通常一个工作日内回复；分享细节前，可以先签保密协议。"),
+  second = { href: "/process/", label: t("See the whole process", "查看完整流程") },
 } = Astro.props;
 ---
 <section class="section tight">
@@ -20,7 +21,7 @@ const {
         <p>{text}</p>
         <div class="btn-row">
           <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>
-          <a class="btn btn-line on-dark" href={L("/process/")}>{t("See the whole process", "查看完整流程")}</a>
+          <a class="btn btn-line on-dark" href={L(second.href)}>{second.label}</a>
         </div>
       </div>
     </div>

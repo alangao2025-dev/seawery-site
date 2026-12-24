@@ -3,12 +3,32 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
+import { getSteps } from "../data";
 import { getStages } from "../stages";
 import { i18n, type Lang } from "../i18n";
 
 const { lang = "en" } = Astro.props as { lang?: Lang };
 const { t, L } = i18n(lang);
 const stages = getStages(lang);
+const steps = getSteps(lang);
+// Photo per stage; kick-off and partnership use a small drawn example instead.
+const photos: Record<string, { src: string; cap: string }> = {
+  development: { src: "/motor/bldc-outrunner.webp", cap: t("Motor samples: rotors and wound stators", "电机样品：转子与绕好线的定子") },
+  tooling: { src: "/factory/factory-machining.webp", cap: t("Trimotics factory · machining", "鼎承工厂 · 机加工") },
+  production: { src: "/motor/stator-winding.webp", cap: t("Trimotics factory · stator winding", "鼎承工厂 · 定子绕线") },
+  logistics: { src: "/factory/product-conveyors.webp", cap: t("Finished units, ready to ship", "成品待发货") },
+};
+const sortBoard = t(
+  [["Must have", ["Continuous launch", "Battery powered"]], ["Nice to have", ["Remote control"]], ["Optional", ["Phone app"]]],
+  [["必须有", ["连续发球", "电池供电"]], ["最好有", ["遥控"]], ["可有可无", ["手机 App"]]],
+) as [string, string[]][];
+const promises = t([
+  ["~1", "working day", "First reply"], ["~1", "week", "Feasibility review after the video call"],
+  ["~2", "months", "Typical time to a working prototype"], ["2", "weeks", "Between video progress calls"],
+], [
+  ["约 1", "个工作日", "首次回复"], ["约 1", "周", "视频沟通后完成可行性评估"],
+  ["约 2", "个月", "做出功能样机的常见周期"], ["每 2", "周", "一次视频进度会"],
+]);
 
 const moreZh: Record<string, string> = {
   "/solutions/dfm/": "可制造性设计",
@@ -33,107 +53,136 @@ const detail = t([
 ]);
 ---
 <Base lang={lang} title={t("The Whole Process — Trimotics", "完整流程 — 鼎承电气")} description={t("Six stages from idea to shipment, with no surprises: kick-off, development, tooling, volume production, logistics and long-term partnership.", "从创意到出货的六个阶段，没有意外：项目启动、产品开发、模具、批量生产、物流和长期合作。")} active="solutions">
-  <PageHero lang={lang} photo="/factory/factory-machining.webp" crumb={t("Solutions / The Whole Process", "解决方案 / 完整流程")} eyebrow={t("The whole process", "完整流程")} title={t("From idea to shipment, <span class='accent'>with no surprises.</span>", "从创意到出货，<span class='accent'>没有意外。</span>")} lead={t("Protection is built into every stage: risks caught early, your IP safeguarded, and a product delivered ready to scale.", "每个阶段都有保障：风险尽早发现，知识产权得到保护，交付的产品随时可以放量。")}>
+  <PageHero lang={lang} photo="/factory/factory-bending.webp" crumb={t("Solutions / The Whole Process", "解决方案 / 完整流程")} eyebrow={t("The whole process", "完整流程")} title={t("From idea to shipment, <span class='accent'>with no surprises.</span>", "<span style='display:inline-block'>从创意到出货，</span><span class='accent'>没有意外。</span>")} lead={t("Protection is built into every stage: risks caught early, your IP safeguarded, and a product delivered ready to scale.", "每个阶段都有保障：风险尽早发现，知识产权得到保护，交付的产品随时可以放量。")}>
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>
     </div>
   </PageHero>
 
-  <nav class="stage-nav" aria-label={t("Process stages", "流程阶段")}>
+  <section class="promise-strip">
     <div class="container">
-      {stages.map((s, i) => <a href={`#${s.id}`}><span>{i + 1}</span><b set:html={s.t} /></a>)}
+      {promises.map(([n, u, d]) => <div><strong>{n}<small>{u}</small></strong><span>{d}</span></div>)}
     </div>
-  </nav>
+  </section>
 
-  <section class="section">
+  <section class="section tight">
     <div class="container">
-      <div class="sec-head">
-        <div class="eyebrow">{t("From idea to market", "从创意到市场")}</div>
-        <h2>{t("Six stages, from idea to reorder.", "六个阶段，从创意到返单。")}</h2>
-        <p class="lead">{t("A complete journey that takes your product through design, production and delivery with precision, transparency and care — and shows what you hold in your hands at the end of each stage.", "一条完整的路径，带您的产品走完设计、生产和交付，精准、透明、用心，每个阶段结束时您拿到什么都一清二楚。")}</p>
-      </div>
-      <div class="stages">
+      <h2 class="flow-title">{t("Six stages, from idea to reorder.", "六个阶段，从创意到返单。")}</h2>
+      <div class="flow">
         {stages.map((s, i) => (
-          <div class="stage reveal anchor" id={s.id}>
-            <div class="stage-head">
-              <span class="stage-n">{String(i + 1).padStart(2, "0")}</span>
-              <h3 set:html={s.t} />
-              <p>{s.d}</p>
-              {s.note && <p class="stage-note"><Icon name="check" />{s.note}</p>}
-              <div class="stage-out"><b>{i === stages.length - 1 ? t("Goal", "我们的目标") : t("Deliverables", "交付成果")}</b>{s.out}</div>
-              {s.more && <a class="link-arrow" style="margin-top:18px" href={L(s.more.href)}>{t("Learn more: ", "了解更多：")}{t(s.more.label, moreZh[s.more.href] ?? s.more.label)} <Icon name="arrow" /></a>}
+          <details class="fs anchor" id={s.id} open={i === 0}>
+            <summary>
+              <span class="fs-n">{i + 1}</span>
+              <span class="fs-t"><b set:html={s.t} /><small>{steps[i].time}</small></span>
+              <span class="fs-out">{s.out}</span>
+              {photos[s.id] ? <img class="fs-thumb" src={photos[s.id].src} alt="" loading="lazy" /> : <span class="fs-thumb fs-icon"><Icon name={detail[i].icon} /></span>}
+              <Icon name="caret" class="fs-caret" />
+            </summary>
+            <div class="fs-body">
+              <div class="fs-visual">
+                {photos[s.id] && <figure><img src={photos[s.id].src} alt={photos[s.id].cap} loading="lazy" /><figcaption class="photo-tag">{photos[s.id].cap}</figcaption></figure>}
+                {s.id === "kickoff" && (
+                  <div class="board">
+                    <p>{t("Example: sorting the features of a ball launcher", "示例：给一台发球机的功能分级")}</p>
+                    <div class="board-cols">{sortBoard.map(([h, items]) => <div><b>{h}</b>{items.map((x) => <span>{x}</span>)}</div>)}</div>
+                  </div>
+                )}
+                {s.id === "partnership" && (
+                  <div class="board">
+                    <p>{t("Example: one order, two deliveries", "示例：一张订单，分两批交付")}</p>
+                    <div class="split-bar whole"><span>5,000</span></div>
+                    <div class="split-bar"><span>2,500</span><span>2,500</span></div>
+                  </div>
+                )}
+              </div>
+              <div class="fs-text">
+                <p class="fs-lead">{s.d}</p>
+                <dl>
+                  <div><dt>{t("You", "您")}</dt><dd>{detail[i].you}</dd></div>
+                  <div><dt>{t("Trimotics", "鼎承")}</dt><dd>{detail[i].we}</dd></div>
+                  <div class="get"><dt>{i === stages.length - 1 ? t("Goal", "目标") : t("You get", "您拿到")}</dt><dd>{s.out}</dd></div>
+                </dl>
+                <details class="fs-more">
+                  <summary>{t("Everything in this stage", "这个阶段的全部工作")}<Icon name="caret" /></summary>
+                  {s.groups.map((g) => <div><h4 set:html={g.h} /><ul class="ticks">{g.items.map((it) => <li set:html={it} />)}</ul></div>)}
+                </details>
+                {s.more && <a class="link-arrow" href={L(s.more.href)}>{t("Learn more: ", "了解更多：")}{t(s.more.label, moreZh[s.more.href] ?? s.more.label)} <Icon name="arrow" /></a>}
+              </div>
             </div>
-            <div class={`stage-groups ${s.groups.length > 1 ? "multi" : ""}`}>
-              {s.groups.map((g) => (
-                <div class="stage-group">
-                  <h4 set:html={g.h} />
-                  <ul class="ticks">{g.items.map((it) => <li set:html={it} />)}</ul>
-                </div>
-              ))}
-            </div>
-          </div>
+          </details>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section mist">
+  <section class="word-band">
+    <img src="/factory/factory-grinding.webp" alt="" loading="lazy" />
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">{t("Stage by stage", "逐个阶段")}</div><h2>{t("Who does what.", "谁负责什么。")}</h2></div>
-      <div class="table-wrap reveal">
-        <table class="cmp">
-          <thead><tr><th>{t("Stage", "阶段")}</th><th>{t("You", "您")}</th><th class="us">{t("Trimotics", "鼎承")}</th></tr></thead>
-          <tbody>
-            {stages.map((s, i) => (
-              <tr><th><span style="display:flex;gap:10px;align-items:center"><span class="icon-box" style="width:40px;height:40px;border-radius:10px"><Icon name={detail[i].icon} /></span><span set:html={`${i + 1}. ${s.t}`} /></span></th><td data-label={t("You", "您")}>{detail[i].you}</td><td data-label={t("Trimotics", "鼎承")} class="us">{detail[i].we}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <h2>{t("Only what is written in the contract counts.", "一切以合同为准。")}</h2>
+      <p>{t("We don’t promise what we haven’t confirmed. After delivery, you get remote diagnosis and spare parts.", "没有确认的事，我们不承诺。交付之后，提供远程诊断和备件支持。")}</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="sec-head"><div class="eyebrow">{t("Service commitments", "服务承诺")}</div><h2>{t("What we aim for — and what goes in the contract.", "我们的目标，以及写进合同的内容。")}</h2></div>
-      <div class="grid g3">
-        <div class="card reveal"><span class="icon-box"><Icon name="clock" /></span><h3>{t("First reply", "首次回复")}</h3><p>{t("Within about one working day.", "约一个工作日内。")}</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="ruler" /></span><h3>{t("Feasibility review", "可行性评估")}</h3><p>{t("About one week after the video call.", "视频沟通后约一周。")}</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="flask" /></span><h3>{t("Working prototype", "功能样机")}</h3><p>{t("Typically about two months.", "通常约两个月。")}</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="team" /></span><h3>{t("Progress", "进度同步")}</h3><p>{t("Video progress call every two weeks; milestone reviews.", "每两周一次视频进度会，并进行里程碑评审。")}</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="shield" /></span><h3>{t("After sales", "售后服务")}</h3><p>{t("Remote diagnosis and spare parts.", "远程诊断和备件支持。")}</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="doc" /></span><h3>{t("In writing", "白纸黑字")}</h3><p>{t("Only what is written in the contract counts. We don’t promise what we haven’t confirmed.", "一切以合同为准。没有确认的事，我们不承诺。")}</p></div>
-      </div>
-    </div>
-  </section>
+  <script is:inline>
+    (function () {
+      // A link such as /process/#tooling opens that stage.
+      function openHash() { var d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); } }
+      addEventListener("hashchange", openHash); openHash();
+    })();
+  </script>
 
-  <CtaBand lang={lang} title={t("Ready to see how this process applies", "想看看这套流程")} soft={t("to your product?", "如何用在您的产品上？")} />
+  <CtaBand lang={lang} second={{ href: "/case-studies/", label: t("See our cases", "查看案例") }} title={t("Ready to see how this process applies", "想看看这套流程")} soft={t("to your product?", "如何用在您的产品上？")} />
 </Base>
 
 <style>
-  .stage-nav { position: sticky; top: 78px; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  .stage-nav .container { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-top: 10px; padding-bottom: 10px; }
-  .stage-nav .container::-webkit-scrollbar { display: none; }
-  .stage-nav a { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: .9rem; color: var(--dark); white-space: nowrap; transition: background .2s, color .2s; }
-  .stage-nav a:hover { background: var(--mist); color: var(--red); }
-  .stage-nav span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--dark); color: #fff; font-size: .75rem; font-weight: 700; }
-  .stage-nav b { font-weight: 600; }
-  .anchor { scroll-margin-top: 160px; }
-  .stages { display: grid; gap: 28px; }
-  .stage { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 40px; padding: 40px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
-  .stage-n { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--dark); color: #fff; font-weight: 800; margin-bottom: 18px; }
-  .stage-head h3 { font-size: 1.5rem; }
-  .stage-head p { color: var(--steel); }
-  .stage-note { display: flex; gap: 8px; align-items: flex-start; color: var(--dark) !important; font-weight: 600; font-size: .95rem; }
-  .stage-note :global(svg) { width: 18px; height: 18px; color: var(--red); flex: none; margin-top: 3px; }
-  .stage-out { margin-top: 8px; padding: 14px 16px; border-left: 4px solid var(--red); background: #F2F6FC; border-radius: 0 10px 10px 0; font-size: .93rem; color: var(--ink); }
-  .stage-out b { display: block; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin-bottom: 2px; }
-  .stage-groups { display: grid; gap: 28px; align-content: start; }
-  .stage-groups.multi { grid-template-columns: 1fr 1fr; }
-  .stage-group h4 { font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); margin-bottom: 14px; }
-  .stage-group .ticks { margin: 0; font-size: .95rem; gap: 10px; }
-  .stage-group :global(.ticks li b) { color: var(--dark); }
-  @media (max-width: 1020px) { .stage-nav { top: 78px; } }
-  @media (max-width: 960px) { .stage { grid-template-columns: 1fr; gap: 24px; padding: 28px 24px; } }
-  @media (max-width: 640px) { .stage-groups.multi { grid-template-columns: 1fr; } }
+  .anchor { scroll-margin-top: 96px; }
+  .promise-strip { border-bottom: 1px solid var(--line); }
+  .promise-strip .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 32px; padding-bottom: 32px; }
+  .promise-strip strong { display: block; font-size: clamp(1.8rem, 3.2vw, 2.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--dark); }
+  .promise-strip small { margin-left: 6px; font-size: .45em; letter-spacing: 0; color: var(--red); }
+  .promise-strip span { display: block; margin-top: 6px; font-size: .93rem; color: var(--steel); }
+  .flow-title { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 28px; }
+  .flow { border-top: 2px solid var(--dark); }
+  .fs { border-bottom: 1px solid var(--line); }
+  .fs > summary { display: grid; grid-template-columns: 44px 260px 1fr 112px 20px; align-items: center; gap: 24px; padding: 18px 0; cursor: pointer; list-style: none; }
+  .fs summary::-webkit-details-marker { display: none; }
+  .fs-n { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--dark); color: #fff; font-weight: 800; transition: background .2s; }
+  .fs[open] > summary .fs-n, .fs > summary:hover .fs-n { background: var(--red); }
+  .fs-t b { display: block; font-size: 1.3rem; line-height: 1.3; color: var(--dark); }
+  .fs-t small { color: var(--red); font-weight: 600; font-size: .88rem; }
+  .fs-out { color: var(--steel); font-size: .97rem; }
+  .fs-thumb { width: 112px; height: 68px; object-fit: cover; border-radius: 8px; }
+  .fs-icon { display: grid; place-items: center; background: var(--mist); color: var(--red); }
+  .fs-icon :global(svg) { width: 28px; height: 28px; }
+  .fs :global(.fs-caret), .fs-more :global(summary svg) { width: 20px; height: 20px; color: var(--steel); transition: transform .2s; }
+  .fs[open] > summary :global(.fs-caret), .fs-more[open] :global(summary svg) { transform: rotate(180deg); }
+  .fs[open] > summary .fs-thumb, .fs[open] > summary .fs-out { visibility: hidden; }
+  .fs-body { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); padding: 8px 0 44px; align-items: start; }
+  .fs-visual figure { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; }
+  .fs-visual figure img { width: 100%; height: 100%; object-fit: cover; }
+  .fs-lead { font-size: 1.12rem; color: var(--dark); }
+  .fs-text dl { margin: 0 0 8px; }
+  .fs-text dl > div { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .fs-text dt { font-weight: 700; color: var(--red); }
+  .fs-text dd { margin: 0; font-size: .97rem; }
+  .fs-text .get dd { font-weight: 600; color: var(--dark); }
+  .fs-more { border-top: 1px solid var(--line); margin-bottom: 14px; }
+  .fs-more summary { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; font-weight: 600; color: var(--dark); }
+  .fs-more h4 { margin: 12px 0 10px; font-size: 1rem; }
+  .fs-more .ticks { margin: 0 0 18px; gap: 8px; font-size: .95rem; }
+  .board { display: grid; align-content: center; gap: 16px; aspect-ratio: 4 / 3; padding: clamp(20px, 3vw, 40px); border-radius: var(--r); background: var(--dark); color: #fff; }
+  .board p { margin: 0 0 4px; color: var(--steel-light); font-size: .92rem; }
+  .board-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .board-cols > div { display: grid; gap: 10px; align-content: start; min-height: 220px; padding: 14px; border-radius: 10px; background: #2B323A; }
+  .board-cols span { padding: 8px 10px; border-radius: 6px; background: #fff; color: var(--dark); font-size: .88rem; font-weight: 600; line-height: 1.35; }
+  .split-bar { display: flex; gap: 10px; }
+  .split-bar span { flex: 1; display: grid; place-items: center; height: 72px; border-radius: 10px; background: var(--red); font-size: 1.5rem; font-weight: 800; }
+  .split-bar.whole span { background: #3A434D; }
+  .word-band { position: relative; overflow: hidden; background: var(--dark); color: #fff; padding: clamp(72px, 10vw, 130px) 0; }
+  .word-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+  .word-band .container { position: relative; }
+  .word-band h2 { color: #fff; margin-bottom: 12px; }
+  .word-band p { max-width: 560px; margin: 0; font-size: 1.1rem; }
+  @media (max-width: 960px) { .fs > summary { grid-template-columns: 44px 1fr 20px; gap: 16px; } .fs-out, .fs-thumb { display: none; } .fs-body { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .promise-strip .container { grid-template-columns: 1fr 1fr; padding-top: 24px; padding-bottom: 24px; } .fs-text dl > div { grid-template-columns: 1fr; gap: 4px; } .board { aspect-ratio: auto; } .board-cols { gap: 8px; } .board { padding: 16px; } .board-cols > div { padding: 8px; min-height: 130px; } .board-cols span { padding: 8px 6px; font-size: .8rem; } .fs > summary { padding: 14px 0; } }
 </style>
