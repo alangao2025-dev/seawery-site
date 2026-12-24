@@ -1,0 +1,20 @@
+---
+// One-line summary of the six stages. Details live on /process/ only.
+import Icon from "./Icon.astro";
+import { getSteps } from "../data";
+import { i18n, langFromPath } from "../i18n";
+const { lang = langFromPath(Astro.url.pathname), title } = Astro.props;
+const { t, L } = i18n(lang);
+const steps = getSteps(lang);
+---
+<section class="section tight anchor" id="process">
+  <div class="container">
+    <div class="pline-head">
+      <h2>{title}</h2>
+      <a class="link-arrow" href={L("/process/")}>{t("See the whole process", "查看完整流程")} <Icon name="arrow" /></a>
+    </div>
+    <ol class="pline">
+      {steps.map((s, i) => <li><span class="k">{i + 1}</span><b>{s.t}</b><small>{s.time}</small></li>)}
+    </ol>
+  </div>
+</section>

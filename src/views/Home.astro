@@ -3,14 +3,14 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Rings from "../components/Rings.astro";
 import Placeholder from "../components/Placeholder.astro";
+import ProcessLine from "../components/ProcessLine.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { getCases, getSteps } from "../data";
+import { getCases } from "../data";
 import { getFamilies } from "../products";
 import { i18n, type Lang } from "../i18n";
 const { lang = "en" } = Astro.props as { lang?: Lang };
 const { t, L } = i18n(lang);
 const cases = getCases(lang);
-const steps = getSteps(lang);
 // Servo first: it is what most motor buyers come for.
 const families = ["lv-servo", "ac-servo", "joints", "disc-spindle", "stepper", "gear-pump"].map((id) => getFamilies(lang).find((f) => f.id === id)!);
 
@@ -30,7 +30,7 @@ const services = [
         {lang === "zh" ? <h1>从创意，<br /><span class="accent">到能用的产品。</span></h1> : <h1>From idea to<br /><span class="accent">working product.</span></h1>}
         <p class="lead">{t("Trimotics builds on 17 years of motor manufacturing in Shenzhen. Our engineers handle motors, drives, control and mechanics under one roof — and typically turn an idea into a working prototype in about two months, then build it in volume.", "鼎承电气在深圳深耕电机 17 年。由同一支工程团队统筹电机、驱动、控制和机械结构，通常约两个月就能把创意变成可运行的样机，随后直接推进量产。")}</p>
         <div class="btn-row">
-          <a class="btn btn-red" href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")} <Icon name="arrow" /></a>
+          <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>
           <a class="btn btn-line on-dark" href={L("/components/")}>{t("Browse motors & drives", "查看电机产品")}</a>
         </div>
       </div>
@@ -152,27 +152,7 @@ const services = [
   </section>
 
   <!-- HOW WE DO IT -->
-  <section class="section">
-    <div class="container">
-      <div class="sec-head split">
-        <div>
-          <div class="eyebrow">{t("How we do it", "我们怎么做")}</div>
-          <h2 class="mb-0">{t("Six stages. Every step in writing.", "六个阶段，每一步都白纸黑字。")}</h2>
-        </div>
-        <a class="btn btn-line" href={L("/process/")}>{t("Explore the full process", "查看完整流程")} <Icon name="arrow" /></a>
-      </div>
-      <div class="process reveal">
-        {steps.map((s, i) => (
-          <div class="step">
-            <div class="n"><span>{i + 1}</span></div>
-            <span class="time">{s.time}</span>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <ProcessLine lang={lang} title={t("Six stages. Every step in writing.", "六个阶段，每一步都白纸黑字。")} />
 
   <!-- WHY Trimotics -->
   <section class="section dark">
@@ -203,7 +183,7 @@ const services = [
         <div class="eyebrow">{t("Working with us", "与我们合作")}</div>
         <h2>{t("What you can hold us to.", "我们写进合同的承诺。")}</h2>
         <p class="lead">{t("Hardware founders tell us the same worries: delays, surprise costs, and someone copying their design. These are the things we put in writing.", "硬件创业者的顾虑大多相同：延期、意外费用、设计被抄。下面这些，我们都会白纸黑字写下来。")}</p>
-        <a class="btn btn-red" href={L("/contact/")}>{t("Start with a 1-week review", "从 1 周可行性评估开始")} <Icon name="arrow" /></a>
+        <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>
       </div>
       <div>
         <div class="commit reveal"><span class="icon-box"><Icon name="shield" /></span><div><h3>{t("NDA first. Your IP stays yours.", "先签 NDA，知识产权归您。")}</h3><p>{t("Sign an NDA before you share details. The development contract states that the design, drawings and tooling ownership belong to you.", "分享细节前先签保密协议。开发合同明确约定：设计、图纸和模具所有权归您。")}</p></div></div>

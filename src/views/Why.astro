@@ -2,13 +2,12 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
+import ProcessLine from "../components/ProcessLine.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { getSteps } from "../data";
 import { i18n, type Lang } from "../i18n";
 
 const { lang = "en" } = Astro.props as { lang?: Lang };
 const { t, L } = i18n(lang);
-const steps = getSteps(lang);
 
 // Source: "About - Why海布里.docx" (client-approved Chinese copy)
 const fails = t([
@@ -32,14 +31,14 @@ const edges = t([
   { icon: "team", t: "One team, done right the first time", d: "Motor, drive, control and mechanics are designed together by one team, so problems are solved on the drawing." },
   { icon: "chat", t: "One point of contact, start to finish", d: "Our supplier network, built over 17 years, becomes your supply chain. From prototype to volume, you talk to one team: ours." },
   { icon: "coins", t: "Fewer links, clear costs", d: "No layers of subcontracting and no endless revisions. The cost structure is clear from the start, so you know your unit price before volume." },
-  { icon: "shield", t: "Core technology stays in-house", d: "Core work is done inside Trimotics, drawings don’t pass from hand to hand, and we sign an NDA to protect your design." },
+  { icon: "shield", t: "Core technology stays in-house", d: "We design and build the motor ourselves. Core work is done inside Trimotics, drawings don’t pass from hand to hand, and we sign an NDA to protect your design." },
   { icon: "clock", t: "Samples in days", d: "We make the core parts ourselves and supporting parts are sampled in days. Every milestone has a date, and a working prototype typically takes about two months." },
 ], [
   { icon: "flask", t: "样机按量产标准来做", d: "立项时就做可制造性评审，样机采用量产工艺和量产物料，测出来的性能就是量产后的性能。" },
   { icon: "team", t: "一支团队，一次做对", d: "电机、驱动、控制和机械结构由同一支团队协同设计，问题在图纸阶段就解决。" },
   { icon: "chat", t: "一个窗口，负责到底", d: "17 年积累的供应商网络就是您的供应链，从样机到量产，您只需要和我们一个团队沟通。" },
   { icon: "coins", t: "环节更少，成本透明", d: "省去层层转包和反复改版，项目一开始就明确成本结构，量产单价心中有数。" },
-  { icon: "shield", t: "核心技术不出门", d: "核心环节在鼎承内部完成，图纸不经多方转手，并签署保密协议，保护您的设计。" },
+  { icon: "shield", t: "核心技术不出门", d: "电机自己设计、自己生产。核心环节在鼎承内部完成，图纸不经多方转手，并签署保密协议，保护您的设计。" },
   { icon: "clock", t: "打样以天计算", d: "核心部件自己做，配套件打样以天计算，每个节点都有明确时间，一般约两个月交付可运行的样机。" },
 ]);
 
@@ -56,9 +55,9 @@ const faq = t([
 ]);
 ---
 <Base lang={lang} title={t("Why Trimotics — Electromechanical Product Development", "为什么选择鼎承电气 — 机电一体化产品开发")} description={t("Rework, design leaks and lost margin are the three biggest traps in hardware. Why founders build their electromechanical products with Trimotics.", "返工、设计外泄、利润流失，是硬件项目最常见的三大陷阱。为什么创业者选择与鼎承电气一起开发机电产品。")} active="about">
-  <PageHero lang={lang} crumb={t("About / Why Trimotics", "关于我们 / 为什么选择鼎承")} eyebrow={t("About Trimotics", "关于鼎承电气")} title={t("Why <span class='accent'>Trimotics?</span>", "为什么是<span class='accent'>鼎承？</span>")} lead={t("Rework, design leaks and lost margin are the three biggest traps in hardware projects. At Trimotics, one team covers motor, drive, control and structure, and solves problems at the design stage. Core technology doesn’t pass through many hands, so your design is safer; fewer links keep costs clear and under control. We deliver products that lead their market — not another failed prototype.", "返工、设计外泄、利润流失，是硬件项目最常见的三大陷阱。鼎承电气由一支团队贯通电机、驱动、控制与结构，在设计阶段就把问题解决掉；核心技术不经多方转手，设计更安全；环节更少，成本也更透明可控。我们交付的是能领跑市场的产品，而非一个失败原型。")}>
+  <PageHero lang={lang} photo="/motor/stator-winding.webp" crumb={t("About / Why Trimotics", "关于我们 / 为什么选择鼎承")} eyebrow={t("About Trimotics", "关于鼎承电气")} title={t("Why <span class='accent'>Trimotics?</span>", "为什么是<span class='accent'>鼎承？</span>")} lead={t("Rework, design leaks and lost margin are the three biggest traps in hardware projects. At Trimotics, one team covers motor, drive, control and structure, and solves problems at the design stage. Core technology doesn’t pass through many hands, so your design is safer; fewer links keep costs clear and under control. We deliver products that lead their market — not another failed prototype.", "返工、设计外泄、利润流失，是硬件项目最常见的三大陷阱。鼎承电气由一支团队贯通电机、驱动、控制与结构，在设计阶段就把问题解决掉；核心技术不经多方转手，设计更安全；环节更少，成本也更透明可控。我们交付的是能领跑市场的产品，而非一个失败原型。")}>
     <div class="btn-row" style="margin-top:32px">
-      <a class="btn btn-red" href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")} <Icon name="arrow" /></a>
+      <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>
       <a class="btn btn-line on-dark" href="#process">{t("Our process", "合作流程")}</a>
     </div>
   </PageHero>
@@ -89,22 +88,7 @@ const faq = t([
     </div>
   </section>
 
-  <section class="section anchor" id="process">
-    <div class="container">
-      <div class="sec-head split">
-        <div>
-          <div class="eyebrow">{t("Our process", "合作流程")}</div>
-          <h2 class="mb-0">{t("Six stages, from idea to reorder.", "六个阶段，从想法到返单。")}</h2>
-        </div>
-        <a class="btn btn-line" href={L("/process/")}>{t("See the whole process", "查看完整流程")} <Icon name="arrow" /></a>
-      </div>
-      <div class="process reveal">
-        {steps.map((s, i) => (
-          <div class="step"><div class="n"><span>{i + 1}</span></div><span class="time">{s.time}</span><h3>{s.t}</h3><p>{s.d}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <ProcessLine lang={lang} title={t("Six stages, from idea to reorder.", "六个阶段，从想法到返单。")} />
 
   <section class="section mist">
     <div class="container split top">

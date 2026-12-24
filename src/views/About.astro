@@ -9,21 +9,9 @@ import { i18n, type Lang } from "../i18n";
 
 const { lang = "en" } = Astro.props as { lang?: Lang };
 const { t, L } = i18n(lang);
-const cases = getCases(lang);
+const proof = getCases(lang).find((c) => c.approved)!;
 
 // Structure modelled on morphomfg.com/about.
-
-const edges = t([
-  { icon: "motor", t: "We make the motor", d: "17 years of motor design and manufacturing. Core power parts are designed and built in-house, tuned to your product." },
-  { icon: "team", t: "One team for the whole machine", d: "Motor, drive, control and mechanics designed by one team. Problems are solved on the drawing, not between suppliers." },
-  { icon: "clock", t: "Prototype in about two months", d: "Prototypes use production processes and materials, then go straight to volume. About two months is typical, not a guarantee." },
-  { icon: "shield", t: "Safe design, consistent quality", d: "NDA first, core work in-house, partner factories see only their part. A written quality standard keeps every batch the same." },
-], [
-  { icon: "motor", t: "电机自己做", d: "17 年电机设计与制造经验。核心动力部件自主设计、自主生产，按您的产品调校。" },
-  { icon: "team", t: "整机一支团队", d: "电机、驱动、控制和机械结构由同一支团队设计，问题在图纸上解决，而不是在供应商之间推来推去。" },
-  { icon: "clock", t: "约两个月出样机", d: "样机采用量产工艺和量产物料，验证后直接转量产。约两个月是常见周期，并非承诺。" },
-  { icon: "shield", t: "设计安全，品质如一", d: "先签保密协议，核心环节在内部完成，合作工厂只接触自己负责的部分。书面品质标准书确保每一批都一样。" },
-]);
 
 const stats = t([
   { n: "17", u: "yrs", d: "building motors, since 2009" },
@@ -99,7 +87,7 @@ const creds = t([
   <PageHero lang={lang} crumb={t("About / Who we are", "关于我们 / 公司介绍")} eyebrow={t("Who we are", "公司介绍")} title={t("Where good ideas <span class='accent'>start turning.</span>", "让好创意<span class='accent'>转起来。</span>")} lead={t("Trimotics is an electromechanical product development and manufacturing company headquartered in Shenzhen, China, focused on motors, drive control and complete motorized products.", "鼎承电气总部位于深圳，是一家专注于机电一体化的产品开发与制造公司，聚焦电机、驱动控制和整机电动产品。")}>
     <p class="lead" style="margin-top:-4px">{t("Founded in Shenzhen in 2009, Trimotics has built motors for 17 years — stepper, brushless DC and servo motors and their drives — with its main factory in Shenzhen and a 4,500 m² servo motor branch factory in Ningbo. Our products are exported to the United States, Canada, Denmark and more than 30 countries.", "鼎承 2009 年创立于深圳，17 年来专注电机——步进电机、无刷直流电机、伺服电机及配套驱动器，本厂设在深圳，并在宁波设有 4,500 m² 的伺服电机分厂。产品出口美国、加拿大、丹麦等 30 多个国家和地区。")}</p>
     <div class="btn-row" style="margin-top:32px">
-      <a class="btn btn-red" href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")} <Icon name="arrow" /></a>
+      <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>
       <a class="btn btn-line on-dark" href={L("/about/why-trimotics/")}>{t("Why Trimotics", "为什么选择鼎承")}</a>
     </div>
   </PageHero>
@@ -108,6 +96,11 @@ const creds = t([
   <section class="section">
     <div class="container">
       <p class="big-line mb-0">{t("We don’t chase volume, and we don’t win work on the lowest price.", "在鼎承，我们不追求走量，也不靠压低报价抢单。")} <span class="soft">{t("We build products that stand the test of time — precise, reliable, and every unit as good as the first.", "我们要做的是经得起时间检验的产品：性能精准，品质稳定，每一台都和第一台一样可靠。")}</span></p>
+      <div class="stats mt-l">
+        {stats.map((s) => (
+          <div class="stat"><div class="num"><span set:html={s.n} /><small>{s.u}</small></div><p>{s.d}</p></div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -168,23 +161,6 @@ const creds = t([
     </div>
   </section>
 
-  <!-- 3. Edge + numbers -->
-  <section class="section">
-    <div class="container">
-      <div class="sec-head"><div class="eyebrow">{t("Our edge", "我们的优势")}</div><h2>{t("Four reasons founders choose us.", "创业者选择我们的四个理由")}</h2></div>
-      <div class="grid g4">
-        {edges.map((e) => (
-          <div class="card reveal"><span class="icon-box"><Icon name={e.icon} /></span><h3>{e.t}</h3><p>{e.d}</p></div>
-        ))}
-      </div>
-      <div class="stats mt-l">
-        {stats.map((s) => (
-          <div class="stat"><div class="num"><span set:html={s.n} /><small>{s.u}</small></div><p>{s.d}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- 4. History -->
   <section class="section dark">
     <div class="container">
@@ -223,23 +199,15 @@ const creds = t([
     </div>
   </section>
 
-  <!-- 6. Proof -->
+  <!-- 6. Proof: one approved case, the rest live in the case library -->
   <section class="section mist">
-    <div class="container">
-      <div class="sec-head split">
-        <div><div class="eyebrow">{t("Proof, not promises", "用案例说话")}</div><h2 class="mb-0">{t("Products we have built.", "我们做过的产品")}</h2></div>
+    <div class="container split">
+      <a class="proof-img reveal" href={L(`/case-studies/#${proof.slug}`)}><img src={proof.img} alt={proof.title} loading="lazy" /></a>
+      <div class="reveal">
+        <div class="eyebrow">{t("Proof, not promises", "用案例说话")}</div>
+        <h2 class="proof-title">{proof.title}</h2>
+        <p class="lead">{proof.outcome}</p>
         <a class="btn btn-line" href={L("/case-studies/")}>{t("View all cases", "查看全部案例")} <Icon name="arrow" /></a>
-      </div>
-      <div class="grid g3">
-        {cases.filter((c) => c.img).slice(0, 3).map((c) => (
-          <a class="card hover reveal" href={L(`/case-studies/#${c.slug}`)}>
-            {c.img && <div style="position:relative;margin:-8px 0 16px"><img src={c.img} alt={c.title} loading="lazy" style="border-radius:10px;aspect-ratio:16/10;object-fit:cover;width:100%" />{c.imgNote && <span class="img-tag">{c.imgNote}</span>}</div>}
-            <span class="badge grey">{c.sector}</span>
-            <h3>{c.title}</h3>
-            <p>{c.challenge}</p>
-            {c.approved ? <p class="muted" style="font-size:.88rem">{c.outcome}</p> : <p class="muted" style="font-size:.88rem">{t("Results are published after client approval.", "成果经客户同意后公布。")}</p>}
-          </a>
-        ))}
       </div>
     </div>
   </section>
@@ -277,6 +245,8 @@ const creds = t([
   @media (max-width: 860px) { .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; } .gal-big { grid-row: auto; grid-column: span 2; } .gal-wide { grid-column: auto; } }
   .team-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 88px); }
   @media (max-width: 760px) { .team-cols { grid-template-columns: 1fr; } }
+  .proof-img { display: block; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 3; }
+  .proof-img img { width: 100%; height: 100%; object-fit: cover; }
   .brand-mark { display: grid; place-items: center; background: var(--mist); border-radius: var(--r); min-height: 360px; }
   .brand-mark img { width: 52%; max-width: 280px; height: auto; }
 </style>

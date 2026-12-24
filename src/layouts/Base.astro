@@ -103,11 +103,11 @@ const year = new Date().getFullYear();
           </li>
         ))}
         <li class="mobile-lang"><a href={lang === "zh" ? alt.en : alt.zh} hreflang={lang === "zh" ? "en" : "zh-CN"} lang={lang === "zh" ? "en" : "zh-CN"}><Icon name="globe" />{lang === "zh" ? "English" : "中文"}</a></li>
-        <li class="mobile-cta"><a class="btn btn-red" href={L("/contact/")}>{t("Tell us what you are building", "告诉我们您的产品")}</a></li>
+        <li class="mobile-cta"><a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")}</a></li>
       </ul>
       <div class="nav-cta">
         <a class="lang-switch" href={lang === "zh" ? alt.en : alt.zh} hreflang={lang === "zh" ? "en" : "zh-CN"} lang={lang === "zh" ? "en" : "zh-CN"} title={lang === "zh" ? "Switch to English" : "切换到中文"}><Icon name="globe" /><span>{lang === "zh" ? "EN" : "中文"}</span></a>
-        <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "开始项目")} <Icon name="arrow" /></a>
+        <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>
         <button class="burger" id="burger" aria-label={t("Open menu", "打开菜单")} aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -156,7 +156,7 @@ const year = new Date().getFullYear();
         <div>
           <h4>{t("Contact", "联系")}</h4>
           <ul>
-            <li><a href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")}</a></li>
+            <li><a href={L("/contact/")}>{t("Start a project", "提交需求")}</a></li>
             {SITE.email && <li>{t("Email", "邮箱")}: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
             {wa && <li>WhatsApp: <a href={wa} target="_blank" rel="noopener">+{SITE.whatsapp}</a></li>}
             <li>{SITE.address || t("Shenzhen, China", "中国 · 深圳")}</li>
@@ -172,7 +172,7 @@ const year = new Date().getFullYear();
 
   <div class="float-cta" aria-label={t("Quick contact", "快速联系")}>
     {wa && <a class="fc fc-wa" href={wa} target="_blank" rel="noopener" aria-label={t("Chat on WhatsApp", "WhatsApp 咨询")}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.98.24-3.3-.69-2.79-1.1-4.56-3.96-4.7-4.15-.13-.18-1.12-1.49-1.12-2.85s.71-2.02.97-2.3c.25-.27.55-.34.73-.34h.53c.17 0 .4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></svg><span>WhatsApp</span></a>}
-    <a class="fc fc-brief" href={L("/contact/")} aria-label={t("Send us your project brief", "提交项目需求")}><Icon name="mail" /><span>{t("Send a brief", "提交需求")}</span></a>
+    <a class="fc fc-brief" href={L("/contact/")} aria-label={t("Send us your project brief", "提交项目需求")}><Icon name="mail" /><span>{t("Start a project", "提交需求")}</span></a>
   </div>
 
   <script is:inline>

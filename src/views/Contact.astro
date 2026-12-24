@@ -6,6 +6,28 @@ import { SITE } from "../site";
 import { i18n, type Lang } from "../i18n";
 const { lang = "en" } = Astro.props as { lang?: Lang };
 const { t, L } = i18n(lang);
+const reply = t(["Reply in about one working day", "An engineer reads your message and asks what we need to know."], ["约一个工作日内回复", "工程师阅读您的需求，并就关键信息向您确认。"]);
+// Three ways in. The choice changes the questions and is stored in the existing "stage" field.
+const paths = [
+  {
+    id: "product", icon: "cube", t: t("Develop a product", "开发整机产品"), d: t("From idea or prototype to volume production", "从创意或样机，做到批量生产"),
+    q1: t("What product are you building?", "您要做什么产品？"), p1: t("e.g. a ball launcher for coaching clubs", "例如：俱乐部训练用的发球机"),
+    q2: t("What should the motion part do?", "运动部件需要实现什么？"), p2: t("Load, speed, duty cycle, size, environment, budget…", "负载、速度、工作制、尺寸、使用环境、预算…"),
+    next: [reply, t(["Video call", "30–45 minutes on the product, the motion part and your timeline."], ["视频会议", "30–45 分钟，沟通产品、运动部件和项目周期。"]), t(["Feasibility review in ~1 week", "Concept, selection, timeline and a cost range — free for qualified projects."], ["约 1 周完成可行性评估", "方案构想、选型、周期和成本区间——符合条件的项目免费。"])],
+  },
+  {
+    id: "parts", icon: "motor", t: t("Buy motors or drives", "采购电机、驱动器"), d: t("Single units and batches", "单件、批量均可"),
+    q1: t("What machine is it for?", "用在什么设备上？"), p1: t("e.g. an AGV drive wheel", "例如：AGV 驱动轮"),
+    q2: t("Which model or specs do you need?", "需要什么型号或参数？"), p2: t("Model, power, voltage, torque, speed, quantity…", "型号、功率、电压、转矩、转速、数量…"),
+    next: [reply, t(["Selection check", "We confirm load, duty cycle and voltage, so the motor and drive fit."], ["确认选型", "核对负载、工作制和电压，确保电机和驱动器合适。"]), t(["One quote", "Motor and drive quoted together."], ["一并报价", "电机和驱动器一起报价。"])],
+  },
+  {
+    id: "other", icon: "team", t: t("Something else", "其他合作"), d: t("Supply, partnership, media", "供应商、渠道合作、媒体"),
+    q1: t("What is it about?", "关于什么事项？"), p1: t("e.g. distribution in Germany", "例如：德国市场代理"),
+    q2: t("Your message", "留言内容"), p2: t("Tell us a little about you and your idea.", "简单介绍您和您的想法。"),
+    next: [t(["Reply in about one working day", "We pass your message to the right person."], ["约一个工作日内回复", "我们会把您的留言转给对应的同事。"])],
+  },
+];
 const sel = t("Select…", "请选择…");
 const msg = t({
   invalid: "Please fill in questions 1–4 with a valid email, and agree to the privacy notice.",
@@ -26,35 +48,43 @@ const msg = t({
 });
 ---
 <Base lang={lang} title={t("Contact Trimotics — Tell us what you are building", "联系鼎承电气 — 告诉我们您要做的产品")} description={t("Send your product brief to Trimotics’ engineers. We reply within about one working day; an NDA is available before you share details.", "把产品需求发给鼎承电气的工程师。我们通常一个工作日内回复；分享细节前，可以先签保密协议。")} active="contact">
-  <PageHero lang={lang} crumb={t("Contact", "联系我们")} eyebrow={t("Contact", "联系我们")} title={t("Tell us what you are <span class='accent'>building.</span>", "告诉我们您要做的<span class='accent'>产品。</span>")} lead={t("We usually reply within one working day. NDA available before you share details.", "我们通常一个工作日内回复；分享细节前，可以先签保密协议。")} />
+  <PageHero lang={lang} photo="/motor/motor-test-bench.webp" crumb={t("Contact", "联系我们")} eyebrow={t("Contact", "联系我们")} title={t("Tell us what you are <span class='accent'>building.</span>", "告诉我们您要做的<span class='accent'>产品。</span>")} lead={t("We usually reply within one working day. NDA available before you share details.", "我们通常一个工作日内回复；分享细节前，可以先签保密协议。")} />
 
-  <section class="section">
-    <div class="container split top">
-      <form class="form reveal" id="brief" action="/api/brief" method="post" novalidate>
+  <section class="section tight">
+    <div class="container">
+      <fieldset class="paths" id="paths">
+        <legend>{t("What can we help with?", "您想找我们做什么？")}</legend>
+        {paths.map((p, i) => (
+          <label class="path"><input type="radio" name="path" value={p.id} form="brief" checked={i === 0} /><span class="icon-box"><Icon name={p.icon} /></span><span><b>{p.t}</b><small>{p.d}</small></span></label>
+        ))}
+      </fieldset>
+    </div>
+    <div class="container split top contact-grid">
+      <form class="form form-dark dark" id="brief" action="/api/brief" method="post" novalidate>
         <div class="ask-model" id="askModel" hidden><Icon name="motor" /><span>{t("You are asking about", "您正在咨询")} <b></b></span></div>
         <div class="field">
-          <label for="f1"><span class="q">1</span> {t("What product is it for?", "用在什么产品上？")}</label>
-          <input id="f1" name="product" required maxlength="500" placeholder={t("e.g. a ball launcher for coaching clubs", "例如：俱乐部训练用的发球机")} />
+          <label for="f1"><span class="q">1</span> <span id="q1">{paths[0].q1}</span></label>
+          <input id="f1" name="product" required maxlength="500" placeholder={paths[0].p1} />
         </div>
         <div class="field">
-          <label for="f2"><span class="q">2</span> {t("What should the motion part do?", "运动部件需要实现什么？")}</label>
-          <textarea id="f2" name="problem" required maxlength="5000" placeholder={t("Load, speed, duty cycle, size, environment, budget…", "负载、速度、工作制、尺寸、使用环境、预算…")}></textarea>
+          <label for="f2"><span class="q">2</span> <span id="q2">{paths[0].q2}</span></label>
+          <textarea id="f2" name="problem" required maxlength="5000" placeholder={paths[0].p2}></textarea>
         </div>
         <div class="row">
           <div class="field"><label for="n"><span class="q">3</span> {t("Name", "姓名")}</label><input id="n" name="name" required maxlength="120" autocomplete="name" /></div>
           <div class="field"><label for="e"><span class="q">4</span> {t("Work email", "工作邮箱")}</label><input id="e" name="email" type="email" required maxlength="200" autocomplete="email" /></div>
         </div>
 
-        <details class="more">
+        <details class="more" id="moreBox">
           <summary>{t("Add more details", "补充更多信息")} <small>{t("(optional — helps us reply faster)", "（选填，便于我们更快回复）")}</small></summary>
           <div class="row">
             <div class="field"><label for="c">{t("Company", "公司")}</label><input id="c" name="company" maxlength="200" autocomplete="organization" /></div>
             <div class="field"><label for="co">{t("Country", "国家/地区")}</label><input id="co" name="country" maxlength="100" autocomplete="country-name" /></div>
           </div>
           <div class="row">
-            <div class="field">
+            <div class="field" id="stageField">
               <label for="f3">{t("Stage", "项目阶段")}</label>
-              <select id="f3" name="stage"><option value="">{sel}</option><option value="Idea">{t("Idea", "想法阶段")}</option><option value="Prototype">{t("Prototype", "样机阶段")}</option><option value="Ready for production">{t("Ready for production", "准备量产")}</option><option value="Just need components">{t("Just need components", "只需要零部件")}</option></select>
+              <select id="f3" name="stage"><option value="">{sel}</option><option value="Idea">{t("Idea", "想法阶段")}</option><option value="Prototype">{t("Prototype", "样机阶段")}</option><option value="Ready for production">{t("Ready for production", "准备量产")}</option><option value="Just need components">{t("Just need components", "只需要零部件")}</option><option value="Partnership / other">{t("Partnership / other", "其他合作")}</option></select>
             </div>
             <div class="field">
               <label for="f4">{t("Quantity / year", "年需求量")}</label>
@@ -83,36 +113,59 @@ const msg = t({
         <input type="hidden" name="lang" value={lang} />
         <label class="check"><input type="checkbox" name="nda" /> {t("Send me an NDA first", "请先发我保密协议")}</label>
         <label class="check"><input type="checkbox" name="gdpr" required /> <span>{t("I agree to the ", "我已阅读并同意")}<a class="accent" href={L("/privacy/")}>{t("privacy notice", "隐私声明")}</a>{t(".", "。")}</span></label>
-        <button class="btn btn-red" type="submit" id="sendBtn" style="margin-top:10px">{t("Send", "提交")} <Icon name="arrow" /></button>
+        <button class="btn btn-red" type="submit" id="sendBtn">{t("Send", "提交需求")} <Icon name="arrow" /></button>
         <div class="form-note" id="formNote" role="status" aria-live="polite"></div>
       </form>
 
-      <div class="reveal">
-        <h2 style="font-size:1.8rem">{t("What happens next", "接下来会怎样")}</h2>
-        <div class="commit"><span class="icon-box"><Icon name="clock" /></span><div><h3>{t("1 · Reply in about one working day", "1 · 约一个工作日内回复")}</h3><p>{t("An engineer reads your brief and asks what we need to know.", "工程师阅读您的需求，并就关键信息向您确认。")}</p></div></div>
-        <div class="commit"><span class="icon-box"><Icon name="chat" /></span><div><h3>{t("2 · Video call", "2 · 视频会议")}</h3><p>{t("30–45 minutes on the product, the motion part and your timeline.", "30–45 分钟，沟通产品、运动部件和项目周期。")}</p></div></div>
-        <div class="commit"><span class="icon-box"><Icon name="ruler" /></span><div><h3>{t("3 · Feasibility review in ~1 week", "3 · 约 1 周完成可行性评估")}</h3><p>{t("Concept, selection, timeline and a cost range — free for qualified projects.", "方案构想、选型、周期和成本区间——符合条件的项目免费。")}</p></div></div>
-        <div class="commit" style="border-bottom:1px solid var(--line)"><span class="icon-box"><Icon name="motor" /></span><div><h3>{t("Only need a part?", "只需要零部件？")}</h3><p>{t("Yes, we sell single units. Tell us what it goes into and we’ll quote the right motor and drive.", "可以，单件也卖。告诉我们用在什么设备上，我们为您报合适的电机和驱动器。")}</p></div></div>
-        <div class="contact-lines">
-          {SITE.email && <div><Icon name="mail" /> {t("Email", "邮箱")} <a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>}
-          {SITE.whatsapp && <div><Icon name="chat" /> WhatsApp <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">+{SITE.whatsapp}</a></div>}
-          <div><Icon name="pin" /> {SITE.address || t("Shenzhen, China", "中国 深圳")}</div>
+      <div>
+        <h2 class="next-h">{t("What happens next", "接下来会怎样")}</h2>
+        {paths.map((p, i) => (
+          <ol class="next" data-for={p.id} hidden={i !== 0}>
+            {p.next.map(([h, d]) => <li><h3>{h}</h3><p>{d}</p></li>)}
+          </ol>
+        ))}
+        <div class="contact-card">
+          <h3>{t("Trimotics", "鼎承电气")}</h3>
+          <p>{t(SITE.legalName, SITE.legalNameZh)}</p>
+          <div class="contact-lines">
+            <div><Icon name="pin" /> {SITE.address || t("Shenzhen, China", "中国 深圳")}</div>
+            {SITE.email && <div><Icon name="mail" /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>}
+            {SITE.whatsapp && <div><Icon name="chat" /> <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">WhatsApp +{SITE.whatsapp}</a></div>}
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <script is:inline define:vars={{ msg, modelLine: t("Model: ", "咨询型号：") }}>
+  <script is:inline define:vars={{ msg, paths, modelLine: t("Model: ", "咨询型号：") }}>
     (function () {
       var f = document.getElementById("brief"), n = document.getElementById("formNote"), btn = document.getElementById("sendBtn");
       document.getElementById("srcPage").value = document.referrer ? new URL(document.referrer).pathname : "";
+      var STAGE = { parts: "Just need components", other: "Partnership / other" };
+      var radios = Array.prototype.slice.call(document.querySelectorAll('#paths input'));
+      function setPath(id) {
+        var p = paths.filter(function (x) { return x.id === id; })[0];
+        if (!p) return;
+        radios.forEach(function (r) { r.checked = r.value === id; });
+        document.getElementById("q1").textContent = p.q1; f.product.placeholder = p.p1;
+        document.getElementById("q2").textContent = p.q2; f.problem.placeholder = p.p2;
+        // Stage is only a question for product projects; otherwise it records the path.
+        document.getElementById("stageField").hidden = id !== "product";
+        if (STAGE[id]) f.stage.value = STAGE[id];
+        else if (f.stage.value === STAGE.parts || f.stage.value === STAGE.other) f.stage.value = "";
+        document.getElementById("moreBox").hidden = id === "other";
+        document.querySelectorAll(".next").forEach(function (o) { o.hidden = o.dataset.for !== id; });
+      }
+      radios.forEach(function (r) { r.addEventListener("change", function () { setPath(r.value); }); });
+      var checked = radios.filter(function (r) { return r.checked; })[0];
+      setPath(new URLSearchParams(location.search).get("type") || (checked && checked.value) || "product");
       // Arriving from a product card: /contact/?model=TCA060-01330BM2-01BA0
       var model = (new URLSearchParams(location.search).get("model") || "").trim().slice(0, 120);
       if (model) {
         var box = document.getElementById("askModel");
         box.querySelector("b").textContent = model; box.hidden = false;
         f.problem.value = modelLine + model + "\n";
-        f.stage.value = "Just need components";
+        setPath("parts");
       }
       function say(html, ok) { n.innerHTML = html; n.classList.add("show"); n.classList.toggle("ok", !!ok); n.classList.toggle("err", !ok); }
       f.addEventListener("submit", function (e) {
@@ -126,7 +179,7 @@ const msg = t({
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
           .then(function (res) {
             if (res.j.ok) {
-              f.reset(); document.getElementById("askModel").hidden = true;
+              var keep = data.path; f.reset(); setPath(keep); document.getElementById("askModel").hidden = true;
               say(msg.ok + (data.nda ? msg.nda : ""), true);
               if (window.gtag) window.gtag("event", "generate_lead", { form: "brief" });
             } else {
