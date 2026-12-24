@@ -28,20 +28,20 @@ const edges = t([
 const stats = t([
   { n: "17", u: "yrs", d: "building motors, since 2009" },
   { n: "30", u: "+", d: "countries our products are exported to" },
-  { n: "4,500", u: "m²", d: "servo motor factory in Ningbo" },
-  { n: "7", u: "sizes", d: "servo motor frames, 40 to 180 mm" },
+  { n: "4,500", u: "m²", d: "servo motor branch factory in Ningbo" },
+  { n: "12", u: "sizes", d: "servo motor frames, 40 to 260 mm" },
 ], [
   { n: "17", u: "年", d: "专注电机，始于 2009 年" },
   { n: "30", u: "+", d: "个国家和地区出口" },
-  { n: "4,500", u: "m²", d: "宁波伺服电机工厂" },
-  { n: "7", u: "种", d: "伺服电机机座，40–180 mm" },
+  { n: "4,500", u: "m²", d: "宁波伺服电机分厂" },
+  { n: "12", u: "种", d: "伺服电机机座，40–260 mm" },
 ]);
 
 const history = t([
   { y: "2009", t: "Founded in Shenzhen", d: "The company is founded in Shenzhen, starting with hybrid stepper motors and stepper drives." },
   { y: "Products", t: "Brushless DC and low-voltage servo", d: "The range grows to brushless DC motors, low-voltage servo motors and their drives, used in 3D printing, packaging, security, medical, smart-home, textile and communication equipment." },
   { y: "Markets", t: "Overseas markets", d: "Products are exported to the United States, Canada, Denmark and more than 30 countries." },
-  { y: "Factory", t: "Servo factory in Ningbo", d: "A 4,500 m² factory for custom servo motors opens in Ningbo. Servo motors now cover 40–180 mm frames, servo drives 400 W to 10 kW, plus multi-axis drives and real-time motion control." },
+  { y: "Factory", t: "Branch factory in Ningbo", d: "A 4,500 m² branch factory for custom servo motors opens in Ningbo, alongside the main factory in Shenzhen. Servo motors now cover 40–260 mm frames, servo drives 400 W to 10 kW, plus multi-axis drives and real-time motion control." },
   { y: "Robotics", t: "Robotics core components", d: "TX servo drives, TC / TCA servo motors, integrated mechanisms and heavy-duty joint modules for industrial, collaborative and legged robots and logistics vehicles." },
   { y: "Solutions", t: "Electromechanical solutions", d: "Motor, drive, control and mechanical design brought together, so one team takes a product from idea and prototype to volume." },
   { y: "Today", t: "17 years and still turning", d: "A High-Tech Enterprise with ISO 9001 quality management, CE-certified and RoHS-compliant products, serving clients in more than 30 countries." },
@@ -49,7 +49,7 @@ const history = t([
   { y: "2009", t: "深圳创立", d: "公司在深圳成立，从混合式步进电机和步进驱动器起步。" },
   { y: "产品", t: "无刷直流与低压伺服", d: "产品线扩展到无刷直流电机、低压伺服电机及配套驱动器，应用于 3D 打印、包装、安防、医疗、智能家居、纺织和通信设备。" },
   { y: "市场", t: "走向海外", d: "产品出口美国、加拿大、丹麦等 30 多个国家和地区。" },
-  { y: "工厂", t: "宁波伺服工厂", d: "4,500 m² 定制伺服电机工厂在宁波投产。伺服电机覆盖 40–180 mm 机座，伺服驱动器覆盖 400 W 至 10 kW，并提供多轴驱动和实时运动控制。" },
+  { y: "工厂", t: "宁波伺服分厂", d: "深圳本厂之外，4,500 m² 定制伺服电机分厂在宁波投产。伺服电机覆盖 40–260 mm 机座，伺服驱动器覆盖 400 W 至 10 kW，并提供多轴驱动和实时运动控制。" },
   { y: "机器人", t: "机器人核心部件", d: "TX 伺服驱动器、TC / TCA 伺服电机、一体化机构和重载关节模组，用于工业机器人、协作机器人、足式机器人和物流车。" },
   { y: "整机", t: "机电一体化解决方案", d: "整合电机、驱动、控制和机械设计，由一支团队把产品从想法、样机一路做到量产。" },
   { y: "至今", t: "17 年，仍在转动", d: `国家高新技术企业，通过 ISO 9001 质量管理体系认证，产品通过 CE 认证并符合 RoHS，服务 30 多个国家和地区的客户。` },
@@ -68,23 +68,21 @@ const people = t([
 ]);
 
 const gallery = t([
-  { src: "/factory/factory-gate.webp", alt: "Trimotics factory entrance", cap: "Factory entrance" },
-  { src: "/factory/factory-bending.webp", alt: "CNC press-brake bending area", cap: "CNC bending" },
+  { src: "/motor/motor-test-bench.webp", alt: "Motor test bench", cap: "Motor test bench" },
+  { src: "/motor/stator-winding.webp", alt: "Stator winding", cap: "Stator winding" },
   { src: "/factory/factory-laser.webp", alt: "Fiber laser cutting area", cap: "Laser cutting" },
   { src: "/factory/factory-welding.webp", alt: "Welding area", cap: "Welding" },
   { src: "/factory/factory-grinding.webp", alt: "Grinding and finishing area", cap: "Grinding &amp; finishing" },
-  { src: "/motor/stator-winding.webp", alt: "Stator winding", cap: "Stator winding" },
-  { src: "/motor/motor-test-bench.webp", alt: "Motor test bench", cap: "Motor test bench" },
   { src: "/factory/product-conveyors.webp", alt: "Finished belt conveyors ready for delivery", cap: "Finished units, ready to ship" },
+  { src: "/factory/factory-bending.webp", alt: "CNC press-brake bending area", cap: "CNC bending" },
 ], [
-  { src: "/factory/factory-gate.webp", alt: "鼎承电气工厂大门", cap: "工厂大门" },
-  { src: "/factory/factory-bending.webp", alt: "数控折弯区", cap: "数控折弯" },
+  { src: "/motor/motor-test-bench.webp", alt: "电机测试台", cap: "电机测试台" },
+  { src: "/motor/stator-winding.webp", alt: "定子绕线", cap: "定子绕线" },
   { src: "/factory/factory-laser.webp", alt: "光纤激光切割区", cap: "激光切割" },
   { src: "/factory/factory-welding.webp", alt: "焊接区", cap: "焊接" },
   { src: "/factory/factory-grinding.webp", alt: "打磨与表面处理区", cap: "打磨与表面处理" },
-  { src: "/motor/stator-winding.webp", alt: "定子绕线", cap: "定子绕线" },
-  { src: "/motor/motor-test-bench.webp", alt: "电机测试台", cap: "电机测试台" },
   { src: "/factory/product-conveyors.webp", alt: "待发货的皮带输送机成品", cap: "成品待发货" },
+  { src: "/factory/factory-bending.webp", alt: "数控折弯区", cap: "数控折弯" },
 ]);
 
 const creds = t([
@@ -99,7 +97,7 @@ const creds = t([
 ---
 <Base lang={lang} title={t("Who we are — Trimotics", "关于我们 — 鼎承电气")} description={t("Trimotics is a Shenzhen electromechanical product development and manufacturing company: 17 years of motors, with drive, control and mechanics under one roof.", "鼎承电气是一家总部位于深圳的机电一体化产品开发与制造公司：17 年专注电机，驱动、控制与机械结构由一支团队完成。")} active="about">
   <PageHero lang={lang} crumb={t("About / Who we are", "关于我们 / 公司介绍")} eyebrow={t("Who we are", "公司介绍")} title={t("Where good ideas <span class='accent'>start turning.</span>", "让好创意<span class='accent'>转起来。</span>")} lead={t("Trimotics is an electromechanical product development and manufacturing company headquartered in Shenzhen, China, focused on motors, drive control and complete motorized products.", "鼎承电气总部位于深圳，是一家专注于机电一体化的产品开发与制造公司，聚焦电机、驱动控制和整机电动产品。")}>
-    <p class="lead" style="margin-top:-4px">{t("Founded in Shenzhen in 2009, Trimotics has built motors for 17 years — stepper, brushless DC and servo motors and their drives — and runs a 4,500 m² servo motor factory in Ningbo. Our products are exported to the United States, Canada, Denmark and more than 30 countries.", "鼎承 2009 年创立于深圳，17 年来专注电机——步进电机、无刷直流电机、伺服电机及配套驱动器，并在宁波拥有 4,500 m² 的伺服电机工厂。产品出口美国、加拿大、丹麦等 30 多个国家和地区。")}</p>
+    <p class="lead" style="margin-top:-4px">{t("Founded in Shenzhen in 2009, Trimotics has built motors for 17 years — stepper, brushless DC and servo motors and their drives — with its main factory in Shenzhen and a 4,500 m² servo motor branch factory in Ningbo. Our products are exported to the United States, Canada, Denmark and more than 30 countries.", "鼎承 2009 年创立于深圳，17 年来专注电机——步进电机、无刷直流电机、伺服电机及配套驱动器，本厂设在深圳，并在宁波设有 4,500 m² 的伺服电机分厂。产品出口美国、加拿大、丹麦等 30 多个国家和地区。")}</p>
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-red" href={L("/contact/")}>{t("Tell us about your product", "告诉我们您的产品")} <Icon name="arrow" /></a>
       <a class="btn btn-line on-dark" href={L("/about/why-trimotics/")}>{t("Why Trimotics", "为什么选择鼎承")}</a>
@@ -164,7 +162,7 @@ const creds = t([
       </div>
       <div class="gallery">
         {gallery.map((g, i) => (
-          <figure class={`gal reveal ${i === 0 ? "gal-big" : ""}`}><img src={g.src} alt={g.alt} loading="lazy" /><figcaption set:html={g.cap} /></figure>
+          <figure class={`gal reveal ${i === 0 ? "gal-big" : i === gallery.length - 1 ? "gal-wide" : ""}`}><img src={g.src} alt={g.alt} loading="lazy" /><figcaption set:html={g.cap} /></figure>
         ))}
       </div>
     </div>
@@ -215,7 +213,7 @@ const creds = t([
         <p class="lead">{t("We know what it is like to face the unknowns of manufacturing. We don’t hand you a quote and wish you luck — we stay with you from the first sketch to the reorder, bringing in the right people at every stage.", "我们深知面对制造中的种种未知是什么感受。我们不会报个价就让您自求多福，而是从第一张草图陪您走到返单，在每个阶段调配合适的人。")}</p>
         {lang === "zh"
           ? <p class="muted">鼎承电气是深圳市鼎承电气有限公司的品牌。</p>
-          : <p class="muted">Trimotics is the brand of Shenzhen Dingcheng Electric Co., Ltd..</p>}
+          : <p class="muted">Trimotics is the brand of Shenzhen Dingcheng Electric Co., Ltd.</p>}
       </div>
       <div class="team-cols">
         {people.map((p) => (
@@ -275,7 +273,8 @@ const creds = t([
   .gal:hover img { transform: scale(1.04); }
   .gal figcaption { position: absolute; left: 12px; bottom: 12px; font-size: .78rem; font-weight: 600; color: #fff; background: rgba(30,35,41,.72); padding: 4px 10px; border-radius: 6px; }
   .gal-big { grid-row: span 2; }
-  @media (max-width: 860px) { .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; } .gal-big { grid-row: span 2; } }
+  .gal-wide { grid-column: span 2; }
+  @media (max-width: 860px) { .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; } .gal-big { grid-row: auto; grid-column: span 2; } .gal-wide { grid-column: auto; } }
   .team-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 88px); }
   @media (max-width: 760px) { .team-cols { grid-template-columns: 1fr; } }
   .brand-mark { display: grid; place-items: center; background: var(--mist); border-radius: var(--r); min-height: 360px; }
