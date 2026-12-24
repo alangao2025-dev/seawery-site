@@ -2,7 +2,8 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
-import Photo from "../components/Photo.astro";
+import Pains from "../components/Pains.astro";
+import ArtCards from "../components/ArtCards.astro";
 import CtaBand from "../components/CtaBand.astro";
 import { i18n, type Lang } from "../i18n";
 
@@ -10,107 +11,80 @@ const { lang = "en" } = Astro.props as { lang?: Lang };
 const { t, L } = i18n(lang);
 
 const pains = t([
-  { n: "01", t: "Backers won’t pledge to a render." },
-  { n: "02", t: "Investors want to see, hold and run a working prototype." },
-  { n: "03", t: "Factories won’t quote seriously until the design is proven." },
-  { n: "04", t: "A motor and a control board that were never tested together fail the moment real load is applied." },
+  "Backers won’t pledge to a render.",
+  "Investors want to see, hold and run a working prototype.",
+  "Factories won’t quote seriously until the design is proven.",
+  "A motor and a control board that were never tested together fail the moment real load is applied.",
 ], [
-  { n: "01", t: "支持者不会为一张效果图掏钱。" },
-  { n: "02", t: "投资人要看得见、拿得到、能运转的样机。" },
-  { n: "03", t: "设计没经过验证，工厂不会认真报价。" },
-  { n: "04", t: "电机和控制板从没一起测过，一加上真实负载就出问题。" },
+  "支持者不会为一张效果图掏钱。",
+  "投资人要看得见、拿得到、能运转的样机。",
+  "设计没经过验证，工厂不会认真报价。",
+  "电机和控制板从没一起测过，一加上真实负载就出问题。",
 ]);
 
 const protos = t([
-  { icon: "motor", t: "Motor sample", d: "Built to your torque, speed and mounting size; tested for efficiency, temperature rise, noise and performance curves." },
-  { icon: "chip", t: "Drive & control board", d: "PCB fabricated and assembled, firmware flashed, and speed control, positioning and over-current protection tuned." },
-  { icon: "cube", t: "Working whole-machine prototype", d: "Structure 3D-printed for fast iteration or CNC-machined for near-production look and feel; motor and board installed, then tested for running, load and reliability." },
+  { img: "/solutions/proto-motor.svg", t: "Motor sample", d: "Built to your torque, speed and mounting size; tested for efficiency, temperature rise, noise and performance curves." },
+  { img: "/solutions/proto-board.svg", t: "Drive & control board", d: "PCB fabricated and assembled, firmware flashed, and speed control, positioning and over-current protection tuned." },
+  { img: "/solutions/proto-machine.svg", t: "Working whole-machine prototype", d: "Structure 3D-printed or CNC-machined, motor and board installed, then tested for running, load and reliability." },
 ], [
-  { icon: "motor", t: "电机样品", d: "按您的扭矩、转速和安装尺寸制作，测试效率、温升、噪音和性能曲线。" },
-  { icon: "chip", t: "驱动控制板", d: "PCB 制板并完成贴装，烧录固件，调好调速、定位和过流保护。" },
-  { icon: "cube", t: "整机功能样机", d: "结构件用 3D 打印快速迭代，或用 CNC 加工获得接近量产的外观和手感；装入电机和控制板后，测试运行、负载和可靠性。" },
+  { img: "/solutions/proto-motor.svg", t: "电机样品", d: "按您的扭矩、转速和安装尺寸制作，测试效率、温升、噪音和性能曲线。" },
+  { img: "/solutions/proto-board.svg", t: "驱动控制板", d: "PCB 制板并完成贴装，烧录固件，调好调速、定位和过流保护。" },
+  { img: "/solutions/proto-machine.svg", t: "整机功能样机", d: "结构件用 3D 打印或 CNC 加工，装入电机和控制板后，测试运行、负载和可靠性。" },
 ]);
 
 const tooling = t([
-  { icon: "doc", t: "DFM report", d: "Manufacturability review plus mold-flow simulation (run with our tooling partner) to catch sink marks, warpage, weld lines and air traps before steel is cut." },
-  { icon: "factory", t: "Mold making", d: "Precision steel molds built by long-term partner mold makers using CNC, EDM and polishing, in steels such as 718H, S136H and NAK80. Trimotics reviews the design and stays responsible for the result." },
-  { icon: "ruler", t: "First trial samples (T1)", d: "First mold shots checked for surface, dimensions, fit and assembly. Flash, short shots and flow marks are fixed before approval." },
-  { icon: "flask", t: "Pilot run", d: "A small batch to validate assembly, quality control and performance — and to support certification such as CE and FCC before scaling. Pilot units can also serve marketing and investor demos." },
+  { img: "/solutions/dfm-files.svg", t: "DFM report", d: "Manufacturability review plus mold-flow simulation, run with our tooling partner, before steel is cut." },
+  { img: "/solutions/tool-mold.svg", t: "Mold making", d: "Precision steel molds built by long-term partner mold makers, in steels such as 718H, S136H and NAK80." },
+  { img: "/solutions/tool-t1.svg", t: "First trial samples (T1)", d: "First shots checked for surface, dimensions and fit. Defects are fixed before you approve." },
+  { img: "/solutions/tool-pilot.svg", t: "Pilot run", d: "A small batch validates assembly, quality and performance, and supports certification such as CE and FCC." },
 ], [
-  { icon: "doc", t: "DFM 报告", d: "可制造性评审加模流仿真（联合模具合作方完成），在开钢模前排查缩痕、翘曲、熔接线和困气。" },
-  { icon: "factory", t: "模具制造", d: "由长期合作的模具厂采用 CNC、EDM 和抛光工艺制造精密钢模，选用 718H、S136H、NAK80 等钢材。鼎承负责设计评审，并对结果负责到底。" },
-  { icon: "ruler", t: "首次试模样品（T1）", d: "检查首批试模件的外观、尺寸、配合和装配。飞边、缺料和流痕在确认前全部解决。" },
-  { icon: "flask", t: "小批试产", d: "小批量验证装配、品控和性能，并在放量前支持 CE、FCC 等认证。试产样品还可用于市场推广和投资人演示。" },
+  { img: "/solutions/dfm-files.svg", t: "DFM 报告", d: "开钢模前完成可制造性评审和模流仿真（联合模具合作方）。" },
+  { img: "/solutions/tool-mold.svg", t: "模具制造", d: "由长期合作的模具厂制造精密钢模，选用 718H、S136H、NAK80 等钢材。" },
+  { img: "/solutions/tool-t1.svg", t: "首次试模样品（T1）", d: "检查首批试模件的外观、尺寸和配合，缺陷在您确认前解决。" },
+  { img: "/solutions/tool-pilot.svg", t: "小批试产", d: "小批量验证装配、品控和性能，并支持 CE、FCC 等认证。" },
 ]);
 ---
 <Base lang={lang} title={t("Prototyping & Tooling — Trimotics", "样机与模具 — 鼎承电气")} description={t("Trimotics builds electromechanical prototypes that prove the product runs, and works with partner mold makers on tooling that proves it can be built — from first prototype to first 10,000 units.", "鼎承电气制作机电样机，证明产品能转起来；联合合作模具厂开模，证明产品能造出来——从第一台样机到第一万台产品。")} active="solutions">
-  <PageHero lang={lang} crumb={t("Solutions / Prototyping & Tooling", "解决方案 / 样机与模具")} eyebrow={t("Prototyping & Tooling", "样机与模具")} title={t("Prototypes prove it turns. <span class='accent'>Tooling proves it can be built.</span>", "样机证明它能转起来，<span class='accent'>模具证明它能造出来。</span>")} lead={t("Trimotics builds prototypes that validate function, performance and investor confidence — and, with our partner mold makers, tooling that delivers repeatable quality at scale.", "鼎承电气制作的样机，验证功能和性能，也赢得投资人的信心；我们联合合作模具厂开模，让批量生产的品质稳定可复现。")}>
+  <PageHero lang={lang} art="/process/tooling.svg" crumb={t("Solutions / Prototyping & Tooling", "解决方案 / 样机与模具")} eyebrow={t("Prototyping & Tooling", "样机与模具")} title={t("Prototypes prove it turns. <span class='accent'>Tooling proves it can be built.</span>", "样机证明它能转起来，<span class='accent'>模具证明它能造出来。</span>")} lead={t("Trimotics builds prototypes that validate function, performance and investor confidence — and, with our partner mold makers, tooling that delivers repeatable quality at scale.", "鼎承电气制作的样机，验证功能和性能，也赢得投资人的信心；我们联合合作模具厂开模，让批量生产的品质稳定可复现。")}>
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>
       <a class="btn btn-line on-dark" href={L("/process/")}>{t("See the whole process", "查看完整流程")}</a>
     </div>
   </PageHero>
 
-  <section class="section">
-    <div class="container">
-      <div class="sec-head"><div class="eyebrow">{t("Why prototypes matter", "为什么样机很重要")}</div><h2>{t("Investors, backers and factories all want proof.", "投资人、支持者和工厂，都要看到实证。")}</h2><p class="lead">{t("A prototype is the bridge from concept to credibility. It takes the risk out of the design before you pay for expensive tooling.", "样机是从概念走向可信的桥梁。在您为昂贵的模具买单之前，先把设计风险排除掉。")}</p></div>
-      <div class="grid g4">
-        {pains.map((p) => (
-          <div class="card reveal"><div class="big-n">{p.n}</div><p style="margin-top:18px;color:var(--ink);font-size:1.02rem">{p.t}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Pains title={t("Investors, backers and factories all want proof.", "<span class='nb'>投资人、支持者和工厂，</span><span class='nb'>都要看到实证。</span>")} items={pains} />
 
   <section class="section mist anchor" id="prototyping">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">{t("Our prototyping", "我们的样机")}</div><h2>{t("Prototypes that run — not just models that look right.", "能运转的样机，而不只是好看的模型。")}</h2><p class="lead">{t("Motor, drive and structure are prototyped together and tested as one machine, using production processes and materials.", "电机、驱动和结构一起打样，作为整机测试，采用量产工艺和材料。")}</p></div>
-      <div class="grid g3">
-        {protos.map((x) => (
-          <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
-        ))}
-      </div>
-      <div class="split mt-l">
-        <div class="reveal">
+      <div class="sec-head near"><div class="eyebrow">{t("Our prototyping", "我们的样机")}</div><h2 set:html={t("Prototypes that run — not just models that look right.", "<span class='nb'>能运转的样机，</span><span class='nb'>而不只是好看的模型。</span>")} /><p class="lead">{t("Motor, drive and structure are prototyped together and tested as one machine, using production processes and materials.", "电机、驱动和结构一起打样，作为整机测试，采用量产工艺和材料。")}</p></div>
+      <ArtCards items={protos} />
+      <div class="split top mt-l">
+        <div>
           <h3 style="font-size:1.4rem">{t("How you stay involved", "您如何全程参与")}</h3>
-          <ul class="ticks">
+          <ul class="ticks" style="margin-bottom:0">
             <li>{t("Test reports, photos and videos at every milestone", "每个里程碑提供测试报告、照片和视频")}</li>
             <li>{t("Regular video calls with the engineers building your product", "与负责您产品的工程师定期视频沟通")}</li>
             <li>{t("Prototypes shipped to you for hands-on testing and investor demos", "样机寄到您手上，用于实测和投资人演示")}</li>
             <li>{t("Each iteration signed off at a milestone before the next begins", "每一轮迭代都在里程碑节点确认后，才进入下一轮")}</li>
           </ul>
-          <div class="note-box"><b>{t("Deliverable:", "交付成果：")}</b>{t(" a working functional prototype, validated for manufacturability — not just for looks. Typically about two months from an agreed brief.", "一台可运行的功能样机，验证的是可制造性，而不只是外观。从需求确认起，通常约两个月。")}</div>
         </div>
-        <Photo class="reveal" style="min-height:0;aspect-ratio:1440/582" src="/motor/motor-dyno.webp" alt={t("Dynamometer test: drive motor, torque sensor and load motor", "测功机测试：驱动电机、扭矩传感器和负载电机")} note={t("Trimotics lab · dynamometer testing", "鼎承实验室 · 测功机测试")} />
+        <div class="note-box" style="font-size:1.02rem;padding:24px 28px"><b>{t("Deliverable:", "交付成果：")}</b>{t(" a working functional prototype, validated for manufacturability — not just for looks. Typically about two months from an agreed brief.", "一台可运行的功能样机，验证的是可制造性，而不只是外观。从需求确认起，通常约两个月。")}</div>
       </div>
     </div>
   </section>
 
   <section class="section dark anchor" id="tooling">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-head near">
         <div class="eyebrow">{t("Tooling", "模具")}</div>
         <h2>{t("Molds are where margin is made — or lost.", "利润是赚是亏，模具说了算。")}</h2>
-        <p class="lead">{t("Tooling is the step you can’t undo. We make sure the design is right before steel is cut.", "开模是无法撤回的一步。我们确保设计正确，再开钢模。")}</p>
+        <p class="lead">{t("A production mold is one of the largest single costs in a hardware project, and every later change means new steel and months lost. So we make sure the design is right before steel is cut.", "量产模具是硬件项目中最大的单项支出之一，开模后每改一次，都要重开钢模、耽误数月。所以我们先确保设计正确，再开钢模。")}</p>
       </div>
-      <div class="grid g3 mb-l">
-        <div class="card reveal"><span class="icon-box"><Icon name="coins" /></span><h3>{t("Steel is expensive", "钢模很贵")}</h3><p>{t("A production mold is one of the largest single costs in a hardware project.", "量产模具是硬件项目中最大的单项支出之一。")}</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="ruler" /></span><h3>{t("Mistakes get locked in", "错误会被固化")}</h3><p>{t("Every change means new steel, new samples and months lost — and the defect is in every unit until it’s fixed.", "每次修改都意味着重开钢模、重新打样、耽误数月；问题解决之前，每一台产品都带着缺陷。")}</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="shield" /></span><h3>{t("Fix it on paper first", "先在图纸上解决")}</h3><p>{t("Every problem solved before tooling protects many times its cost later.", "开模前解决的每一个问题，都能为后期省下数倍的成本。")}</p></div>
-      </div>
-      <div class="sec-head" style="margin-bottom:32px"><h3 style="font-size:1.4rem;color:#fff">{t("What tooling delivers", "模具阶段交付什么")}</h3></div>
-      <div class="grid g4">
-        {tooling.map((x) => (
-          <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
-        ))}
-      </div>
+      <ArtCards items={tooling} cols={4} />
       <p class="note-box mt-l" style="background:#262C33;color:var(--steel-light);border-left-color:var(--red)">{t("Molds are built by our long-term partner mold makers in the Pearl River Delta. Trimotics runs the DFM review, approves T1 samples with you and stays your single point of responsibility. Mold ownership is written into your contract.", "模具由珠三角长期合作的模具厂制造。鼎承负责 DFM 评审，与您一起确认 T1 样品，始终是您唯一的责任方。模具归属写入合同。")}</p>
     </div>
   </section>
 
-  <CtaBand lang={lang} title={t("From your first prototype to your first 10,000 units.", "从第一台样机，到第一万台产品。")} soft={t("Done right, every step.", "每一步，都做对。")} text={t("Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details.", "告诉我们您要做的产品。我们通常一个工作日内回复；分享细节前，可以先签保密协议。")} />
+  <CtaBand lang={lang} title={t("From your first prototype to your first 10,000 units.", "<span class='nb'>从第一台样机，</span><span class='nb'>到第一万台产品。</span>")} soft={t("Done right, every step.", "每一步，都做对。")} text={t("Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details.", "告诉我们您要做的产品。我们通常一个工作日内回复；分享细节前，可以先签保密协议。")} />
 </Base>
 
-<style>
-  .big-n { font-size: 2.2rem; font-weight: 800; letter-spacing: -.04em; color: var(--red); line-height: 1; }
-</style>

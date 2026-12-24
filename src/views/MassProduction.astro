@@ -2,7 +2,8 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
-import Photo from "../components/Photo.astro";
+import Pains from "../components/Pains.astro";
+import ArtCards from "../components/ArtCards.astro";
 import CtaBand from "../components/CtaBand.astro";
 import { i18n, type Lang } from "../i18n";
 
@@ -10,115 +11,98 @@ const { lang = "en" } = Astro.props as { lang?: Lang };
 const { t, L } = i18n(lang);
 
 const pains = t([
-  { n: "01", t: "One defective part cascades into thousands of failed units." },
-  { n: "02", t: "Relying on one outside factory puts your IP and your quality in someone else’s hands." },
-  { n: "03", t: "Bought-in motors vary from batch to batch — and the whole machine’s performance varies with them." },
+  "One defective part cascades into thousands of failed units.",
+  "Relying on one outside factory puts your IP and your quality in someone else’s hands.",
+  "Bought-in motors vary from batch to batch — and the whole machine’s performance varies with them.",
 ], [
-  { n: "01", t: "一个零件有缺陷，就可能连带上千台产品出问题。" },
-  { n: "02", t: "只依赖一家外部工厂，您的知识产权和品质就掌握在别人手里。" },
-  { n: "03", t: "外购电机批次之间差异大，整机性能也跟着波动。" },
+  "一个零件有缺陷，就可能连带上千台产品出问题。",
+  "只依赖一家外部工厂，您的知识产权和品质就掌握在别人手里。",
+  "外购电机批次之间差异大，整机性能也跟着波动。",
 ]);
 
 const safeguards = t([
-  { icon: "motor", t: "The motor never leaves our hands", d: "Motors are designed and built in Trimotics’ own factory and tested before they leave the motor line. The core of your product never passes through an outside workshop." },
-  { icon: "cube", t: "Split bill of materials", d: "Supporting parts go to audited partner factories, and each one makes only its own part. No outside supplier sees the complete design." },
-  { icon: "chip", t: "Critical parts bought direct", d: "Batteries, sensors, PCBs and chips are purchased directly from trusted suppliers — never through unknown channels." },
-  { icon: "shield", t: "Part-level QA and QC", d: "Every critical part passes incoming inspection before it reaches the line, and batches are traceable from part to finished unit." },
+  { img: "/solutions/mass-inhouse.svg", t: "The motor never leaves our hands", d: "Designed, built and tested in Trimotics’ own factory. The core of your product never passes through an outside workshop." },
+  { img: "/solutions/mass-split.svg", t: "Split bill of materials", d: "Supporting parts go to audited partner factories, and each one makes only its own part. No outside supplier sees the complete design." },
+  { img: "/solutions/mass-parts.svg", t: "Critical parts bought direct", d: "Batteries, sensors, PCBs and chips are purchased directly from trusted suppliers — never through unknown channels." },
+  { img: "/solutions/mass-inspect.svg", t: "Part-level QA and QC", d: "Every critical part passes incoming inspection before it reaches the line, and batches are traceable from part to finished unit." },
 ], [
-  { icon: "motor", t: "电机始终在我们手里", d: "电机在鼎承自有工厂设计和制造，下线前完成测试。产品的核心从不经过外部车间。" },
-  { icon: "cube", t: "拆分物料清单", d: "配套件交给经过审核的合作工厂，每家只做自己那一部分。没有任何外部供应商能看到完整设计。" },
-  { icon: "chip", t: "关键件直接采购", d: "电池、传感器、PCB 和芯片直接向可信供应商采购，绝不经过来路不明的渠道。" },
-  { icon: "shield", t: "零件级 QA 与 QC", d: "每个关键零件上线前都经过来料检验，批次可从零件追溯到成品。" },
+  { img: "/solutions/mass-inhouse.svg", t: "电机始终在我们手里", d: "在鼎承自有工厂设计、制造和测试，产品的核心从不经过外部车间。" },
+  { img: "/solutions/mass-split.svg", t: "拆分物料清单", d: "配套件交给经过审核的合作工厂，每家只做自己那一部分。没有任何外部供应商能看到完整设计。" },
+  { img: "/solutions/mass-parts.svg", t: "关键件直接采购", d: "电池、传感器、PCB 和芯片直接向可信供应商采购，绝不经过来路不明的渠道。" },
+  { img: "/solutions/mass-inspect.svg", t: "零件级 QA 与 QC", d: "每个关键零件上线前都经过来料检验，批次可从零件追溯到成品。" },
 ]);
 
 const qc = t([
-  { icon: "check", t: "Pre-production sample", d: "The final product is sent to you for approval before volume begins." },
-  { icon: "doc", t: "Quality standard document", d: "Tolerances, inspection methods and defect classes — agreed by Trimotics, you and our suppliers." },
-  { icon: "ruler", t: "QA during the build", d: "Audits on the production floor catch problems early, before they spread." },
-  { icon: "flask", t: "QC at output", d: "Finished units are checked against the standard you signed off." },
-  { icon: "factory", t: "Assembly in our own factory", d: "Line setup, operator training and station-level checks keep every build repeatable." },
-  { icon: "wave", t: "Traceability", d: "Batch and serial records link each unit to its parts and test results, so any issue can be traced and contained fast." },
+  { t: "Pre-production sample", d: "The final product is sent to you for approval before volume begins." },
+  { t: "Quality standard document", d: "Tolerances, inspection methods and defect classes — agreed by Trimotics, you and our suppliers." },
+  { t: "QA during the build", d: "Audits on the production floor catch problems early, before they spread." },
+  { t: "QC at output", d: "Finished units are checked against the standard you signed off." },
+  { t: "Assembly in our own factory", d: "Line setup, operator training and station-level checks keep every build repeatable." },
+  { t: "Traceability", d: "Batch and serial records link each unit to its parts and test results, so any issue can be traced and contained fast." },
 ], [
-  { icon: "check", t: "产前样", d: "批量生产前，先把最终产品寄给您确认。" },
-  { icon: "doc", t: "质量标准文件", d: "公差、检验方法和缺陷等级，由鼎承、您和供应商三方共同确认。" },
-  { icon: "ruler", t: "生产过程 QA", d: "在产线现场审核，问题在扩散之前就被发现。" },
-  { icon: "flask", t: "出货 QC", d: "成品按您确认的标准逐项检验。" },
-  { icon: "factory", t: "自有工厂组装", d: "产线布置、操作员培训和工位检查，确保每次生产都能稳定复现。" },
-  { icon: "wave", t: "全程追溯", d: "批次和序列号记录把每台产品与其零件和测试结果关联起来，任何问题都能快速追溯和控制。" },
+  { t: "产前样", d: "批量生产前，先把最终产品寄给您确认。" },
+  { t: "质量标准文件", d: "公差、检验方法和缺陷等级，由鼎承、您和供应商三方共同确认。" },
+  { t: "生产过程 QA", d: "在产线现场审核，问题在扩散之前就被发现。" },
+  { t: "出货 QC", d: "成品按您确认的标准逐项检验。" },
+  { t: "自有工厂组装", d: "产线布置、操作员培训和工位检查，确保每次生产都能稳定复现。" },
+  { t: "全程追溯", d: "批次和序列号记录把每台产品与其零件和测试结果关联起来，任何问题都能快速追溯和控制。" },
 ]);
 ---
 <Base lang={lang} title={t("Mass Production — Trimotics", "批量生产 — 鼎承电气")} description={t("Volume production with consistent quality and protected IP: motors built in-house, final assembly in Trimotics' own factory, part-level QC and full traceability.", "品质如一、知识产权受保护的批量生产：电机自主制造，在鼎承自有工厂总装，零件级品控，全程可追溯。")} active="solutions">
-  <PageHero lang={lang} crumb={t("Solutions / Mass Production", "解决方案 / 批量生产")} eyebrow={t("Mass Production", "批量生产")} title={t("Volume production. <span class='accent'>Consistent quality. A design that stays yours.</span>", "批量生产，<span class='accent'>品质如一，设计始终属于您。</span>")} lead={t("Core-component control keeps your design protected and your product consistent at scale — with motors built in-house and final assembly in Trimotics’ own factory.", "掌控核心部件，让您的设计受到保护，放量后品质依然稳定——电机自主制造，在鼎承自有工厂完成总装。")}>
+  <PageHero lang={lang} art="/process/production.svg" crumb={t("Solutions / Mass Production", "解决方案 / 批量生产")} eyebrow={t("Mass Production", "批量生产")} title={t("Volume production. <span class='accent'>Consistent quality. A design that stays yours.</span>", "批量生产，<span class='accent'>品质如一，设计始终属于您。</span>")} lead={t("Core-component control keeps your design protected and your product consistent at scale — with motors built in-house and final assembly in Trimotics’ own factory.", "掌控核心部件，让您的设计受到保护，放量后品质依然稳定——电机自主制造，在鼎承自有工厂完成总装。")}>
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>
       <a class="btn btn-line on-dark" href={L("/process/")}>{t("See the whole process", "查看完整流程")}</a>
     </div>
   </PageHero>
 
-  <section class="section">
-    <div class="container">
-      <div class="sec-head"><div class="eyebrow">{t("The risk", "风险所在")}</div><h2>{t("Most production failures happen at scale.", "大多数生产问题，出在放量之后。")}</h2><p class="lead">{t("Without structured control, IP theft, inconsistent quality and eroded margins all become real risks.", "没有体系化的管控，知识产权泄露、品质不稳和利润被侵蚀都会成为现实风险。")}</p></div>
-      <div class="grid g3">
-        {pains.map((p) => (
-          <div class="card reveal"><div class="big-n">{p.n}</div><p style="margin-top:18px;color:var(--ink);font-size:1.02rem">{p.t}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Pains title={t("Most production failures happen at scale.", "大多数生产问题，出在放量之后。")} items={pains} />
 
   <section class="section dark">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-head near">
         <div class="eyebrow">{t("Core-component control", "核心部件管控")}</div>
-        <h2>{t("Our structural safeguard for founders.", "为创业者设计的结构性保障。")}</h2>
-        <p class="lead">{t("Protection that doesn’t depend on watching a factory — it is built into how the product is made.", "保护不靠盯着工厂，而是融入产品的制造方式本身。")}</p>
+        <h2 set:html={t("Protection built into how the product is made.", "<span class='nb'>把保护融入</span><span class='nb'>制造方式本身。</span>")} />
+        <p class="lead">{t("It doesn’t depend on someone watching a factory.", "不靠派人盯着工厂。")}</p>
       </div>
-      <div class="grid g4">
-        {safeguards.map((x) => (
-          <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
-        ))}
-      </div>
+      <ArtCards items={safeguards} cols={4} />
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="sec-head"><div class="eyebrow">{t("Quality system", "质量体系")}</div><h2>{t("How every unit stays like the first.", "如何让每一台都和第一台一样。")}</h2></div>
-      <div class="grid g3">
-        {qc.map((x) => (
-          <div class="card reveal"><span class="icon-box"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></div>
-        ))}
-      </div>
-      <div class="split mt-l">
-        <div class="reveal">
-          <h3 style="font-size:1.4rem">{t("What you receive", "您将收到")}</h3>
-          <ul class="ticks">
-            <li>{t("Approved pre-production sample", "经您确认的产前样")}</li>
-            <li>{t("Signed quality standard document", "签署的质量标准文件")}</li>
-            <li>{t("QA / QC reports and motor test records", "QA / QC 报告和电机测试记录")}</li>
-            <li>{t("Batch and serial traceability records", "批次和序列号追溯记录")}</li>
-            <li>{t("A full production run built to spec, under your brand", "按规格完成、使用您品牌的整批产品")}</li>
-          </ul>
-        </div>
-        <Photo class="reveal" style="min-height:360px" src="/motor/stator-winding.webp" alt={t("Stator winding by hand in the Trimotics factory", "鼎承工厂内的定子手工绕线")} note={t("Trimotics factory · stator winding", "鼎承工厂 · 定子绕线")} />
+      <div class="sec-head near"><div class="eyebrow">{t("Quality system", "质量体系")}</div><h2>{t("How every unit stays like the first.", "如何让每一台都和第一台一样。")}</h2></div>
+      <div class="split">
+        <img class="feat-img reveal" src="/solutions/mass-trace.svg" alt="" width="800" height="600" loading="lazy" />
+        <ul class="checklist">{qc.map((x) => <li><b>{x.t}</b><span>{x.d}</span></li>)}</ul>
       </div>
     </div>
   </section>
 
-  <section class="section mist">
-    <div class="container">
-      <div class="sec-head"><div class="eyebrow">{t("Long-term production", "长期生产")}</div><h2>{t("A partner for every production run.", "每一批生产，都有可靠的伙伴。")}</h2></div>
-      <div class="grid g3">
-        <div class="card reveal"><span class="icon-box"><Icon name="factory" /></span><h3>{t("Scaling", "逐步放量")}</h3><p>{t("From pilot runs to volume, the same team, factory and quality standard grow with your demand.", "从小批试产到批量生产，同一支团队、同一座工厂、同一套质量标准，随您的需求一起增长。")}</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="clock" /></span><h3>{t("Reorders", "返单")}</h3><p>{t("Flexible split batches, and early reminders before holidays and Chinese New Year so stock is planned in time.", "灵活分批交货；节假日和春节前提前提醒，让备货及时到位。")}</p></div>
-        <div class="card reveal"><span class="icon-box"><Icon name="shield" /></span><h3>{t("Consistency", "始终如一")}</h3><p>{t("Quality, IP protection and margins held steady from one production cycle to the next.", "品质、知识产权保护和利润，在每一个生产周期都保持稳定。")}</p></div>
+  <section class="section tight mist">
+    <div class="container split top">
+      <div>
+        <h2 style="font-size:clamp(1.5rem,2.4vw,2rem)">{t("What you receive", "您将收到")}</h2>
+        <ul class="ticks" style="margin-bottom:0">
+          <li>{t("Approved pre-production sample", "经您确认的产前样")}</li>
+          <li>{t("Signed quality standard document", "签署的质量标准文件")}</li>
+          <li>{t("QA / QC reports and motor test records", "QA / QC 报告和电机测试记录")}</li>
+          <li>{t("Batch and serial traceability records", "批次和序列号追溯记录")}</li>
+          <li>{t("A full production run built to spec, under your brand", "按规格完成、使用您品牌的整批产品")}</li>
+        </ul>
+      </div>
+      <div>
+        <h2 style="font-size:clamp(1.5rem,2.4vw,2rem)">{t("When you reorder", "返单时")}</h2>
+        <ul class="ticks">
+          <li>{t("The same team, factory and quality standard, from pilot run to volume", "从小批试产到批量生产，团队、工厂和质量标准都不变")}</li>
+          <li>{t("Flexible split batches", "灵活分批交货")}</li>
+          <li>{t("Early reminders before holidays and Chinese New Year", "节假日和春节前提前提醒备货")}</li>
+        </ul>
+        <a class="link-arrow" href={L("/process/#partnership")}>{t("See an example of split delivery", "看分批交付的例子")} <Icon name="arrow" /></a>
       </div>
     </div>
   </section>
 
-  <CtaBand lang={lang} title={t("Scale safely. Protect your product.", "安心放量，守护您的产品。")} soft={t("The first unit and the ten-thousandth, built the same way.", "第一台怎么做，第一万台就怎么做。")} text={t("Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details.", "告诉我们您要做的产品。我们通常一个工作日内回复；分享细节前，可以先签保密协议。")} />
+  <CtaBand lang={lang} title={t("Scale safely. Protect your product.", "<span class='nb'>安心放量，</span><span class='nb'>守护您的产品。</span>")} soft={t("The first unit and the ten-thousandth, built the same way.", "<span class='nb'>第一台怎么做，</span><span class='nb'>第一万台就怎么做。</span>")} text={t("Tell us what you are building. We usually reply within one working day, and you can ask for an NDA before you share any details.", "告诉我们您要做的产品。我们通常一个工作日内回复；分享细节前，可以先签保密协议。")} />
 </Base>
 
-<style>
-  .big-n { font-size: 2.2rem; font-weight: 800; letter-spacing: -.04em; color: var(--red); line-height: 1; }
-</style>

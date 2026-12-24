@@ -17,7 +17,7 @@ const {
       <Rings class="bg-rings" slots={false} />
       <div class="cut"></div>
       <div style="position:relative">
-        <h2>{title}<br /><span class="soft">{soft}</span></h2>
+        <h2><Fragment set:html={title} /><br /><span class="soft" set:html={soft} /></h2>
         <p>{text}</p>
         <div class="btn-row">
           <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>

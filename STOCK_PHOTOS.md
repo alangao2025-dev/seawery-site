@@ -1,5 +1,7 @@
 # Photos
 
+Illustrations in public/process/ and public/solutions/ are original vector drawings (no stock, no text inside), used on /process/ and the three /solutions/ pages.
+
 ## SEAWERY factory photos (public/factory/) — from 公司图片.zip, retouched
 Processing: lens/tilt correction, white balance (green cast removed), highlight recovery, local contrast, denoise, sharpening, light vignette.
 

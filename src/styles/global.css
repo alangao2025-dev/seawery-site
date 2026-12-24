@@ -476,3 +476,50 @@ body.lang-zh .cta-band h2 .soft { display: block; text-wrap: balance; }
 .proof-title { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
 /* Half-width columns: long Chinese clauses may break mid-clause */
 body.lang-zh .split > div > h2 { word-break: normal; overflow-wrap: normal; line-break: strict; }
+
+/* Solution pages: illustrated hero, fact strip, feature rows, picture cards (art in public/solutions, public/process) */
+.hero-art { height: auto; border-radius: 20px; }
+.nb { display: inline-block; }
+@media (min-width: 961px) { .has-art > .container { padding-right: min(46%, 600px); min-height: 340px; } .has-art .hero-art { position: absolute; right: 24px; top: 50%; width: min(40%, 500px); transform: translateY(-50%); } .page-hero.has-art h1 { font-size: clamp(2.1rem, 3.7vw, 3.1rem); } }
+@media (max-width: 960px) { .hero-art { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-top: 32px; } }
+.pains { display: grid; grid-template-columns: 5fr 7fr; gap: 24px clamp(32px, 6vw, 88px); align-items: start; }
+.pains h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin: 0; }
+.pains ul { list-style: none; margin: 0; padding: 0; }
+.pains li { padding: 14px 0 14px 30px; border-top: 1px solid var(--line); position: relative; color: var(--ink); }
+.pains li:first-child { border-top: 0; padding-top: 4px; }
+.pains li::before { content: "×"; position: absolute; left: 2px; color: var(--copper); font-weight: 800; font-size: 1.25rem; line-height: 1.3; }
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding: 24px 0; }
+.feat:nth-child(even) .feat-img { order: 2; }
+.feat-img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: var(--r); }
+.feat h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: 10px; }
+.feat p { margin: 0 0 16px; }
+.mist .feat-img { background: #fff; }
+.acard { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--r); }
+.acard img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.acard > div { padding: 20px 22px 22px; }
+.acard h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.acard p { margin: 0; color: var(--steel); font-size: .95rem; }
+.dark .acard { background: #2B323A; border-color: #3A434D; }
+.dark .acard h3 { color: #fff; } .dark .acard p { color: var(--steel-light); }
+.more { border-top: 1px solid var(--line); }
+.more summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; list-style: none; font-weight: 600; color: var(--dark); }
+.more summary::-webkit-details-marker { display: none; }
+.more summary svg { width: 20px; height: 20px; flex: none; color: var(--steel); transition: transform .2s; }
+.more[open] summary svg { transform: rotate(180deg); }
+.more .ticks { margin: 4px 0 12px; gap: 10px; font-size: .95rem; }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; }
+.checklist li { padding: 12px 0; border-top: 1px solid var(--line); }
+.checklist li:first-child { border-top: 0; }
+.checklist b { display: block; color: var(--dark); }
+.checklist span { color: var(--steel); font-size: .95rem; }
+.dark .checklist li { border-color: #3A434D; } .dark .checklist b { color: #fff; } .dark .checklist span { color: var(--steel-light); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(28px, 5vw, 72px); }
+.two-col li:nth-child(2) { border-top: 0; }
+.sec-head.near { margin-bottom: 32px; }
+@media (max-width: 760px) {
+  .pains, .feat, .two-col { grid-template-columns: 1fr; }
+  .feat { gap: 18px; padding: 16px 0; } .feat:nth-child(even) .feat-img { order: 0; }
+  .two-col li:nth-child(2) { border-top: 1px solid var(--line); } .dark .two-col li:nth-child(2) { border-color: #3A434D; }
+}
+@media (max-width: 640px) { .grid:has(> .acard) { gap: 14px; } .acard { flex-direction: row; align-items: stretch; } .acard img { width: 112px; aspect-ratio: auto; flex: none; background: #E9EFF7; object-fit: contain; } .acard > div { padding: 16px; } }
+@media (max-width: 900px) { .pains { grid-template-columns: 1fr; } }

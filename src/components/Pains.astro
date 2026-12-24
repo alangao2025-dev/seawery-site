@@ -1,0 +1,7 @@
+---
+// Compact "what goes wrong" strip: heading on the left, short list on the right.
+const { title, items } = Astro.props as { title: string; items: string[] };
+---
+<section class="section tight">
+  <div class="container pains"><h2 set:html={title} /><ul>{items.map((x) => <li>{x}</li>)}</ul></div>
+</section>

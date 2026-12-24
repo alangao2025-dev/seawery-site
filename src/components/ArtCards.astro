@@ -1,0 +1,7 @@
+---
+// Picture cards: illustration on top (left on phones), short text below.
+const { items, cols = 3 } = Astro.props as { items: { img: string; t: string; d: string }[]; cols?: number };
+---
+<div class={`grid g${cols}`}>
+  {items.map((x) => <div class="acard reveal"><img src={x.img} alt="" width="800" height="600" loading="lazy" /><div><h3>{x.t}</h3><p>{x.d}</p></div></div>)}
+</div>

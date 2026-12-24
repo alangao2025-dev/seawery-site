@@ -1,17 +1,18 @@
 ---
 import Rings from "./Rings.astro";
 import { i18n, langFromPath } from "../i18n";
-const { eyebrow, title, lead, crumb, photo = "", photoPos = "center", lang = langFromPath(Astro.url.pathname) } = Astro.props;
+const { eyebrow, title, lead, crumb, photo = "", photoPos = "center", art = "", lang = langFromPath(Astro.url.pathname) } = Astro.props;
 const { t, L } = i18n(lang);
 ---
-<section class={`page-hero ${photo ? "has-photo" : ""}`}>
-  {photo ? <img class="hero-bg" src={photo} alt="" style={`object-position:${photoPos}`} /> : <Rings class="bg-rings" />}
+<section class={`page-hero ${photo ? "has-photo" : ""} ${art ? "has-art" : ""}`}>
+  {photo ? <img class="hero-bg" src={photo} alt="" style={`object-position:${photoPos}`} /> : !art && <Rings class="bg-rings" />}
   <div class="container" style="position:relative">
     <div class="crumbs"><a href={L("/")}>{t("Home", "首页")}</a> &nbsp;/&nbsp; {crumb}</div>
     {eyebrow && <div class="eyebrow">{eyebrow}</div>}
     <h1 set:html={title} />
     {lead && <p class="lead">{lead}</p>}
     <slot />
+    {art && <img class="hero-art" src={art} alt="" width="800" height="600" />}
   </div>
   <div class="cut"></div>
 </section>
