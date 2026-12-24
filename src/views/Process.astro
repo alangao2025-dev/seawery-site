@@ -11,13 +11,10 @@ const { lang = "en" } = Astro.props as { lang?: Lang };
 const { t, L } = i18n(lang);
 const stages = getStages(lang);
 const steps = getSteps(lang);
-// Photo per stage; kick-off and partnership use a small drawn example instead.
-const photos: Record<string, { src: string; cap: string }> = {
-  development: { src: "/motor/bldc-outrunner.webp", cap: t("Motor samples: rotors and wound stators", "电机样品：转子与绕好线的定子") },
-  tooling: { src: "/factory/factory-machining.webp", cap: t("Trimotics factory · machining", "鼎承工厂 · 机加工") },
-  production: { src: "/motor/stator-winding.webp", cap: t("Trimotics factory · stator winding", "鼎承工厂 · 定子绕线") },
-  logistics: { src: "/factory/product-conveyors.webp", cap: t("Finished units, ready to ship", "成品待发货") },
-};
+// Illustration per stage (public/process/<id>.svg, no text inside, shared by EN and ZH).
+// Kick-off and partnership show a drawn example instead when opened.
+const art = (id: string) => `/process/${id}.svg`;
+const hasBoard = (id: string) => id === "kickoff" || id === "partnership";
 const sortBoard = t(
   [["Must have", ["Continuous launch", "Battery powered"]], ["Nice to have", ["Remote control"]], ["Optional", ["Phone app"]]],
   [["必须有", ["连续发球", "电池供电"]], ["最好有", ["遥控"]], ["可有可无", ["手机 App"]]],
@@ -37,19 +34,19 @@ const moreZh: Record<string, string> = {
 };
 
 const detail = t([
-  { icon: "chat", you: "Share the brief: product, what the moving part must do, budget, funding, quantity, timeline. Ask for an NDA first if you like.", we: "Reply within about one working day. Run business and product calls, sort features into must-have / nice-to-have / optional, and deliver a feasibility review and project proposal in about one week." },
-  { icon: "flask", you: "Sign the NDA and development contract; review CAD, drawings and key design decisions; test the prototype.", we: "Design structure, motor, drive, control and electronics; build a motor sample, drive board and working prototype; share reports, photos, videos and regular video calls." },
-  { icon: "ruler", you: "Approve the DFM report and the T1 samples.", we: "Run DFM and mold-flow analysis (with our tooling partner), have the molds built by partner mold makers, fix T1 issues and run a pilot batch — with certification support such as CE and FCC." },
-  { icon: "factory", you: "Approve the pre-production sample and the quality standard; place the volume order.", we: "Build in our own factory with QA audits, QC inspection, incoming inspection of key parts and batch traceability; provide QA reports." },
-  { icon: "truck", you: "Choose the trade terms (EXW, FOB, DDP or DDU) and destination.", we: "Handle packaging, compliance marks, freight, customs documents and, if needed, overseas third-party warehousing." },
-  { icon: "clock", you: "Share your sales forecast and reorder plans.", we: "Remind you early before holidays and Chinese New Year, and split batches when it helps your cash flow." },
+  { you: "Share the brief: product, what the moving part must do, budget, funding, quantity, timeline. Ask for an NDA first if you like.", we: "Reply within about one working day. Run business and product calls, sort features into must-have / nice-to-have / optional, and deliver a feasibility review and project proposal in about one week." },
+  { you: "Sign the NDA and development contract; review CAD, drawings and key design decisions; test the prototype.", we: "Design structure, motor, drive, control and electronics; build a motor sample, drive board and working prototype; share reports, photos, videos and regular video calls." },
+  { you: "Approve the DFM report and the T1 samples.", we: "Run DFM and mold-flow analysis (with our tooling partner), have the molds built by partner mold makers, fix T1 issues and run a pilot batch — with certification support such as CE and FCC." },
+  { you: "Approve the pre-production sample and the quality standard; place the volume order.", we: "Build in our own factory with QA audits, QC inspection, incoming inspection of key parts and batch traceability; provide QA reports." },
+  { you: "Choose the trade terms (EXW, FOB, DDP or DDU) and destination.", we: "Handle packaging, compliance marks, freight, customs documents and, if needed, overseas third-party warehousing." },
+  { you: "Share your sales forecast and reorder plans.", we: "Remind you early before holidays and Chinese New Year, and split batches when it helps your cash flow." },
 ], [
-  { icon: "chat", you: "提供产品需求：产品是什么、运动部件要实现什么功能、预算、资金来源、数量和时间计划。如有需要，可先签保密协议。", we: "约一个工作日内回复。开展商务沟通和产品沟通，把功能分为必备、加分和可选三类，约一周内交付可行性评估和项目方案。" },
-  { icon: "flask", you: "签署保密协议和开发合同；审核 CAD、图纸和关键设计决策；测试样机。", we: "完成结构、电机、驱动、控制和电子设计；制作电机样品、驱动板和功能样机；定期提供报告、照片、视频，并定期视频沟通。" },
-  { icon: "ruler", you: "确认 DFM 报告和 T1 样品。", we: "完成 DFM 和模流分析（联合模具合作方），由合作模具厂开模，解决 T1 问题并进行小批试产，同时提供 CE、FCC 等认证支持。" },
-  { icon: "factory", you: "确认产前样和质量标准，下达批量订单。", we: "在自有工厂生产，执行 QA 审核、QC 检验、关键零部件来料检验和批次追溯，并提供 QA 报告。" },
-  { icon: "truck", you: "选择贸易条款（EXW、FOB、DDP 或 DDU）和目的地。", we: "负责包装、合规标识、货运、报关文件，如有需要，还可安排海外第三方仓储。" },
-  { icon: "clock", you: "分享销售预测和返单计划。", we: "在节假日和春节前提前提醒，并在有利于您资金周转时分批交货。" },
+  { you: "提供产品需求：产品是什么、运动部件要实现什么功能、预算、资金来源、数量和时间计划。如有需要，可先签保密协议。", we: "约一个工作日内回复。开展商务沟通和产品沟通，把功能分为必备、加分和可选三类，约一周内交付可行性评估和项目方案。" },
+  { you: "签署保密协议和开发合同；审核 CAD、图纸和关键设计决策；测试样机。", we: "完成结构、电机、驱动、控制和电子设计；制作电机样品、驱动板和功能样机；定期提供报告、照片、视频，并定期视频沟通。" },
+  { you: "确认 DFM 报告和 T1 样品。", we: "完成 DFM 和模流分析（联合模具合作方），由合作模具厂开模，解决 T1 问题并进行小批试产，同时提供 CE、FCC 等认证支持。" },
+  { you: "确认产前样和质量标准，下达批量订单。", we: "在自有工厂生产，执行 QA 审核、QC 检验、关键零部件来料检验和批次追溯，并提供 QA 报告。" },
+  { you: "选择贸易条款（EXW、FOB、DDP 或 DDU）和目的地。", we: "负责包装、合规标识、货运、报关文件，如有需要，还可安排海外第三方仓储。" },
+  { you: "分享销售预测和返单计划。", we: "在节假日和春节前提前提醒，并在有利于您资金周转时分批交货。" },
 ]);
 ---
 <Base lang={lang} title={t("The Whole Process — Trimotics", "完整流程 — 鼎承电气")} description={t("Six stages from idea to shipment, with no surprises: kick-off, development, tooling, volume production, logistics and long-term partnership.", "从创意到出货的六个阶段，没有意外：项目启动、产品开发、模具、批量生产、物流和长期合作。")} active="solutions">
@@ -75,12 +72,12 @@ const detail = t([
               <span class="fs-n">{i + 1}</span>
               <span class="fs-t"><b set:html={s.t} /><small>{steps[i].time}</small></span>
               <span class="fs-out">{s.out}</span>
-              {photos[s.id] ? <img class="fs-thumb" src={photos[s.id].src} alt="" loading="lazy" /> : <span class="fs-thumb fs-icon"><Icon name={detail[i].icon} /></span>}
+              <img class="fs-thumb" src={art(s.id)} alt="" width="112" height="68" loading="lazy" />
               <Icon name="caret" class="fs-caret" />
             </summary>
             <div class="fs-body">
               <div class="fs-visual">
-                {photos[s.id] && <figure><img src={photos[s.id].src} alt={photos[s.id].cap} loading="lazy" /><figcaption class="photo-tag">{photos[s.id].cap}</figcaption></figure>}
+                {!hasBoard(s.id) && <figure><img src={art(s.id)} alt="" loading="lazy" /></figure>}
                 {s.id === "kickoff" && (
                   <div class="board">
                     <p>{t("Example: sorting the features of a ball launcher", "示例：给一台发球机的功能分级")}</p>
@@ -152,8 +149,6 @@ const detail = t([
   .fs-t small { color: var(--red); font-weight: 600; font-size: .88rem; }
   .fs-out { color: var(--steel); font-size: .97rem; }
   .fs-thumb { width: 112px; height: 68px; object-fit: cover; border-radius: 8px; }
-  .fs-icon { display: grid; place-items: center; background: var(--mist); color: var(--red); }
-  .fs-icon :global(svg) { width: 28px; height: 28px; }
   .fs :global(.fs-caret), .fs-more :global(summary svg) { width: 20px; height: 20px; color: var(--steel); transition: transform .2s; }
   .fs[open] > summary :global(.fs-caret), .fs-more[open] :global(summary svg) { transform: rotate(180deg); }
   .fs[open] > summary .fs-thumb, .fs[open] > summary .fs-out { visibility: hidden; }
