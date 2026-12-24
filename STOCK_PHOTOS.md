@@ -31,3 +31,9 @@ Note: stator-winding and joint-exploded also circulate online with third-party w
 |---|---|---|
 | case-golf.webp | 9207745 | Case: golf club-head cleaner (illustrative) |
 | case-pickup.webp | 4895403 | Case: pickup bed cover (illustrative) |
+| proto-motor.webp | 34194564 | Prototyping: motor sample (tagged illustrative) |
+| proto-board.webp | 26510348 | Prototyping: drive & control board (tagged illustrative) |
+| dfm-match.webp | 33531832 | DFM: electromechanical matching (tagged illustrative) |
+| dfm-structure.webp | 7018177 | DFM: structure & process checks (tagged illustrative) |
+| dfm-files.webp | 5324968 | DFM: deliverables (tagged illustrative) |
+| dfm-review.webp | 5324973 | DFM: one team review (tagged illustrative) |

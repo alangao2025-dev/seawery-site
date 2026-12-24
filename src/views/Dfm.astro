@@ -21,7 +21,7 @@ const pains = t([
 
 const checks = t([
   {
-    img: "/solutions/dfm-match.svg",
+    img: "/stock/dfm-match.webp",
     d: "Sized to your real load, so power is neither short nor oversized.",
     t: "Electromechanical matching",
     items: [
@@ -31,7 +31,7 @@ const checks = t([
     ],
   },
   {
-    img: "/solutions/dfm-structure.svg",
+    img: "/stock/dfm-structure.webp",
     d: "Fit, strength, molding and assembly are checked before any steel is cut.",
     t: "Structure &amp; process checks",
     items: [
@@ -42,7 +42,7 @@ const checks = t([
     ],
   },
   {
-    img: "/solutions/dfm-review.svg",
+    img: "/stock/dfm-review.webp",
     d: "Motor, drive, control and structure are reviewed by one team — no “each part passed, the product didn’t”.",
     t: "One team reviews it together",
     items: [
@@ -53,7 +53,7 @@ const checks = t([
   },
 ], [
   {
-    img: "/solutions/dfm-match.svg",
+    img: "/stock/dfm-match.webp",
     d: "按您的真实负载来选配，动力既不欠缺也不过剩。",
     t: "机电匹配验证",
     items: [
@@ -63,7 +63,7 @@ const checks = t([
     ],
   },
   {
-    img: "/solutions/dfm-structure.svg",
+    img: "/stock/dfm-structure.webp",
     d: "配合、强度、成型和装配，都在开钢模前查清楚。",
     t: "结构与工艺检查",
     items: [
@@ -74,7 +74,7 @@ const checks = t([
     ],
   },
   {
-    img: "/solutions/dfm-review.svg",
+    img: "/stock/dfm-review.webp",
     d: "电机、驱动、控制和结构由同一支团队评审，不会出现“每个部件都合格，整机却不行”。",
     t: "一支团队协同评审",
     items: [
@@ -105,7 +105,7 @@ const deliverables = t([
 ]);
 ---
 <Base lang={lang} title={t("Design for Manufacturability (DFM) — Trimotics", "可制造性设计（DFM）— 鼎承电气")} description={t("Trimotics' DFM process validates motor, drive, control and structure before tooling — catching risks early, protecting your margin and your launch window.", "鼎承电气的 DFM 流程在开模前全面验证电机、驱动、控制和结构，提前排除风险，守住利润，保住上市时间。")} active="solutions">
-  <PageHero lang={lang} art="/process/development.svg" crumb={t("Solutions / Design for Manufacturability", "解决方案 / 可制造性设计")} eyebrow={t("Design for Manufacturability", "可制造性设计（DFM）")} title={t("A design that looks good must also <span class='accent'>run — and be buildable.</span>", "好看的设计，更要<span class='accent'>转得起来、造得出来。</span>")} lead={t("Trimotics’ DFM process validates your product before tooling — motor, drive, control and structure together. We catch the risks early, protect your margin and keep your launch window.", "鼎承电气的 DFM 流程会在开模前全面验证您的产品，覆盖电机、驱动、控制和结构。我们帮您提前排除风险，守住利润，保住上市时间。")}>
+  <PageHero lang={lang} art="/motor/bldc-parts-hero.webp" crumb={t("Solutions / Design for Manufacturability", "解决方案 / 可制造性设计")} eyebrow={t("Design for Manufacturability", "可制造性设计（DFM）")} title={t("A design that looks good must also <span class='accent'>run — and be buildable.</span>", "好看的设计，更要<span class='accent'>转得起来、造得出来。</span>")} lead={t("Trimotics’ DFM process validates your product before tooling — motor, drive, control and structure together. We catch the risks early, protect your margin and keep your launch window.", "鼎承电气的 DFM 流程会在开模前全面验证您的产品，覆盖电机、驱动、控制和结构。我们帮您提前排除风险，守住利润，保住上市时间。")}>
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>
       <a class="btn btn-line on-dark" href={L("/process/")}>{t("See the whole process", "查看完整流程")}</a>
@@ -128,7 +128,7 @@ const deliverables = t([
       <div>
         {checks.map((c) => (
           <div class="feat reveal">
-            <img class="feat-img" src={c.img} alt="" width="800" height="600" loading="lazy" />
+            <figure class="feat-img feat-photo"><img src={c.img} alt="" width="1100" height="688" loading="lazy" /><figcaption class="photo-tag">{t("Illustrative photo", "示意图")}</figcaption></figure>
             <div>
               <h3 set:html={c.t} />
               <p>{c.d}</p>
@@ -144,7 +144,7 @@ const deliverables = t([
     <div class="container">
       <div class="sec-head near"><div class="eyebrow">{t("Deliverables", "交付成果")}</div><h2>{t("What you get at the end of DFM.", "DFM 结束时，您将拿到这些。")}</h2></div>
       <div class="split">
-        <img class="feat-img reveal" src="/solutions/dfm-files.svg" alt="" width="800" height="600" loading="lazy" />
+        <figure class="feat-img feat-photo reveal"><img src="/stock/dfm-files.webp" alt="" width="1100" height="688" loading="lazy" /><figcaption class="photo-tag">{t("Illustrative photo", "示意图")}</figcaption></figure>
         <ul class="checklist">{deliverables.map((x) => <li><b>{x.t}</b><span>{x.d}</span></li>)}</ul>
       </div>
       <p style="margin:28px 0 0"><a class="link-arrow" style="color:var(--accent-on-dark)" href={L("/solutions/prototyping-tooling/")}>{t("How we build and test the prototype", "看看样机怎么做、怎么测")} <Icon name="arrow" /></a></p>

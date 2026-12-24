@@ -1,7 +1,7 @@
 ---
-// Picture cards: illustration on top (left on phones), short text below.
-const { items, cols = 3 } = Astro.props as { items: { img: string; t: string; d: string }[]; cols?: number };
+// Picture cards: picture on top (left on phones), short text below. An item with `note` is a photo and gets a small corner tag.
+const { items, cols = 3 } = Astro.props as { items: { img: string; t: string; d: string; note?: string }[]; cols?: number };
 ---
 <div class={`grid g${cols}`}>
-  {items.map((x) => <div class="acard reveal"><img src={x.img} alt="" width="800" height="600" loading="lazy" /><div><h3>{x.t}</h3><p>{x.d}</p></div></div>)}
+  {items.map((x) => <div class="acard reveal"><figure class:list={["pic", { "is-photo": x.note }]}><img src={x.img} alt="" width="800" height="600" loading="lazy" />{x.note && <figcaption class="photo-tag">{x.note}</figcaption>}</figure><div><h3>{x.t}</h3><p>{x.d}</p></div></div>)}
 </div>
