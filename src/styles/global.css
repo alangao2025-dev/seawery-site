@@ -422,3 +422,10 @@ h1, h2, h3, .big-line { text-wrap: balance; }
 body.lang-zh :is(h1, h2, h3, .big-line) { word-break: keep-all; overflow-wrap: anywhere; }
 body.lang-zh .big-line { max-width: none; }
 body.lang-zh .big-line .soft { display: block; }
+/* Keep the highlighted phrase of a Chinese headline in one piece */
+body.lang-zh :is(h1, h2) .accent { display: inline-block; max-width: 100%; }
+/* Phones: lines are too short for punctuation-only breaks, which pushed "。" onto its own line */
+@media (max-width: 760px) { body.lang-zh :is(h1, h2, h3, .big-line) { word-break: normal; overflow-wrap: normal; line-break: strict; } }
+body.lang-zh .cta-band h2 { word-break: normal; overflow-wrap: normal; line-break: strict; }
+@media (max-width: 760px) { body.lang-zh .cta-band h2 { font-size: 1.5rem; } }
+body.lang-zh .cta-band h2 .soft { display: block; text-wrap: balance; }
