@@ -33,7 +33,7 @@ const orgLd = {
   logo: new URL("/icon-512.png", SITE.url).href,
   foundingDate: "2009",
   description: "Electromechanical product development and manufacturing: motors, drives, control and mechanics under one roof.",
-  address: { "@type": "PostalAddress", addressLocality: "Shenzhen", addressRegion: "Guangdong", addressCountry: "CN", ...(SITE.address ? { streetAddress: SITE.address } : {}) },
+  address: { "@type": "PostalAddress", addressLocality: "Shenzhen", addressRegion: "Guangdong", addressCountry: "CN", streetAddress: t(SITE.street, "光明区陈文礼工业园 A2 栋 4 楼") },
   ...(SITE.email ? { email: SITE.email } : {}),
   ...(SITE.whatsapp ? { telephone: "+" + SITE.whatsapp } : {}),
 };
@@ -159,7 +159,7 @@ const year = new Date().getFullYear();
             <li><a href={L("/contact/")}>{t("Start a project", "提交需求")}</a></li>
             {SITE.email && <li>{t("Email", "邮箱")}: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
             {wa && <li>WhatsApp: <a href={wa} target="_blank" rel="noopener">+{SITE.whatsapp}</a></li>}
-            <li>{SITE.address || t("Shenzhen, China", "中国 · 深圳")}</li>
+            <li>{t(SITE.address, SITE.addressZh)}</li>
           </ul>
         </div>
       </div>

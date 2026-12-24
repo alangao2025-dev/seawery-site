@@ -128,7 +128,7 @@ const msg = t({
           <h3>{t("Trimotics", "鼎承电气")}</h3>
           <p>{t(SITE.legalName, SITE.legalNameZh)}</p>
           <div class="contact-lines">
-            <div><Icon name="pin" /> {SITE.address || t("Shenzhen, China", "中国 深圳")}</div>
+            <div><Icon name="pin" /> <span>{t(SITE.address, SITE.addressZh)}</span></div>
             {SITE.email && <div><Icon name="mail" /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>}
             {SITE.whatsapp && <div><Icon name="chat" /> <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">WhatsApp +{SITE.whatsapp}</a></div>}
           </div>
