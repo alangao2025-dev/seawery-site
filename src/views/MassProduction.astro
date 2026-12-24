@@ -49,7 +49,7 @@ const qc = t([
 ]);
 ---
 <Base lang={lang} title={t("Mass Production — Trimotics", "批量生产 — 鼎承电气")} description={t("Volume production with consistent quality and protected IP: motors built in-house, final assembly in Trimotics' own factory, part-level QC and full traceability.", "品质如一、知识产权受保护的批量生产：电机自主制造，在鼎承自有工厂总装，零件级品控，全程可追溯。")} active="solutions">
-  <PageHero lang={lang} art="/process/production.svg" crumb={t("Solutions / Mass Production", "解决方案 / 批量生产")} eyebrow={t("Mass Production", "批量生产")} title={t("Volume production. <span class='accent'>Consistent quality. A design that stays yours.</span>", "批量生产，<span class='accent'>品质如一，设计始终属于您。</span>")} lead={t("Core-component control keeps your design protected and your product consistent at scale — with motors built in-house and final assembly in Trimotics’ own factory.", "掌控核心部件，让您的设计受到保护，放量后品质依然稳定——电机自主制造，在鼎承自有工厂完成总装。")}>
+  <PageHero lang={lang} art="/motor/winding-hero.webp" crumb={t("Solutions / Mass Production", "解决方案 / 批量生产")} eyebrow={t("Mass Production", "批量生产")} title={t("Volume production. <span class='accent'>Consistent quality. A design that stays yours.</span>", "批量生产，<span class='accent'>品质如一，设计始终属于您。</span>")} lead={t("Core-component control keeps your design protected and your product consistent at scale — with motors built in-house and final assembly in Trimotics’ own factory.", "掌控核心部件，让您的设计受到保护，放量后品质依然稳定——电机自主制造，在鼎承自有工厂完成总装。")}>
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-red" href={L("/contact/")}>{t("Start a project", "提交需求")} <Icon name="arrow" /></a>
       <a class="btn btn-line on-dark" href={L("/process/")}>{t("See the whole process", "查看完整流程")}</a>
@@ -73,7 +73,7 @@ const qc = t([
     <div class="container">
       <div class="sec-head near"><div class="eyebrow">{t("Quality system", "质量体系")}</div><h2>{t("How every unit stays like the first.", "如何让每一台都和第一台一样。")}</h2></div>
       <div class="split">
-        <img class="feat-img reveal" src="/solutions/mass-trace.svg" alt="" width="800" height="600" loading="lazy" />
+        <figure class="feat-img feat-photo reveal"><img src="/motor/test-bench-wide.webp" alt="" width="1100" height="687" loading="lazy" /><figcaption class="photo-tag">{t("Trimotics · motor test bench", "鼎承 · 电机测试台")}</figcaption></figure>
         <ul class="checklist">{qc.map((x) => <li><b>{x.t}</b><span>{x.d}</span></li>)}</ul>
       </div>
     </div>

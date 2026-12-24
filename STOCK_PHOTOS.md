@@ -37,3 +37,7 @@ Note: stator-winding and joint-exploded also circulate online with third-party w
 | dfm-structure.webp | 7018177 | DFM: structure & process checks (tagged illustrative) |
 | dfm-files.webp | 5324968 | DFM: deliverables (tagged illustrative) |
 | dfm-review.webp | 5324973 | DFM: one team review (tagged illustrative) |
+| tool-report.webp | 3913017 | Prototyping & Tooling: DFM report (tagged illustrative) |
+| tool-mold.webp | 10406128 | Prototyping & Tooling: mold making (tagged illustrative) |
+| tool-t1.webp | 39987007 | Prototyping & Tooling: T1 samples (tagged illustrative) |
+| tool-pilot.webp | 3862612 | Prototyping & Tooling: pilot run (tagged illustrative) |
