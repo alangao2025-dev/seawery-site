@@ -1,6 +1,6 @@
 # Photos
 
-Illustrations in public/process/ and public/solutions/ are original vector drawings (no stock, no text inside), used on /process/ and the three /solutions/ pages.
+Illustrations in public/process/ are original vector drawings (no stock, no text inside), used on /process/.
 
 ## SEAWERY factory photos (public/factory/) — from 公司图片.zip, retouched
 Processing: lens/tilt correction, white balance (green cast removed), highlight recovery, local contrast, denoise, sharpening, light vignette.
@@ -41,3 +41,6 @@ Note: stator-winding and joint-exploded also circulate online with third-party w
 | tool-mold.webp | 10406128 | Prototyping & Tooling: mold making (tagged illustrative) |
 | tool-t1.webp | 39987007 | Prototyping & Tooling: T1 samples (tagged illustrative) |
 | tool-pilot.webp | 3862612 | Prototyping & Tooling: pilot run (tagged illustrative) |
+| mass-split.webp | 39584965 | Mass Production: safeguard card (tagged illustrative) |
+| mass-parts.webp | 4584612 | Mass Production: safeguard card (tagged illustrative) |
+| mass-inspect.webp | 7285969 | Mass Production: safeguard card (tagged illustrative) |
